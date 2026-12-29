@@ -9,7 +9,8 @@ const sha = crypto.createHash('sha256').update(f).digest('hex'), mo = String(Mat
 const page = path.join(r, 'docs/index.html');
 if (fs.existsSync(page)) {
   let h = fs.readFileSync(page, 'utf8');
-  for (const [cle, v] of [['version', version], ['taille', mo], ['empreinte', sha]]) h = h.replace(new RegExp(`(data-${cle}>)[^<]*`, 'g'), `$1${v}`);
+  h = h.replace(/(data-empreinte>)[^<]*/, `$1${sha}`)
+    .replace(/data-v="[^"]*" data-t="[^"]*">Gratuit\. Version [\d.]+, \d+ Mo/, `data-v="${version}" data-t="${mo}">Gratuit. Version ${version}, ${mo} Mo`);
   fs.writeFileSync(page, h);
 }
 console.log(version, mo + ' Mo', sha);

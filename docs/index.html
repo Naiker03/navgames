@@ -5,14 +5,18 @@
 <link rel="icon" href="icone.ico">
 <script>
 // Langue : lien ?lang=xx, puis choix enregistré, puis navigateur, puis anglais.
-const LANGS={fr:'Français',en:'English'};
+const LANGS={ fr: 'Français', en: 'English', es: 'Español', pt: 'Português', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', uk: 'Українська', ar: 'العربية', hi: 'हिन्दी', zh: '中文', ja: '日本語', ko: '한국어' },ROOT=document.documentElement;
 function pickLang(){
   let saved=null;try{saved=localStorage.getItem('langue')}catch(e){}
   for(const w of [new URLSearchParams(location.search).get('lang'),saved,...(navigator.languages||[navigator.language])]){const c=(w||'').toLowerCase().split('-')[0];if(Object.hasOwn(LANGS,c))return c}
   return 'en';
 }
+let lang=pickLang();
+if(lang!=='fr'){ROOT.classList.add('wait');setTimeout(()=>ROOT.classList.remove('wait'),2000)}
 </script>
 <style>
+.wait body{visibility:hidden}
+:root:is(:lang(pl),:lang(tr),:lang(ru),:lang(uk),:lang(ar),:lang(hi),:lang(zh),:lang(ja),:lang(ko)) :is(h1,h2,h3,.btn,nav,.noms){font-family:"Segoe UI",system-ui,sans-serif}
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:500 900;font-stretch:112%;font-display:swap}
 :root{color-scheme:light dark;--v:#f2b544;--k:#1a2026;--bg:light-dark(#fff,#101418);--ink:light-dark(#1a2026,#e9eef0);--line:light-dark(#d5dadd,#38434c);--trait:light-dark(#a86f00,#f2b544)}
 *{box-sizing:border-box;min-width:0}
@@ -36,13 +40,14 @@ nav select{font:inherit;color:inherit;background:transparent;border:1.5px solid 
 .win{background:#101418;border:1px solid #3b4650;border-radius:12px;overflow:hidden}
 .bar{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:14px}.bar span{flex:1;background:#1a2026;border:1px solid #38434c;border-radius:6px;padding:4px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .jeu{position:relative;aspect-ratio:16/9;overflow:hidden}.jeu canvas{display:block;width:100%;height:100%}
-.hud{position:absolute;top:8px;right:8px;background:rgba(10,14,18,.82);border-radius:6px;padding:4px 9px;font:600 13px/1.4 Consolas,monospace;font-variant-numeric:tabular-nums}
+.hud{direction:ltr;position:absolute;top:8px;right:8px;background:rgba(10,14,18,.82);border-radius:6px;padding:4px 9px;font:600 13px/1.4 Consolas,monospace;font-variant-numeric:tabular-nums}
 .pre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px}.pre b{font-size:14px;font-weight:600;margin-inline-end:4px}
 .pre button{font:600 14px "Segoe UI",sans-serif;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid #5a6670;background:none;color:#fff;cursor:pointer}.pre button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:var(--k)}
 .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(24px,5vw,72px)}.f>div{border-top:3px solid var(--trait);padding-top:16px}.f p{margin:0}
+.noms{font:750 clamp(20px,2.6vw,30px)/1.5 Archivo,"Segoe UI",sans-serif;max-width:none;margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
 ol{margin:0;padding-inline-start:1.3em}ol li{padding:6px 0 6px 6px}ol li::marker{font-weight:800}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;margin:0}.keys div{display:flex;gap:12px;align-items:center}.keys dt{flex:none;text-align:center;border:1.5px solid currentColor;border-bottom-width:4px;border-radius:8px;padding:5px 10px;font-weight:700}.keys dd{margin:0}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;margin:0}.keys div{display:flex;gap:12px;align-items:center}.keys dt{direction:ltr;unicode-bidi:isolate;flex:none;text-align:center;border:1.5px solid currentColor;border-bottom-width:4px;border-radius:8px;padding:5px 10px;font-weight:700}.keys dd{margin:0}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:start;padding-bottom:10px;font-size:15px}th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child,th:last-child{text-align:end;padding-right:0;white-space:nowrap}
 code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}footer{font-size:15px}footer p{max-width:80ch}
 @media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:1fr 1fr}}
@@ -55,7 +60,7 @@ code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}footer{font-size:15
 <h1>Un navigateur rien que pour vos jeux web</h1>
 <p>Quand un jeu rame, il baisse sa résolution tout seul. Si ça n'apporte rien, il la remonte.</p>
 <p style="margin-top:26px"><a class="btn" href="https://github.com/Naiker03/navigateur-jeux/releases/latest/download/Installer-NavigateurJeux.exe">Télécharger pour Windows</a></p>
-<p class="small"><span>Gratuit, code ouvert.</span> <span>Version</span> <span data-version>1.0.0</span>, <span data-taille>113</span> <span>Mo, Windows 10 ou 11 en 64 bits. Sans droits administrateur.</span></p>
+<p class="small" id="version" data-v="1.1.0" data-t="116">Gratuit. Version 1.1.0, 116 Mo, Windows 10 ou 11 en 64 bits. Sans droits administrateur.</p>
 </div>
 <div class="win"><div class="bar" aria-hidden="true"><span>exemple.com/course</span>☆</div>
 <div class="jeu"><canvas id="scene" role="img" aria-label="Illustration : une route de nuit, dessinée à la résolution choisie"></canvas><div class="hud" id="hud"></div></div>
@@ -80,20 +85,22 @@ code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}footer{font-size:15
 <tr><th scope="col">Essai</th><th scope="col">Images/s</th></tr>
 <tr><td>Page de test limitée par la carte graphique, à 100 %</td><td>65</td></tr>
 <tr><td>La même, résolution automatique</td><td>114</td></tr>
-<tr><td>Jeu 3D limité par le processeur, dans Chrome</td><td>70–85</td></tr>
-<tr><td>Le même, dans Navigateur Jeux à 100 %</td><td>59–86</td></tr></table></div></div></section>
+<tr><td>Jeu 3D limité par le processeur, dans Chrome</td><td><bdi dir="ltr">70–85</bdi></td></tr>
+<tr><td>Le même, dans Navigateur Jeux à 100 %</td><td><bdi dir="ltr">59–86</bdi></td></tr></table></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><h2>16 langues, dans l'application et sur le site</h2><p class="noms" translate="no">Français, English, Español, Português, Italiano, Deutsch, Nederlands, Polski, Türkçe, Русский, Українська, <span lang="ar" dir="rtl">العربية</span>, हिन्दी, 中文, 日本語, 한국어</p></div></section>
 
 <section class="band v"><div class="in"><h2>Au clavier</h2><dl class="keys">
 <div><dt>F11</dt><dd>Plein écran</dd></div><div><dt>F5</dt><dd>Recharger le jeu</dd></div><div><dt>Ctrl Maj F</dt><dd>Compteur</dd></div><div><dt>F12</dt><dd>Outils de développement</dd></div></dl></div></section>
 
 <section class="band" id="installer"><div class="in"><h2>Installer</h2><div class="two"><div><ol><li>Téléchargez et ouvrez l'installateur.</li><li>Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</li><li>Le navigateur s'installe et s'ouvre tout seul.</li></ol><p style="margin-top:24px"><a class="btn" href="https://github.com/Naiker03/navigateur-jeux/releases/latest/download/Installer-NavigateurJeux.exe">Télécharger pour Windows</a></p></div>
-<div><h3>Pourquoi cet avertissement ?</h3><p>Le programme n'est pas signé avec un certificat payant. Vous pouvez vérifier que votre fichier est bien l'original avec son empreinte SHA-256 :</p><p><code data-empreinte>a2503192bd2214326e849cb01ebe5295a0acc2b16c4f6e5a55d88d8f8108de64</code></p><h3 style="margin-top:26px">Bon à savoir</h3><p>L'application est récente et n'a été testée que sur un seul PC à ce jour. Gardez votre navigateur habituel pour le reste : il n'y a ni onglets, ni extensions, ni gestionnaire de mots de passe.</p><p>Au démarrage, il vérifie sur GitHub s'il existe une nouvelle version. Vos jeux et réglages restent sur votre PC.</p><p>Pour le désinstaller : Paramètres, Applications, Applications installées.</p></div></div></div></section>
+<div><h3>Pourquoi cet avertissement ?</h3><p>Le programme n'est pas signé avec un certificat payant. Vous pouvez vérifier que votre fichier est bien l'original avec son empreinte SHA-256 :</p><p><code dir="ltr" data-empreinte>40300d1acc8c7b215be3e3b21b8906d21d539027f172d2f250a7aa847e655dfa</code></p><h3 style="margin-top:26px">Bon à savoir</h3><p>L'application est récente et n'a été testée que sur un seul PC à ce jour. Gardez votre navigateur habituel pour le reste : il n'y a ni onglets, ni extensions, ni gestionnaire de mots de passe.</p><p>Au démarrage, il vérifie sur GitHub s'il existe une nouvelle version. Vos jeux et réglages restent sur votre PC.</p><p>Pour le désinstaller : Paramètres, Applications, Applications installées.</p></div></div></div></section>
 
-<footer class="band k" style="padding-block:36px"><div class="in"><p><span>Logiciel libre, sous licence GPL 3.</span> <a href="https://github.com/Naiker03/navigateur-jeux">Code source</a> · <a href="https://github.com/Naiker03/navigateur-jeux/blob/main/LICENSE">Texte de la licence</a></p><p><span>Construit avec</span> <a href="https://www.electronjs.org/">Electron</a> <span>et Chromium. Projet indépendant, sans lien avec Google ni avec les jeux ouverts.</span></p><p><a href="https://naiker03.github.io/">Mes autres projets</a></p></div></footer>
-<script src="en.js"></script>
+<footer class="band k" style="padding-block:36px"><div class="in"><p><span>Logiciel libre, sous licence GPL 3.</span> <a href="https://github.com/Naiker03/navigateur-jeux">Code source</a> · <a href="https://github.com/Naiker03/navigateur-jeux/blob/main/LICENSE">Texte de la licence</a></p><p><span>Basé sur Electron et Chromium. Projet indépendant, sans lien avec Google ni avec les jeux ouverts.</span> <a href="https://www.electronjs.org/">electronjs.org</a></p><p><a href="https://naiker03.github.io/">Mes autres projets</a></p></div></footer>
 <script>{
 // Scène dessinée sur un vrai canvas : seul son nombre de points change, comme dans l'application.
 const c=document.getElementById('scene'),hud=document.getElementById('hud'),boutons=[...document.querySelectorAll('[data-e]')];let e=1;
+const pct=x=>new Intl.NumberFormat(lang,{style:'percent',numberingSystem:'latn'}).format(x);
 function dessiner(){
   const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,Math.round(r.width*d*e));c.height=Math.max(1,Math.round(r.height*d*e));
   const g=c.getContext('2d');g.scale(c.width/1600,c.height/900);
@@ -108,19 +115,36 @@ function dessiner(){
   for(let z=14;z>=1;z--){const t=1/(z*.8+.35),y=470+430*t;for(const k of[-1,1]){const x=800+k*1130*t;g.strokeStyle='#8a90a6';g.lineWidth=16*t;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-900*t);g.lineTo(x-k*260*t,y-930*t);g.stroke();g.fillStyle='#ffe2a0';g.fillRect(x-k*260*t-34*t,y-930*t,68*t,16*t)}}
   const v=(x,y,k,f)=>{g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(0,4,165,16,0,0,7);g.fill();g.fillStyle='#090b12';g.fillRect(-140,-42,50,46);g.fillRect(90,-42,50,46);g.fillStyle=f;g.beginPath();g.roundRect(-150,-112,300,88,22);g.fill();g.beginPath();g.moveTo(-112,-106);g.lineTo(-80,-174);g.quadraticCurveTo(0,-190,80,-174);g.lineTo(112,-106);g.fill();g.fillStyle='#121827';g.beginPath();g.moveTo(-94,-110);g.lineTo(-69,-164);g.quadraticCurveTo(0,-176,69,-164);g.lineTo(94,-110);g.fill();g.fillStyle='#ff4b3a';g.fillRect(-138,-94,58,16);g.fillRect(80,-94,58,16);g.fillStyle='#f4f1e8';g.fillRect(-40,-72,80,24);g.fillStyle='#1a2026';g.font='700 19px Consolas,monospace';g.textAlign='center';g.fillText('JEU 16',0,-53);g.restore()};
   v(1010,585,.42,'#7d8aa8');v(655,545,.26,'#b9563f');v(800,815,1.35,'#f2b544');
-  hud.textContent=c.width+'×'+c.height+'   '+Math.round(e*100)+' %';
+  hud.textContent=c.width+'×'+c.height+'   '+pct(e);
 }
 boutons.forEach(b=>b.onclick=()=>{e=+b.dataset.e;boutons.forEach(x=>x.setAttribute('aria-pressed',x===b));dessiner()});
 new ResizeObserver(dessiner).observe(c.parentNode);
 
-// Chaque texte français sert de clé vers en.js.
-const items=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-while(walk.nextNode()){const t=walk.currentNode,k=t.data.trim();if(k&&!t.parentNode.closest('script,.hud'))items.push([t.data,k,x=>t.data=x])}
-document.querySelectorAll('[aria-label]').forEach(x=>{const k=x.getAttribute('aria-label');items.push([k,k,v=>x.setAttribute('aria-label',v)])});
-const meta=document.querySelector('meta[name=description]');items.push([meta.content,meta.content,v=>meta.content=v]);
-const select=document.getElementById('lang');
-function show(l){document.documentElement.lang=l;select.value=l;for(const [t,k,set] of items)set(l==='en'&&EN[k]?t.replace(k,()=>EN[k]):t)}
+// Chaque texte français sert de clé vers langues/xx.js, créé par outils/traduire.mjs.
+const version=document.getElementById('version'),norme=s=>s.trim().replace(/\s+/g,' ');
+const items=[[version.textContent,'Gratuit. Version {v}, {t} Mo, Windows 10 ou 11 en 64 bits. Sans droits administrateur.',x=>version.textContent=x]],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walk.nextNode()){const t=walk.currentNode,k=norme(t.data);if(k&&!t.parentNode.closest('script,.hud,.noms,[data-e],#version'))items.push([t.data,k,x=>t.data=x])}
+document.querySelectorAll('[aria-label]').forEach(x=>{const k=x.getAttribute('aria-label');items.push([k,norme(k),v=>x.setAttribute('aria-label',v)])});
+const meta=document.querySelector('meta[name=description]');items.push([meta.content,norme(meta.content),v=>meta.content=v]);
+const select=document.getElementById('lang'),loaded={fr:{}};
+function show(l){
+  const T=loaded[l];lang=l;ROOT.lang=l;ROOT.dir=l==='ar'?'rtl':'ltr';select.value=l;
+  for(const [t,k,set] of items)set(T[k]?t.replace(t.trim(),()=>T[k].replace('{v}',version.dataset.v).replace('{t}',version.dataset.t)):t);
+  boutons.forEach(b=>b.textContent=pct(+b.dataset.e));dessiner();ROOT.classList.remove('wait');
+}
+function setLang(l){
+  if(loaded[l])return show(l);
+  const s=document.createElement('script');s.src='langues/'+l+'.js';
+  s.onload=()=>{loaded[l]=Object.fromEntries(Object.entries(window.T).map(([k,v])=>[norme(k),v]));if(select.value===l)show(l)};
+  s.onerror=()=>{select.value='fr';show('fr')};
+  document.head.append(s);
+}
 for(const l in LANGS)select.add(new Option(LANGS[l],l));
-select.onchange=()=>{try{localStorage.setItem('langue',select.value)}catch(e){}show(select.value)};
-show(pickLang());
+select.value=lang;
+select.onchange=()=>{
+  try{localStorage.setItem('langue',select.value)}catch(e){}
+  const u=new URL(location);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(null,'',u)}
+  setLang(select.value);
+};
+setLang(lang);
 }</script></body></html>

@@ -1,0 +1,91 @@
+Home
+Previous page
+Reload
+Game address, or search
+Address
+Add to my games
+Remove from my games
+Remove {0}
+Resolution
+Resolution the game is rendered at
+Full screen
+My games
+No saved games. Open an address above, then click ☆ to keep it here.
+Settings
+Frame rate counter
+Ctrl + Shift + F while playing
+Block ads and trackers
+Turn off if a game portal refuses to start
+Unlimited frame rate
+Goes beyond the screen refresh rate: the picture may tear and the graphics card runs hotter
+Graphics engine
+Change only if a game displays incorrectly
+Automatic
+This change applies the next time the app starts.
+Restart now
+Version {0} is ready. It will be installed when you close the app.
+Install now
+Could not open {0} ({1}).
+The game ran out of memory and stopped.
+The game stopped unexpectedly.
+{0} wants to use your microphone or camera.
+Deny
+Allow
+Language
+{0} fps   1% low {1}
+scale {0}%
+A Windows browser made only for web games: resolution that adapts when a game lags, frame rate counter, shortcuts left to the game, ads blocked.
+Measurements
+A browser just for your web games
+When a game lags, it lowers the resolution by itself. If that doesn't help, it raises it again.
+example.com/race
+Illustration: a road at night, drawn at the chosen resolution
+Try the resolutions
+Try the buttons: at 50%, the graphics card draws only a quarter of the pixels. The app goes down to 50%; 25% is only here as an example.
+What it adds
+Resolution per game
+Automatic, or fixed between 50 and 100%. Your choice is remembered for each site.
+It also shows the worst moments (1% low) and the game's actual resolution.
+Shortcuts stay with the game
+Ctrl + W, Ctrl + R and Ctrl + S no longer close or reload the page in the middle of a game.
+Ads and trackers blocked
+The main ad networks are filtered. You can turn blocking off if a site refuses to start.
+Your games on the home page
+Click the star to keep a game. One click opens it again.
+Keeps itself up to date
+New versions download from GitHub and install when you close the app.
+What you really gain
+It uses the same engine as Chrome, Chromium. So at the same resolution, it is not faster.
+The gain shows when the graphics card is the limit. If a game is held back by its own code, no browser can change much.
+Measured in December 2026 on a single PC: Radeon RX 6900 XT, Ryzen 9 5900X, 3440 × 1440 screen.
+Test
+FPS
+Test page limited by the graphics card, at 100%
+Same page, automatic resolution
+3D game limited by the processor, in Chrome
+Same game, in Navigateur Jeux at 100%
+Reload the game
+Ctrl Shift F
+Counter
+Developer tools
+The browser installs and opens by itself.
+The app is new and has only been tested on one PC so far. Keep your usual browser for everything else: there are no tabs, extensions or password manager.
+At startup, it checks GitHub for a new version. Your games and settings stay on your PC.
+Free software, under the GPL 3 licence.
+Based on Electron and Chromium. Independent project, not affiliated with Google or with the games you open.
+My other projects
+16 languages, in the app and on the site
+Features
+Install
+Site language
+Download for Windows
+Keyboard shortcuts
+Download and open the installer.
+If Windows shows “Windows protected your PC”, click “More info”, then “Run anyway”.
+Why this warning?
+The program is not signed with a paid certificate. You can check that your file is the original with its SHA-256 fingerprint:
+Good to know
+Source code
+Licence text
+Free. Version {v}, {t} MB, Windows 10 or 11, 64-bit. No administrator rights needed.
+To uninstall it: Settings, Apps, Installed apps.

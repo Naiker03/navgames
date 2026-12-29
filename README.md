@@ -1,6 +1,6 @@
 # Navigateur Jeux
 
-Un navigateur Windows réservé aux jeux web, basé sur [Electron](https://www.electronjs.org/) : résolution adaptée quand un jeu rame, compteur d'images par seconde, touches laissées au jeu, pubs bloquées. En français et en anglais.
+Un navigateur Windows réservé aux jeux web, basé sur [Electron](https://www.electronjs.org/) : résolution adaptée quand un jeu rame, compteur d'images par seconde, touches laissées au jeu, pubs bloquées. En 16 langues.
 
 **[Site et téléchargement](https://naiker03.github.io/navigateur-jeux/)**
 
@@ -16,6 +16,10 @@ npm run installateur     # crée dist/Installer-NavigateurJeux.exe et met à jou
 ```
 
 `node outils/test.mjs --sans-charge` saute l'essai qui charge la carte graphique. `node outils/mesure.mjs chrome` ou `nav` compare les images par seconde sur un jeu réel.
+
+## Traductions
+
+Les textes de l'application et du site sont dans `traductions/`, un par ligne, dans le même ordre pour chaque langue. `npm run traduire` les vérifie et crée les fichiers utilisés. Les traductions n'ont pas été relues par des locuteurs natifs : les corrections sont bienvenues.
 
 ## Publier une version
 

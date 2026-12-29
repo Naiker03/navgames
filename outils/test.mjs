@@ -2,6 +2,7 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
+import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 const racine = path.join(import.meta.dirname, '..');
@@ -38,13 +39,24 @@ try {
   const ui = await brancher((t) => t.url.includes('ui.html'));
   await pause(600);
   verifier('accueil', await ui.js("document.querySelectorAll('.jeu').length===1"));
-  verifier('langue', await ui.js("document.querySelector('h1').textContent") === (langue === 'fr' ? 'Mes jeux' : 'My games'));
+  const LANGUES = createRequire(import.meta.url)('../src/langues.js');
+  const titre = () => ui.js("document.querySelector('h1').textContent"), choisir = async (l) => { await ui.js(`(()=>{const s=document.querySelector('[data-cle=langue]');s.value='${l}';s.onchange()})()`); await pause(120); };
+  verifier('langue du PC', await titre() === (langue === 'fr' ? 'Mes jeux' : LANGUES[langue]['Mes jeux']), await titre());
+  const rates = [];
+  for (const l of Object.keys(LANGUES)) {
+    await choisir(l);
+    const e = await ui.js("({t:document.querySelector('h1').textContent,b:document.body.innerText,l:document.documentElement.lang,d:document.documentElement.scrollWidth-innerWidth})");
+    if (e.t !== LANGUES[l]['Mes jeux'] || e.l !== l || e.d > 0 || /Réglages|Bloquer|Moteur|cliquez/.test(e.b)) rates.push(l);
+    if (l === 'ar' || l === 'ja') await capture(ui, `accueil-${l}.png`);
+  }
+  verifier('les 16 langues', !rates.length, rates.join());
+  await choisir('auto');
   await capture(ui, `accueil-${langue}.png`);
   const aller = (u) => ui.js(`document.getElementById('adresse').value=${JSON.stringify(u)};document.getElementById('f').requestSubmit()`);
   await aller(`http://127.0.0.1:${pJeu}/leger`);
   const jeu = await brancher((t) => t.url.includes('/leger'));
   await pause(2500);
-  verifier('compteur affiché', /i\/s|fps/.test(await jeu.js(HUD)), (await jeu.js(HUD)).replace(/\s+/g, ' '));
+  verifier('compteur affiché', /\d+×\d+/.test(await jeu.js(HUD)), (await jeu.js(HUD)).replace(/\s+/g, ' '));
   verifier('page isolée', await jeu.js("typeof require==='undefined'&&typeof process==='undefined'&&typeof nav==='undefined'"));
   verifier('fenêtre surgissante bloquée', await jeu.js("window.open('https://example.com')===null"));
   const agent = await jeu.js('navigator.userAgent'); verifier('identité Chrome', !/Electron|avigateur/.test(agent), agent.slice(-50));
@@ -72,7 +84,7 @@ try {
 
   await aller(`http://127.0.0.1:${sPortail.address().port}/`);
   const cadre = await brancher((t) => t.type === 'iframe' && t.url.includes('/leger')); await pause(2500);
-  verifier('jeu en iframe : compteur', /i\/s|fps/.test(await cadre.js(HUD)));
+  verifier('jeu en iframe : compteur', /\d+×\d+/.test(await cadre.js(HUD)));
   await ui.js("document.getElementById('echelle').value='0.75';document.getElementById('echelle').onchange()"); await pause(500);
   verifier('jeu en iframe : échelle', Math.abs(await cadre.js('devicePixelRatio') - 0.75) < 0.01);
   await ui.js("document.getElementById('accueil').click()"); await pause(500);

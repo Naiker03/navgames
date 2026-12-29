@@ -2,7 +2,7 @@ const { app, BrowserWindow, WebContentsView, Menu, dialog, ipcMain, screen, sess
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const ANGLAIS = require('./anglais.js');
+const LANGUES = require('./langues.js');
 
 const ICONE = path.join(__dirname, 'icone.ico');
 const ID = 'io.github.naiker03.navigateurjeux'; // le même que dans package.json
@@ -18,7 +18,7 @@ const PUBS = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.com'
 const fichier = path.join(app.getPath('userData'), 'reglages.json');
 const reglages = {
   jeux: [{ url: 'https://istanbul.fatihd.mov/', nom: 'İstanbul Yolları' }],
-  hud: true, illimite: false, moteur: 'auto', pubs: true, echelles: {},
+  hud: true, illimite: false, moteur: 'auto', pubs: true, langue: 'auto', echelles: {},
 };
 try { Object.assign(reglages, JSON.parse(fs.readFileSync(fichier, 'utf8'))); } catch { /* premier lancement */ }
 function enregistrer() {
@@ -44,7 +44,13 @@ const auDemarrage = { moteur: reglages.moteur, illimite: reglages.illimite };
 
 let win, jeu = null, plein = false, maj = null;
 
-const tr = (texte, ...v) => ((app.getLocale().startsWith('fr') ? null : ANGLAIS[texte]) || texte).replace(/\{(\d)\}/g, (_m, i) => v[i]);
+// Langue choisie, sinon celle du PC, sinon l'anglais.
+function langue() {
+  const l = reglages.langue !== 'auto' ? reglages.langue : app.getLocale().split('-')[0];
+  return l === 'fr' || Object.hasOwn(LANGUES, l) ? l : 'en';
+}
+const phrase = (texte) => LANGUES[langue()]?.[texte] || texte;
+const tr = (texte, ...v) => phrase(texte).replace(/\{(\d)\}/g, (_m, i) => v[i]);
 
 const estWeb = (u) => { try { return /^https?:$/.test(new URL(u).protocol); } catch { return false; } };
 const hote = (u) => { try { return new URL(u).host; } catch { return ''; } };
@@ -67,7 +73,7 @@ function etat() {
     retour: !!wc?.navigationHistory.canGoBack(), echelle: echelleDe(url),
     favori: reglages.jeux.some((j) => j.url === url),
     jeux: reglages.jeux, hud: reglages.hud, illimite: reglages.illimite, moteur: reglages.moteur, pubs: reglages.pubs,
-    maj, redemarrer: reglages.moteur !== auDemarrage.moteur || reglages.illimite !== auDemarrage.illimite,
+    maj, langue: langue(), choixLangue: reglages.langue, redemarrer: reglages.moteur !== auDemarrage.moteur || reglages.illimite !== auDemarrage.illimite,
   };
 }
 const diffuser = () => { if (win && !win.isDestroyed()) win.webContents.send('etat', etat()); };
@@ -76,7 +82,7 @@ function hertz() {
   return Math.round(screen.getDisplayMatching(win.getBounds()).displayFrequency) || 60;
 }
 function configJeu(url) {
-  return { echelle: echelleDe(url), hud: reglages.hud, hertz: hertz() };
+  return { echelle: echelleDe(url), hud: reglages.hud, hertz: hertz(), mots: [phrase('{0} i/s   1 % bas {1}'), phrase('échelle {0} %')] };
 }
 function envoyerAuJeu() {
   if (!jeu) return;
@@ -215,7 +221,7 @@ ipcMain.on('echelle', interne((v) => {
   enregistrer(); envoyerAuJeu(); diffuser(); jeu.webContents.focus();
 }));
 ipcMain.on('regler', interne((cle, v) => {
-  if (cle === 'moteur' ? !MOTEURS.includes(v) : !(['hud', 'illimite', 'pubs'].includes(cle) && typeof v === 'boolean')) return;
+  if (cle === 'langue' ? !(v === 'auto' || v === 'fr' || (typeof v === 'string' && Object.hasOwn(LANGUES, v))) : cle === 'moteur' ? !MOTEURS.includes(v) : !(['hud', 'illimite', 'pubs'].includes(cle) && typeof v === 'boolean')) return;
   reglages[cle] = v;
   enregistrer();
   if (cle === 'pubs') filtrerPubs();

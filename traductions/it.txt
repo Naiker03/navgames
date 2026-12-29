@@ -1,0 +1,91 @@
+Home
+Pagina precedente
+Ricarica
+Indirizzo di un gioco o ricerca
+Indirizzo
+Aggiungi ai miei giochi
+Rimuovi dai miei giochi
+Rimuovi {0}
+Risoluzione
+Risoluzione a cui viene calcolato il gioco
+Schermo intero
+I miei giochi
+Nessun gioco salvato. Aprire un indirizzo in alto, poi fare clic su ☆ per conservarlo qui.
+Impostazioni
+Contatore dei fotogrammi al secondo
+Ctrl + Maiusc + F durante il gioco
+Blocca pubblicità e tracciamento
+Da disattivare se un portale di giochi non si avvia
+Fotogrammi al secondo illimitati
+Supera la frequenza dello schermo: l'immagine può spezzarsi e la scheda scalda di più
+Motore grafico
+Da cambiare solo se un gioco si vede male
+Automatico
+La modifica sarà applicata al prossimo avvio.
+Riavvia ora
+La versione {0} è pronta. Sarà installata alla chiusura.
+Installa ora
+Impossibile aprire {0} ({1}).
+Il gioco ha esaurito la memoria e si è fermato.
+Il gioco si è fermato in modo imprevisto.
+{0} vuole usare il microfono o la fotocamera.
+Rifiuta
+Consenti
+Lingua
+{0} FPS   1% minimo {1}
+scala {0}%
+Un browser per Windows dedicato ai giochi web: risoluzione adattata quando un gioco rallenta, contatore dei fotogrammi al secondo, tasti lasciati al gioco, pubblicità bloccata.
+Misure
+Un browser solo per i giochi web
+Quando un gioco rallenta, abbassa da solo la risoluzione. Se non serve a nulla, la rialza.
+example.com/race
+Illustrazione: una strada di notte, disegnata alla risoluzione scelta
+Provare le risoluzioni
+Provare i pulsanti: al 50% la scheda grafica calcola quattro volte meno pixel. L'applicazione scende fino al 50%; il 25% è solo un esempio.
+Che cosa offre in più
+Risoluzione per gioco
+Automatica, oppure fissa tra 50 e 100%. La scelta viene ricordata per ogni sito.
+Mostra anche i momenti peggiori (1% minimo) e la risoluzione reale del gioco.
+I tasti restano al gioco
+Ctrl + W, Ctrl + R e Ctrl + S non chiudono né ricaricano più la pagina a metà partita.
+Pubblicità e tracciamento bloccati
+Le principali reti pubblicitarie sono filtrate. Il blocco si può disattivare se un sito non si avvia.
+I giochi nella pagina iniziale
+Basta una stella per conservare un gioco. Un clic lo riapre.
+Si aggiorna da solo
+Le nuove versioni si scaricano da GitHub e si installano alla chiusura.
+Che cosa si guadagna davvero
+Usa lo stesso motore di Chrome, Chromium. A parità di risoluzione, quindi, non è più veloce.
+Il vantaggio si vede quando il limite è la scheda grafica. Se il gioco è frenato dal proprio codice, nessun browser può cambiare molto.
+Misurato a dicembre 2026 su un solo PC: Radeon RX 6900 XT, Ryzen 9 5900X, schermo 3440 × 1440.
+Prova
+FPS
+Pagina di prova limitata dalla scheda grafica, al 100%
+La stessa, con risoluzione automatica
+Gioco 3D limitato dal processore, in Chrome
+Lo stesso, in Navigateur Jeux al 100%
+Ricaricare il gioco
+Ctrl Maiusc F
+Contatore
+Strumenti di sviluppo
+Il browser si installa e si apre da solo.
+L'applicazione è recente e finora è stata provata su un solo PC. Per il resto conviene tenere il browser abituale: non ci sono schede, estensioni né gestore di password.
+All'avvio controlla su GitHub se esiste una nuova versione. Giochi e impostazioni restano sul PC.
+Software libero, con licenza GPL 3.
+Basato su Electron e Chromium. Progetto indipendente, senza legami con Google né con i giochi aperti.
+I miei altri progetti
+16 lingue, nell'applicazione e sul sito
+Funzioni
+Installa
+Lingua del sito
+Scarica per Windows
+Da tastiera
+Scaricare e aprire il programma di installazione.
+Se Windows mostra «PC protetto da Windows», fare clic su «Ulteriori informazioni», poi su «Esegui comunque».
+Perché questo avviso?
+Il programma non è firmato con un certificato a pagamento. È possibile verificare che il file sia l'originale con la sua impronta SHA-256:
+Buono a sapersi
+Codice sorgente
+Testo della licenza
+Gratis. Versione {v}, {t} MB, Windows 10 o 11 a 64 bit. Senza diritti di amministratore.
+Per disinstallarla: Impostazioni, App, App installate.

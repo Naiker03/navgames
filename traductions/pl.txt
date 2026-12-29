@@ -1,0 +1,91 @@
+Start
+Poprzednia strona
+Odśwież
+Adres gry lub wyszukiwanie
+Adres
+Dodaj do moich gier
+Usuń z moich gier
+Usuń {0}
+Rozdzielczość
+Rozdzielczość, w jakiej obliczana jest gra
+Pełny ekran
+Moje gry
+Brak zapisanych gier. Należy otworzyć adres u góry i kliknąć ☆, aby zachować go tutaj.
+Ustawienia
+Licznik klatek na sekundę
+Ctrl + Shift + F podczas gry
+Blokuj reklamy i skrypty śledzące
+Wyłączyć, jeśli portal z grami nie chce się uruchomić
+Nieograniczona liczba klatek na sekundę
+Przekracza częstotliwość ekranu: obraz może się rozrywać, a karta bardziej się nagrzewa
+Silnik graficzny
+Zmieniać tylko wtedy, gdy gra źle się wyświetla
+Automatycznie
+Zmiana zacznie działać przy następnym uruchomieniu.
+Uruchom ponownie teraz
+Wersja {0} jest gotowa. Zostanie zainstalowana przy zamknięciu.
+Zainstaluj teraz
+Nie można otworzyć {0} ({1}).
+Grze zabrakło pamięci i została zatrzymana.
+Gra nieoczekiwanie się zatrzymała.
+{0} chce użyć mikrofonu lub kamery.
+Odmów
+Zezwól
+Język
+{0} FPS   1% min. {1}
+skala {0}%
+Przeglądarka dla Windows przeznaczona tylko do gier internetowych: rozdzielczość dostosowana, gdy gra się zacina, licznik klatek na sekundę, klawisze zostawione grze, zablokowane reklamy.
+Pomiary
+Przeglądarka tylko do gier internetowych
+Gdy gra się zacina, sama obniża rozdzielczość. Jeśli to nic nie daje, podnosi ją z powrotem.
+example.com/race
+Ilustracja: droga nocą, narysowana w wybranej rozdzielczości
+Wypróbuj rozdzielczości
+Warto wypróbować przyciski: przy 50% karta graficzna oblicza cztery razy mniej pikseli. Aplikacja schodzi do 50%, a 25% to tylko przykład.
+Co oferuje dodatkowo
+Rozdzielczość dla każdej gry
+Automatyczna lub stała, od 50 do 100%. Wybór jest zapamiętywany dla każdej strony.
+Pokazuje też najgorsze momenty (1% min.) i rzeczywistą rozdzielczość gry.
+Klawisze zostają dla gry
+Ctrl + W, Ctrl + R i Ctrl + S nie zamykają już ani nie odświeżają strony w trakcie gry.
+Zablokowane reklamy i śledzenie
+Główne sieci reklamowe są filtrowane. Blokowanie można wyłączyć, jeśli strona nie chce się uruchomić.
+Gry na stronie startowej
+Wystarczy gwiazdka, aby zachować grę. Jedno kliknięcie otwiera ją ponownie.
+Sama się aktualizuje
+Nowe wersje są pobierane z GitHuba i instalowane przy zamknięciu.
+Co naprawdę można zyskać
+Używa tego samego silnika co Chrome, czyli Chromium. Przy tej samej rozdzielczości nie jest więc szybsza.
+Zysk widać, gdy ograniczeniem jest karta graficzna. Jeśli grę spowalnia jej własny kod, żadna przeglądarka niewiele tu zmieni.
+Zmierzono w grudniu 2026 na jednym komputerze: Radeon RX 6900 XT, Ryzen 9 5900X, ekran 3440 × 1440.
+Test
+FPS
+Strona testowa ograniczona przez kartę graficzną, 100%
+Ta sama strona, rozdzielczość automatyczna
+Gra 3D ograniczona przez procesor, w Chrome
+Ta sama gra, w Navigateur Jeux, 100%
+Odświeżenie gry
+Ctrl Shift F
+Licznik
+Narzędzia deweloperskie
+Przeglądarka sama się zainstaluje i otworzy.
+Aplikacja jest nowa i na razie była testowana tylko na jednym komputerze. Do reszty lepiej zachować zwykłą przeglądarkę: nie ma tu kart, rozszerzeń ani menedżera haseł.
+Przy uruchomieniu sprawdza na GitHubie, czy jest nowa wersja. Gry i ustawienia pozostają na komputerze.
+Wolne oprogramowanie na licencji GPL 3.
+Oparta na Electronie i Chromium. Niezależny projekt, niezwiązany z Google ani z otwieranymi grami.
+Moje inne projekty
+16 języków, w aplikacji i na stronie
+Funkcje
+Zainstaluj
+Język strony
+Pobierz dla Windows
+Na klawiaturze
+Pobrać i otworzyć instalator.
+Jeśli Windows wyświetli „System Windows ochronił ten komputer”, kliknąć „Więcej informacji”, a potem „Uruchom mimo to”.
+Skąd to ostrzeżenie?
+Program nie jest podpisany płatnym certyfikatem. Można sprawdzić, czy plik jest oryginalny, za pomocą odcisku SHA-256:
+Warto wiedzieć
+Kod źródłowy
+Tekst licencji
+Za darmo. Wersja {v}, {t} MB, Windows 10 lub 11, 64-bitowy. Bez uprawnień administratora.
+Aby ją odinstalować: Ustawienia, Aplikacje, Zainstalowane aplikacje.

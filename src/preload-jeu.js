@@ -1,7 +1,6 @@
 // S'exécute avant le code de chaque page (et de chaque cadre, car beaucoup de jeux sont dans une iframe).
 const { contextBridge, ipcRenderer } = require('electron');
 
-const EN = !navigator.language.startsWith('fr');
 const PALIERS = [1, 0.85, 0.75, 0.67, 0.5];
 let config = ipcRenderer.sendSync('config-jeu');
 
@@ -91,9 +90,8 @@ if (config) {
       if (toile && config.hud) {
         const tri = durees.slice(0, Math.min(n, N)).sort();
         const pire = tri[Math.floor(tri.length * 0.99)];
-        texte = EN
-          ? `${Math.round(ips)} fps   1% low ${Math.round(1000 / pire)}\n${toile.width}×${toile.height}   scale ${Math.round(echelle * 100)}%`
-          : `${Math.round(ips)} i/s   1 % bas ${Math.round(1000 / pire)}\n${toile.width}×${toile.height}   échelle ${Math.round(echelle * 100)} %`;
+        const [ligne1, ligne2] = config.mots;
+        texte = `${ligne1.replace('{0}', Math.round(ips)).replace('{1}', Math.round(1000 / pire))}\n${toile.width}×${toile.height}   ${ligne2.replace('{0}', Math.round(echelle * 100))}`;
       }
       dessiner();
     }

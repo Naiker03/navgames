@@ -1,7 +1,7 @@
 {
   "name": "navigateur-jeux",
   "productName": "Navigateur Jeux",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Navigateur dédié aux jeux web",
   "main": "src/main.js",
   "private": true,
@@ -9,7 +9,8 @@
     "start": "electron .",
     "mesure": "node outils/mesure.mjs nav",
     "test": "node outils/test.mjs",
-    "installateur": "electron-builder --win --x64 --publish never && node outils/site.mjs"
+    "installateur": "node outils/traduire.mjs && electron-builder --win --x64 --publish never && node outils/site.mjs",
+    "traduire": "node outils/traduire.mjs"
   },
   "devDependencies": {
     "electron": "^45.8.2",
@@ -34,7 +35,25 @@
     ],
     "electronLanguages": [
       "fr",
-      "en-US"
+      "en-US",
+      "en-GB",
+      "es",
+      "es-419",
+      "pt-PT",
+      "pt-BR",
+      "it",
+      "de",
+      "nl",
+      "pl",
+      "tr",
+      "ru",
+      "uk",
+      "ar",
+      "hi",
+      "zh-CN",
+      "zh-TW",
+      "ja",
+      "ko"
     ],
     "win": {
       "target": "nsis",

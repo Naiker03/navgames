@@ -1,0 +1,91 @@
+Start
+Vorige pagina
+Opnieuw laden
+Adres van een spel, of zoeken
+Adres
+Toevoegen aan mijn spellen
+Verwijderen uit mijn spellen
+{0} verwijderen
+Resolutie
+Resolutie waarop het spel wordt berekend
+Volledig scherm
+Mijn spellen
+Geen opgeslagen spellen. Open bovenaan een adres en klik op ☆ om het hier te bewaren.
+Instellingen
+Teller voor beelden per seconde
+Ctrl + Shift + F tijdens het spel
+Advertenties en trackers blokkeren
+Uitzetten als een spelportaal niet wil starten
+Onbeperkt aantal beelden per seconde
+Gaat boven de schermfrequentie: het beeld kan scheuren en de kaart wordt warmer
+Grafische engine
+Alleen wijzigen als een spel verkeerd wordt weergegeven
+Automatisch
+Deze wijziging geldt vanaf de volgende start.
+Nu opnieuw starten
+Versie {0} staat klaar. Ze wordt geïnstalleerd bij het afsluiten.
+Nu installeren
+Kan {0} niet openen ({1}).
+Het spel had te weinig geheugen en is gestopt.
+Het spel is onverwacht gestopt.
+{0} wil uw microfoon of camera gebruiken.
+Weigeren
+Toestaan
+Taal
+{0} fps   1% laagste {1}
+schaal {0}%
+Een Windows-browser speciaal voor webspellen: aangepaste resolutie als een spel hapert, teller voor beelden per seconde, toetsen blijven voor het spel, advertenties geblokkeerd.
+Metingen
+Een browser alleen voor uw webspellen
+Als een spel hapert, verlaagt hij zelf de resolutie. Helpt dat niet, dan verhoogt hij ze weer.
+example.com/race
+Illustratie: een weg bij nacht, getekend op de gekozen resolutie
+Resoluties uitproberen
+Probeer de knoppen: bij 50% berekent de grafische kaart vier keer minder pixels. De app gaat tot 50%, de 25% dient alleen als voorbeeld.
+Wat hij extra doet
+Resolutie per spel
+Automatisch, of vast tussen 50 en 100%. Uw keuze wordt per site onthouden.
+Toont ook de slechtste momenten (1% laagste) en de werkelijke resolutie van het spel.
+De toetsen blijven voor het spel
+Ctrl + W, Ctrl + R en Ctrl + S sluiten of herladen de pagina niet meer midden in een spel.
+Advertenties en trackers geblokkeerd
+De grootste advertentienetwerken worden gefilterd. Het blokkeren kan uit als een site niet wil starten.
+Uw spellen op de startpagina
+Eén ster is genoeg om een spel te bewaren. Met één klik opent u het weer.
+Werkt zichzelf bij
+Nieuwe versies worden van GitHub gedownload en bij het afsluiten geïnstalleerd.
+Wat u er echt mee wint
+Hij gebruikt dezelfde engine als Chrome, namelijk Chromium. Bij gelijke resolutie is hij dus niet sneller.
+De winst is er als de grafische kaart de beperking is. Wordt een spel afgeremd door zijn eigen code, dan kan geen enkele browser daar veel aan veranderen.
+Gemeten in december 2026 op één pc: Radeon RX 6900 XT, Ryzen 9 5900X, scherm van 3440 × 1440.
+Test
+Fps
+Testpagina beperkt door de grafische kaart, op 100%
+Dezelfde pagina, automatische resolutie
+3D-spel beperkt door de processor, in Chrome
+Hetzelfde spel, in Navigateur Jeux op 100%
+Het spel opnieuw laden
+Ctrl Shift F
+Teller
+Ontwikkelaarstools
+De browser wordt geïnstalleerd en opent vanzelf.
+De app is nieuw en is tot nu toe op slechts één pc getest. Houd uw gewone browser voor al het andere: er zijn geen tabbladen, extensies of wachtwoordbeheerder.
+Bij het opstarten controleert hij op GitHub of er een nieuwe versie is. Uw spellen en instellingen blijven op uw pc.
+Vrije software, onder de GPL 3-licentie.
+Gebaseerd op Electron en Chromium. Onafhankelijk project, zonder band met Google of met de geopende spellen.
+Mijn andere projecten
+16 talen, in de app en op de site
+Functies
+Installeren
+Taal van de site
+Downloaden voor Windows
+Met het toetsenbord
+Download en open het installatieprogramma.
+Als Windows meldt dat uw pc is beschermd, klikt u op ‘Meer informatie’ en daarna op ‘Toch uitvoeren’.
+Waarom deze waarschuwing?
+Het programma is niet ondertekend met een betaald certificaat. Met de SHA-256-vingerafdruk kunt u controleren of uw bestand het origineel is:
+Goed om te weten
+Broncode
+Licentietekst
+Gratis. Versie {v}, {t} MB, Windows 10 of 11, 64-bits. Geen beheerdersrechten nodig.
+Verwijderen: Instellingen, Apps, Geïnstalleerde apps.

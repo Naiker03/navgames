@@ -8,21 +8,22 @@ select{background:var(--fond);border-color:var(--trait);padding:0 6px}
 button:hover:not(:disabled){background:var(--trait)}button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:2px solid var(--vif);outline-offset:1px}
 #f{flex:1}#adresse{width:100%;height:32px;padding:0 12px;background:var(--fond);border:1px solid var(--trait);border-radius:6px}
-#favori{font-size:18px}#favori.oui{color:var(--vif)}#lech{color:var(--doux);white-space:nowrap}#lech select{color:var(--texte);margin-left:4px}
+#favori{font-size:18px}#favori.oui{color:var(--vif)}#lech{color:var(--doux);white-space:nowrap}#lech select{color:var(--texte);margin-inline-start:4px}
+[dir=rtl] #retour{transform:scaleX(-1)}[dir=rtl] #adresse:not(:placeholder-shown){direction:ltr;text-align:end}
 main{flex:1;overflow:auto;padding:40px max(32px,calc(50vw - 480px)) 60px}
 h1{font-size:28px;margin:0 0 18px}h2{font-size:18px;margin:44px 0 10px}
 #jeux{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .jeu{position:relative}
-.jeu .lancer{width:100%;height:84px;display:flex;align-items:center;gap:14px;text-align:left;background:var(--plan);border-color:var(--trait);padding:0 44px 0 16px}
+.jeu .lancer{width:100%;height:84px;display:flex;align-items:center;gap:14px;text-align:start;background:var(--plan);border-color:var(--trait);padding-block:0;padding-inline:16px 44px}
 .jeu .lancer:hover{border-color:var(--vif)}
 .jeu img,.jeu i{width:40px;height:40px;border-radius:8px;flex:none;object-fit:contain}
 .jeu i{display:grid;place-items:center;background:var(--trait);font:600 19px "Segoe UI"}
 .jeu div{min-width:0}.jeu b,.jeu small{display:block;overflow:hidden;text-overflow:ellipsis}
-.jeu .oter{position:absolute;top:6px;right:6px;height:26px;padding:0 8px;color:var(--doux)}
+.jeu .oter{position:absolute;top:6px;inset-inline-end:6px;height:26px;padding:0 8px;color:var(--doux)}
 small{color:var(--doux);font-size:13px}
 section{border-top:1px solid var(--trait)}
 section label{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:12px 0;border-bottom:1px solid var(--trait)}
 section small{display:block}section input{width:20px;height:20px;accent-color:var(--vif)}
-#relance button,#maj button{background:var(--vif);color:#1b1405;margin-left:8px}#relance button:hover,#maj button:hover{background:#ffc75c}
+#relance button,#maj button{background:var(--vif);color:#1b1405;margin-inline-start:8px}#relance button:hover,#maj button:hover{background:#ffc75c}
 #maj{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--plan);border:1px solid var(--trait);border-radius:6px;padding:10px 14px;margin:0 0 24px}
 #erreur{background:#4a1f1f;border-radius:6px;padding:10px 14px;margin:0 0 24px}

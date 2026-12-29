@@ -1,0 +1,91 @@
+Inicio
+Página anterior
+Recargar
+Dirección de un juego o búsqueda
+Dirección
+Añadir a mis juegos
+Quitar de mis juegos
+Quitar {0}
+Resolución
+Resolución a la que se calcula el juego
+Pantalla completa
+Mis juegos
+No hay juegos guardados. Abra una dirección arriba y haga clic en ☆ para guardarla aquí.
+Ajustes
+Contador de imágenes por segundo
+Ctrl + Mayús + F durante el juego
+Bloquear anuncios y rastreadores
+Desactívelo si un portal de juegos no arranca
+Imágenes por segundo sin límite
+Supera la frecuencia de la pantalla: la imagen puede cortarse y la tarjeta se calienta más
+Motor gráfico
+Cámbielo solo si un juego se ve mal
+Automático
+Este cambio se aplicará en el próximo inicio.
+Reiniciar ahora
+La versión {0} está lista. Se instalará al cerrar la aplicación.
+Instalar ahora
+No se pudo abrir {0} ({1}).
+El juego se quedó sin memoria y se detuvo.
+El juego se detuvo de forma inesperada.
+{0} quiere usar su micrófono o su cámara.
+Rechazar
+Permitir
+Idioma
+{0} FPS   1 % bajo {1}
+escala {0} %
+Un navegador para Windows dedicado a los juegos web: resolución adaptada cuando un juego va lento, contador de imágenes por segundo, teclas reservadas para el juego y anuncios bloqueados.
+Mediciones
+Un navegador solo para sus juegos web
+Cuando un juego va lento, baja la resolución por sí solo. Si no sirve de nada, la vuelve a subir.
+example.com/race
+Ilustración: una carretera de noche, dibujada con la resolución elegida
+Probar las resoluciones
+Pruebe los botones: al 50 %, la tarjeta gráfica calcula cuatro veces menos píxeles. La aplicación baja hasta el 50 %; el 25 % está solo como ejemplo.
+Lo que añade
+Resolución por juego
+Automática, o fija entre el 50 y el 100 %. Su elección se recuerda para cada sitio.
+También muestra los peores momentos (1 % bajo) y la resolución real del juego.
+Las teclas son para el juego
+Ctrl + W, Ctrl + R y Ctrl + S ya no cierran ni recargan la página en plena partida.
+Anuncios y rastreadores bloqueados
+Se filtran las principales redes publicitarias. El bloqueo se puede desactivar si un sitio no arranca.
+Sus juegos en el inicio
+Basta una estrella para guardar un juego. Un clic lo vuelve a abrir.
+Se actualiza solo
+Las nuevas versiones se descargan de GitHub y se instalan al cerrar la aplicación.
+Lo que gana de verdad
+Usa el mismo motor que Chrome, Chromium. Con la misma resolución, por tanto, no es más rápido.
+La mejora se nota cuando el límite es la tarjeta gráfica. Si al juego lo frena su propio código, ningún navegador puede cambiar gran cosa.
+Medido en diciembre de 2026 en un solo PC: Radeon RX 6900 XT, Ryzen 9 5900X, pantalla de 3440 × 1440.
+Prueba
+FPS
+Página de prueba limitada por la tarjeta gráfica, al 100 %
+La misma, con resolución automática
+Juego 3D limitado por el procesador, en Chrome
+El mismo, en Navigateur Jeux al 100 %
+Recargar el juego
+Ctrl Mayús F
+Contador
+Herramientas de desarrollo
+El navegador se instala y se abre solo.
+La aplicación es reciente y por ahora solo se ha probado en un PC. Conserve su navegador habitual para lo demás: no hay pestañas, extensiones ni gestor de contraseñas.
+Al iniciarse, comprueba en GitHub si hay una nueva versión. Sus juegos y ajustes se quedan en su PC.
+Software libre, con licencia GPL 3.
+Basado en Electron y Chromium. Proyecto independiente, sin relación con Google ni con los juegos abiertos.
+Mis otros proyectos
+16 idiomas, en la aplicación y en el sitio
+Funciones
+Instalar
+Idioma del sitio
+Descargar para Windows
+Con el teclado
+Descargue y abra el instalador.
+Si Windows muestra «Windows protegió su PC», haga clic en «Más información» y luego en «Ejecutar de todas formas».
+¿Por qué este aviso?
+El programa no está firmado con un certificado de pago. Puede comprobar que su archivo es el original con su huella SHA-256:
+Conviene saber
+Código fuente
+Texto de la licencia
+Gratis. Versión {v}, {t} MB, Windows 10 u 11 de 64 bits. Sin permisos de administrador.
+Para desinstalarla: Configuración, Aplicaciones, Aplicaciones instaladas.

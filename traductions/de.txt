@@ -1,0 +1,91 @@
+Startseite
+Vorherige Seite
+Neu laden
+Adresse eines Spiels oder Suche
+Adresse
+Zu meinen Spielen hinzufügen
+Aus meinen Spielen entfernen
+{0} entfernen
+Auflösung
+Auflösung, in der das Spiel berechnet wird
+Vollbild
+Meine Spiele
+Keine Spiele gespeichert. Öffnen Sie oben eine Adresse und klicken Sie auf ☆, um sie hier zu behalten.
+Einstellungen
+Anzeige der Bilder pro Sekunde
+Strg + Umschalt + F während des Spiels
+Werbung und Tracker blockieren
+Ausschalten, wenn ein Spieleportal nicht startet
+Unbegrenzte Bilder pro Sekunde
+Übersteigt die Bildfrequenz des Monitors: Das Bild kann zerreißen und die Karte wird wärmer
+Grafikschnittstelle
+Nur ändern, wenn ein Spiel falsch dargestellt wird
+Automatisch
+Diese Änderung gilt ab dem nächsten Start.
+Jetzt neu starten
+Version {0} ist bereit. Sie wird beim Schließen installiert.
+Jetzt installieren
+{0} konnte nicht geöffnet werden ({1}).
+Dem Spiel ging der Speicher aus, es wurde beendet.
+Das Spiel wurde unerwartet beendet.
+{0} möchte Ihr Mikrofon oder Ihre Kamera verwenden.
+Ablehnen
+Erlauben
+Sprache
+{0} FPS   1 % Low {1}
+Skalierung {0} %
+Ein Windows-Browser nur für Webspiele: angepasste Auflösung, wenn ein Spiel ruckelt, Anzeige der Bilder pro Sekunde, Tasten bleiben beim Spiel, Werbung wird blockiert.
+Messwerte
+Ein Browser nur für Ihre Webspiele
+Wenn ein Spiel ruckelt, senkt er die Auflösung von selbst. Bringt das nichts, erhöht er sie wieder.
+example.com/race
+Illustration: eine Straße bei Nacht, gezeichnet in der gewählten Auflösung
+Auflösungen ausprobieren
+Probieren Sie die Schaltflächen aus: Bei 50 % berechnet die Grafikkarte nur ein Viertel der Pixel. Die App geht bis auf 50 % herunter, die 25 % dienen nur als Beispiel.
+Was er zusätzlich bietet
+Auflösung pro Spiel
+Automatisch oder fest zwischen 50 und 100 %. Ihre Wahl wird für jede Website gespeichert.
+Sie zeigt auch die schlechtesten Momente (1 % Low) und die tatsächliche Auflösung des Spiels.
+Die Tasten bleiben beim Spiel
+Strg + W, Strg + R und Strg + S schließen die Seite nicht mehr mitten im Spiel und laden sie auch nicht neu.
+Werbung und Tracker blockiert
+Die wichtigsten Werbenetzwerke werden gefiltert. Die Blockierung lässt sich ausschalten, wenn eine Website nicht startet.
+Ihre Spiele auf der Startseite
+Ein Stern genügt, um ein Spiel zu behalten. Ein Klick öffnet es wieder.
+Bleibt von selbst aktuell
+Neue Versionen werden von GitHub geladen und beim Schließen installiert.
+Was Sie wirklich gewinnen
+Er verwendet dieselbe Technik wie Chrome, nämlich Chromium. Bei gleicher Auflösung ist er also nicht schneller.
+Der Gewinn zeigt sich, wenn die Grafikkarte der Engpass ist. Wird ein Spiel durch seinen eigenen Code gebremst, kann kein Browser viel ändern.
+Gemessen im Dezember 2026 auf einem einzigen PC: Radeon RX 6900 XT, Ryzen 9 5900X, Bildschirm mit 3440 × 1440.
+Test
+FPS
+Testseite mit der Grafikkarte als Engpass, bei 100 %
+Dieselbe Seite, automatische Auflösung
+3D-Spiel mit dem Prozessor als Engpass, in Chrome
+Dasselbe Spiel, in Navigateur Jeux bei 100 %
+Spiel neu laden
+Strg Umschalt F
+Anzeige
+Entwicklertools
+Der Browser wird installiert und öffnet sich von selbst.
+Die App ist noch neu und wurde bisher nur auf einem PC getestet. Behalten Sie für alles andere Ihren gewohnten Browser: Es gibt keine Tabs, keine Erweiterungen und keinen Passwortmanager.
+Beim Start prüft er auf GitHub, ob es eine neue Version gibt. Ihre Spiele und Einstellungen bleiben auf Ihrem PC.
+Freie Software unter der Lizenz GPL 3.
+Basiert auf Electron und Chromium. Unabhängiges Projekt, ohne Verbindung zu Google oder den geöffneten Spielen.
+Meine anderen Projekte
+16 Sprachen, in der App und auf der Website
+Funktionen
+Installieren
+Sprache der Website
+Für Windows herunterladen
+Mit der Tastatur
+Laden Sie das Installationsprogramm herunter und öffnen Sie es.
+Wenn Windows „Der Computer wurde durch Windows geschützt“ anzeigt, klicken Sie auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.
+Warum diese Warnung?
+Das Programm ist nicht mit einem kostenpflichtigen Zertifikat signiert. Mit dem SHA-256-Fingerabdruck können Sie prüfen, ob Ihre Datei das Original ist:
+Gut zu wissen
+Quellcode
+Lizenztext
+Kostenlos. Version {v}, {t} MB, Windows 10 oder 11 mit 64 Bit. Ohne Administratorrechte.
+Zum Deinstallieren: Einstellungen, Apps, Installierte Apps.
