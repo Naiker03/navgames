@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:">
+<title>Navigateur Jeux</title><link rel="stylesheet" href="ui.css"></head>
+<body>
+<header>
+  <button id="accueil" title="Accueil">Accueil</button>
+  <button id="retour" title="Page précédente" aria-label="Page précédente">←</button>
+  <button id="recharger" title="Recharger (F5)" aria-label="Recharger">↻</button>
+  <form id="f"><input id="adresse" placeholder="Adresse d'un jeu, ou recherche" spellcheck="false" autocomplete="off" aria-label="Adresse"></form>
+  <button id="favori" aria-label="Ajouter à mes jeux">☆</button>
+  <label id="lech" title="Résolution à laquelle le jeu est calculé">Résolution
+    <select id="echelle"><option value="auto">Auto</option><option value="1">100 %</option><option value="0.85">85 %</option><option value="0.75">75 %</option><option value="0.67">67 %</option><option value="0.5">50 %</option></select></label>
+  <button id="plein" title="Plein écran (F11)">Plein écran</button>
+</header>
+<main>
+  <p id="erreur" role="alert" hidden></p>
+  <p id="maj" hidden><span></span><button id="installer">Installer maintenant</button></p>
+  <h1>Mes jeux</h1>
+  <div id="jeux"></div>
+  <p id="vide" hidden>Aucun jeu enregistré. Ouvrez une adresse en haut, puis cliquez sur ☆ pour la garder ici.</p>
+  <h2>Réglages</h2>
+  <section>
+    <label><span>Compteur d'images par seconde<small>Ctrl + Maj + F pendant le jeu</small></span><input type="checkbox" data-cle="hud"></label>
+    <label><span>Bloquer pubs et traceurs<small>À couper si un portail de jeux refuse de démarrer</small></span><input type="checkbox" data-cle="pubs"></label>
+    <label><span>Images par seconde illimitées<small>Dépasse la fréquence de l'écran : l'image peut se déchirer et la carte chauffe plus</small></span><input type="checkbox" data-cle="illimite"></label>
+    <label><span>Moteur graphique<small>À changer seulement si un jeu s'affiche mal</small></span>
+      <select data-cle="moteur"><option value="auto">Automatique</option><option value="d3d11">Direct3D 11</option><option value="d3d11on12">Direct3D 12</option><option value="vulkan">Vulkan</option><option value="gl">OpenGL</option></select></label>
+    <p id="relance" hidden>Ce changement s'applique au prochain démarrage. <button id="relancer">Redémarrer maintenant</button></p>
+  </section>
+</main>
+<script src="anglais.js"></script>
+<script src="ui.js"></script></body></html>

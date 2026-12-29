@@ -1,0 +1,95 @@
+// Vérifie le navigateur de bout en bout sur des pages locales. node outils/test.mjs [dossier de captures] [--sans-charge] [--exe=chemin] [--langue=en]
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+const racine = path.join(import.meta.dirname, '..');
+const page = (boucles) => `<!DOCTYPE html><title>Essai</title><style>body{margin:0;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('webgl2');function t(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;g.viewport(0,0,c.width,c.height)}onresize=t;t();
+const p=g.createProgram();for(const [k,s] of [[g.VERTEX_SHADER,'#version 300 es\\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}'],[g.FRAGMENT_SHADER,'#version 300 es\\nprecision highp float;uniform float t;out vec4 o;void main(){float a=gl_FragCoord.x*.01+t;for(int i=0;i<${boucles};i++)a=sin(a*1.1+gl_FragCoord.y*.001);o=vec4(a,.3,.5,1);}']]){const x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);g.attachShader(p,x)}
+g.linkProgram(p);g.useProgram(p);const u=g.getUniformLocation(p,'t');(function f(n){g.uniform1f(u,n/1000);g.drawArrays(g.TRIANGLES,0,3);requestAnimationFrame(f)})(0)</script>`;
+const serveur = (f) => new Promise((r) => { const s = http.createServer((q, a) => { a.setHeader('content-type', 'text/html'); a.end(f(q.url)); }).listen(0, '127.0.0.1', () => r(s)); });
+const sJeu = await serveur((u) => page(u === '/lourd' ? 9000 : 10));
+const pJeu = sJeu.address().port;
+const sPortail = await serveur(() => `<!DOCTYPE html><title>Portail</title><style>body{margin:0}iframe{border:0;width:100vw;height:100vh}</style><iframe src="http://localhost:${pJeu}/leger"></iframe>`);
+const port = 9950, profil = fs.mkdtempSync(path.join(os.tmpdir(), 'nj-test-'));
+const opt = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
+const exe = opt('exe'), langue = opt('langue') || 'fr', captures = process.argv.slice(2).find((a) => !a.startsWith('--'));
+const proc = spawn(exe || path.join(racine, 'node_modules/electron/dist/electron.exe'), [`--remote-debugging-port=${port}`, `--user-data-dir=${profil}`, `--lang=${langue}`, ...(exe ? [] : [racine])]);
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+let rate = 0;
+const verifier = (nom, ok, info = '') => { console.log(ok ? 'OK   ' : 'ÉCHEC', nom, info); if (!ok) rate++; };
+const cibles = async () => (await fetch(`http://127.0.0.1:${port}/json`)).json();
+async function brancher(filtre) {
+  let c;
+  for (let i = 0; i < 40 && !c; i++) { await pause(200); c = (await cibles().catch(() => [])).find(filtre); }
+  if (!c) throw new Error('cible absente : ' + filtre);
+  const ws = new WebSocket(c.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; });
+  let id = 0; const att = new Map(); ws.onmessage = (m) => { const d = JSON.parse(m.data); att.get(d.id)?.(d); };
+  const cdp = (method, params = {}) => new Promise((r) => { att.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+  const js = async (e) => { const r = await cdp('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true, userGesture: true }); if (r.result.exceptionDetails) throw new Error(e + ' → ' + r.result.exceptionDetails.exception?.description); return r.result.result.value; };
+  return { cdp, js };
+}
+const HUD = "[...document.documentElement.children].find(e=>e.tagName==='DIV')?.textContent||''";
+const capture = async (c, nom) => { if (captures) fs.writeFileSync(path.join(captures, nom), Buffer.from((await c.cdp('Page.captureScreenshot')).result.data, 'base64')); };
+setTimeout(() => { console.log('ÉCHEC trop long'); spawn('taskkill', ['/PID', String(proc.pid), '/T', '/F']).on('exit', () => process.exit(1)); }, 75000).unref();
+try {
+  const ui = await brancher((t) => t.url.includes('ui.html'));
+  await pause(600);
+  verifier('accueil', await ui.js("document.querySelectorAll('.jeu').length===1"));
+  verifier('langue', await ui.js("document.querySelector('h1').textContent") === (langue === 'fr' ? 'Mes jeux' : 'My games'));
+  await capture(ui, `accueil-${langue}.png`);
+  const aller = (u) => ui.js(`document.getElementById('adresse').value=${JSON.stringify(u)};document.getElementById('f').requestSubmit()`);
+  await aller(`http://127.0.0.1:${pJeu}/leger`);
+  const jeu = await brancher((t) => t.url.includes('/leger'));
+  await pause(2500);
+  verifier('compteur affiché', /i\/s|fps/.test(await jeu.js(HUD)), (await jeu.js(HUD)).replace(/\s+/g, ' '));
+  verifier('page isolée', await jeu.js("typeof require==='undefined'&&typeof process==='undefined'&&typeof nav==='undefined'"));
+  verifier('fenêtre surgissante bloquée', await jeu.js("window.open('https://example.com')===null"));
+  const agent = await jeu.js('navigator.userAgent'); verifier('identité Chrome', !/Electron|avigateur/.test(agent), agent.slice(-50));
+  const l1 = await jeu.js('c.width');
+  await ui.js("const e=document.getElementById('echelle');e.value='0.5';e.onchange()"); await pause(500);
+  verifier('échelle 50 %', Math.abs(await jeu.js('c.width') - l1 / 2) <= 1, `${l1} → ${await jeu.js('c.width')}`);
+  await ui.js("document.getElementById('echelle').value='auto';document.getElementById('echelle').onchange()"); await pause(500);
+  verifier('retour auto', await jeu.js('c.width') === l1);
+  await ui.js("document.getElementById('favori').click()"); await pause(300);
+  const h = await jeu.js('innerHeight');
+  await ui.js("document.getElementById('plein').click()"); await pause(1500);
+  verifier('plein écran', await jeu.js('innerHeight===screen.height'), `${h} → ${await jeu.js('innerHeight')}`);
+  // Vraie touche Windows, envoyée seulement si notre fenêtre est au premier plan.
+  const frappe = await new Promise((r) => { let o = ''; const q = spawn('powershell', ['-NoProfile', '-Command', `Add-Type -Namespace W -Name U -MemberDefinition '[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint p); [DllImport("user32.dll")] public static extern void keybd_event(byte k, byte s, uint f, UIntPtr e);'; $p=0; [void][W.U]::GetWindowThreadProcessId([W.U]::GetForegroundWindow(), [ref]$p); if ($p -eq ${proc.pid}) { [W.U]::keybd_event(0x7A,0,0,[UIntPtr]::Zero); [W.U]::keybd_event(0x7A,0,2,[UIntPtr]::Zero); 'envoyee' } else { 'autre fenetre au premier plan' }`]); q.stdout.on('data', (x) => { o += x; }); q.on('exit', () => r(o.trim())); });
+  await pause(1500);
+  if (frappe === 'envoyee') verifier('sortie avec F11', await jeu.js('innerHeight') === h);
+  else { console.log('SAUTÉ sortie avec F11 :', frappe); await jeu.js('document.documentElement.requestFullscreen()'); await jeu.js('document.exitFullscreen()'); await pause(1500); }
+  await jeu.js('document.documentElement.requestFullscreen()'); await pause(1500);
+  verifier('plein écran demandé par le jeu', await jeu.js('innerHeight===screen.height'));
+  await jeu.js('document.exitFullscreen()'); await pause(1500);
+  verifier('puis retour', await jeu.js('innerHeight') === h);
+  await ui.js("document.getElementById('accueil').click()"); await pause(600);
+  verifier('accueil ferme le jeu', !(await cibles()).some((t) => t.url.includes('/leger')));
+  verifier('favori gardé', await ui.js("document.querySelectorAll('.jeu').length===2"));
+
+  await aller(`http://127.0.0.1:${sPortail.address().port}/`);
+  const cadre = await brancher((t) => t.type === 'iframe' && t.url.includes('/leger')); await pause(2500);
+  verifier('jeu en iframe : compteur', /i\/s|fps/.test(await cadre.js(HUD)));
+  await ui.js("document.getElementById('echelle').value='0.75';document.getElementById('echelle').onchange()"); await pause(500);
+  verifier('jeu en iframe : échelle', Math.abs(await cadre.js('devicePixelRatio') - 0.75) < 0.01);
+  await ui.js("document.getElementById('accueil').click()"); await pause(500);
+
+  if (!process.argv.includes('--sans-charge')) {
+  await aller(`http://localhost:${pJeu}/lourd`);
+  const lourd = await brancher((t) => t.url.includes('/lourd')); 
+  const suivi = [];
+  for (let i = 0; i < 9; i++) { await pause(3000); suivi.push((await lourd.js(HUD)).match(/^\d+|\d+(?= %$)/g)?.join('@')); }
+  verifier('auto : baisse et gagne', parseInt(suivi.at(-1)) > parseInt(suivi[0]) * 1.2, suivi.join('  '));
+  await ui.js("document.getElementById('accueil').click()"); await pause(300);
+  }
+  await aller('http://127.0.0.1:9/'); await pause(1500);
+  verifier('adresse morte : message', await ui.js("!document.getElementById('erreur').hidden"), await ui.js("document.getElementById('erreur').textContent"));
+} catch (e) { verifier('exécution', false, e.stack); }
+await new Promise((r) => spawn('taskkill', ['/PID', String(proc.pid), '/T', '/F']).on('exit', r));
+sJeu.closeAllConnections(); sPortail.closeAllConnections(); sJeu.close(); sPortail.close();
+await pause(500);
+fs.rmSync(profil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+console.log(rate ? `${rate} échec(s)` : 'Tout passe'); process.exit(rate ? 1 : 0);

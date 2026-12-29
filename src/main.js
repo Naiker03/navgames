@@ -1,0 +1,271 @@
+const { app, BrowserWindow, WebContentsView, Menu, dialog, ipcMain, screen, session } = require('electron');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const ANGLAIS = require('./anglais.js');
+
+const ICONE = path.join(__dirname, 'icone.ico');
+const ID = 'io.github.naiker03.navigateurjeux'; // le même que dans package.json
+const BARRE = 48;
+const ECHELLES = ['auto', 1, 0.85, 0.75, 0.67, 0.5];
+const MOTEURS = ['auto', 'd3d11', 'd3d11on12', 'vulkan', 'gl'];
+// Seules fenêtres surgissantes acceptées : les connexions à un compte.
+const CONNEXION = ['accounts.google.com', 'discord.com', 'github.com', 'login.microsoftonline.com', 'login.live.com', 'appleid.apple.com', 'www.facebook.com'];
+const PERMIS = ['pointerLock', 'fullscreen', 'keyboardLock', 'clipboard-sanitized-write', 'screen-wake-lock'];
+const PUBS = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.com', 'google-analytics.com', 'googletagmanager.com', 'adnxs.com', 'amazon-adsystem.com', 'criteo.com', 'criteo.net', 'taboola.com', 'outbrain.com', 'hotjar.com', 'scorecardresearch.com', 'pubmatic.com', 'rubiconproject.com', 'openx.net'];
+
+// ---------- Réglages ----------
+const fichier = path.join(app.getPath('userData'), 'reglages.json');
+const reglages = {
+  jeux: [{ url: 'https://istanbul.fatihd.mov/', nom: 'İstanbul Yolları' }],
+  hud: true, illimite: false, moteur: 'auto', pubs: true, echelles: {},
+};
+try { Object.assign(reglages, JSON.parse(fs.readFileSync(fichier, 'utf8'))); } catch { /* premier lancement */ }
+function enregistrer() {
+  fs.mkdirSync(path.dirname(fichier), { recursive: true });
+  fs.writeFileSync(fichier + '.tmp', JSON.stringify(reglages, null, 2));
+  fs.renameSync(fichier + '.tmp', fichier);
+}
+
+// ---------- Options Chromium (lues au démarrage seulement) ----------
+const options = app.commandLine;
+options.appendSwitch('ignore-gpu-blocklist');
+options.appendSwitch('force_high_performance_gpu');
+options.appendSwitch('disk-cache-size', String(4 * 1024 ** 3));
+options.appendSwitch('gpu-disk-cache-size-kb', String(512 * 1024));
+if (!options.hasSwitch('js-flags')) options.appendSwitch('js-flags', '--max-semi-space-size=64'); // moins de pauses du ramasse-miettes
+options.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+if (!options.hasSwitch('use-angle') && reglages.moteur !== 'auto') options.appendSwitch('use-angle', reglages.moteur);
+if (reglages.illimite) {
+  options.appendSwitch('disable-frame-rate-limit');
+  options.appendSwitch('disable-gpu-vsync');
+}
+const auDemarrage = { moteur: reglages.moteur, illimite: reglages.illimite };
+
+let win, jeu = null, plein = false, maj = null;
+
+const tr = (texte, ...v) => ((app.getLocale().startsWith('fr') ? null : ANGLAIS[texte]) || texte).replace(/\{(\d)\}/g, (_m, i) => v[i]);
+
+const estWeb = (u) => { try { return /^https?:$/.test(new URL(u).protocol); } catch { return false; } };
+const hote = (u) => { try { return new URL(u).host; } catch { return ''; } };
+const echelleDe = (u) => reglages.echelles[hote(u)] ?? 'auto';
+
+function versUrl(texte) {
+  const t = String(texte).trim();
+  if (!t) return null;
+  if (/^https?:\/\//i.test(t)) return estWeb(t) ? t : null;
+  if (/^localhost(:\d+)?(\/|$)/i.test(t)) return 'http://' + t;
+  if (!/\s/.test(t) && /^[^/]+\.[^/.]+/.test(t) && estWeb('https://' + t)) return 'https://' + t;
+  return 'https://duckduckgo.com/?q=' + encodeURIComponent(t);
+}
+
+function etat() {
+  const wc = jeu?.webContents;
+  const url = wc?.getURL() || '';
+  return {
+    enJeu: !!jeu, url, titre: wc?.getTitle() || '', charge: !!wc?.isLoading(),
+    retour: !!wc?.navigationHistory.canGoBack(), echelle: echelleDe(url),
+    favori: reglages.jeux.some((j) => j.url === url),
+    jeux: reglages.jeux, hud: reglages.hud, illimite: reglages.illimite, moteur: reglages.moteur, pubs: reglages.pubs,
+    maj, redemarrer: reglages.moteur !== auDemarrage.moteur || reglages.illimite !== auDemarrage.illimite,
+  };
+}
+const diffuser = () => { if (win && !win.isDestroyed()) win.webContents.send('etat', etat()); };
+
+function hertz() {
+  return Math.round(screen.getDisplayMatching(win.getBounds()).displayFrequency) || 60;
+}
+function configJeu(url) {
+  return { echelle: echelleDe(url), hud: reglages.hud, hertz: hertz() };
+}
+function envoyerAuJeu() {
+  if (!jeu) return;
+  const c = configJeu(jeu.webContents.getURL());
+  for (const f of jeu.webContents.mainFrame.framesInSubtree) f.send('config', c);
+}
+
+function placer() {
+  if (!jeu) return;
+  const [l, h] = win.getContentSize();
+  const y = plein ? 0 : BARRE;
+  jeu.setBounds({ x: 0, y, width: l, height: Math.max(0, h - y) });
+}
+function pleinEcran(oui) {
+  plein = oui;
+  if (win.isFullScreen() !== oui) win.setFullScreen(oui);
+  placer();
+}
+
+// Le processus du jeu et celui de la carte graphique passent avant les tâches de fond.
+function prioriser() {
+  const pids = app.getAppMetrics().filter((m) => m.type === 'GPU').map((m) => m.pid);
+  const p = jeu?.webContents.getOSProcessId();
+  if (p) pids.push(p);
+  for (const pid of pids) { try { os.setPriority(pid, os.constants.priority.PRIORITY_ABOVE_NORMAL); } catch { /* processus terminé */ } }
+}
+
+function fermerJeu() {
+  if (!jeu) return;
+  const v = jeu;
+  jeu = null;
+  win.contentView.removeChildView(v);
+  v.webContents.close();
+  if (plein) pleinEcran(false);
+  win.webContents.focus();
+  diffuser();
+}
+
+function ouvrir(url) {
+  if (!estWeb(url)) return;
+  if (!jeu) {
+    jeu = new WebContentsView({ webPreferences: {
+      preload: path.join(__dirname, 'preload-jeu.js'), partition: 'persist:jeux',
+      sandbox: true, contextIsolation: true, nodeIntegration: false, nodeIntegrationInSubFrames: true, spellcheck: false,
+    } });
+    jeu.setBackgroundColor('#000000');
+    win.contentView.addChildView(jeu);
+    placer();
+    const wc = jeu.webContents;
+    for (const e of ['did-start-loading', 'did-stop-loading', 'did-navigate', 'did-navigate-in-page', 'page-title-updated']) wc.on(e, diffuser);
+    wc.on('did-navigate', prioriser);
+    wc.on('page-favicon-updated', (_e, icones) => {
+      const j = reglages.jeux.find((x) => x.url === wc.getURL());
+      const i = icones.find((u) => u.length < 20000 && /^(https:|data:image\/)/.test(u));
+      if (j && i && j.icone !== i) { j.icone = i; enregistrer(); diffuser(); }
+    });
+    wc.on('will-navigate', (e) => { if (!estWeb(e.url)) e.preventDefault(); });
+    wc.on('did-fail-load', (_e, code, _d, u, principal) => {
+      if (principal && code !== -3) win.webContents.send('erreur', tr('Impossible d\'ouvrir {0} ({1}).', hote(u) || u, _d || code)), fermerJeu();
+    });
+    wc.on('render-process-gone', (_e, d) => {
+      if (d.reason === 'clean-exit' || jeu?.webContents !== wc) return;
+      win.webContents.send('erreur', tr(d.reason === 'oom' ? 'Le jeu a manqué de mémoire et s\'est arrêté.' : 'Le jeu s\'est arrêté brutalement.'));
+      fermerJeu();
+    });
+    wc.on('enter-html-full-screen', () => pleinEcran(true));
+    wc.on('leave-html-full-screen', () => pleinEcran(false));
+    wc.on('before-input-event', raccourcis);
+    wc.setWindowOpenHandler(({ url: u }) => {
+      if (CONNEXION.includes(hote(u)) && u.startsWith('https:')) {
+        return { action: 'allow', overrideBrowserWindowOptions: { width: 520, height: 700, autoHideMenuBar: true } };
+      }
+      return { action: 'deny' };
+    });
+  }
+  jeu.webContents.loadURL(url).catch(() => { /* traité par did-fail-load */ });
+  jeu.webContents.focus();
+  diffuser();
+}
+
+// Pas de Ctrl+W, Ctrl+R ni Ctrl+S : ces touches restent au jeu (s'accroupir et avancer ne ferme rien).
+function raccourcis(e, i) {
+  if (i.type !== 'keyDown' || i.isAutoRepeat) return;
+  if (i.key === 'F11') pleinEcran(!plein);
+  else if (i.key === 'F5') jeu?.webContents.reload();
+  else if (i.key === 'F12' && jeu) jeu.webContents.openDevTools({ mode: 'detach' });
+  else if (i.control && i.shift && i.key.toLowerCase() === 'f') { reglages.hud = !reglages.hud; enregistrer(); envoyerAuJeu(); diffuser(); }
+  else return;
+  e.preventDefault();
+}
+
+function filtrerPubs() {
+  const s = session.fromPartition('persist:jeux');
+  if (!reglages.pubs) return s.webRequest.onBeforeRequest(null);
+  s.webRequest.onBeforeRequest({ urls: PUBS.map((d) => `*://*.${d}/*`) }, (d, cb) => cb({ cancel: d.resourceType !== 'mainFrame' }));
+}
+
+// ---------- Mises à jour ----------
+// Un navigateur doit suivre les correctifs de sécurité de Chromium : la nouvelle version est téléchargée
+// depuis GitHub, vérifiée par son empreinte, puis installée à la fermeture.
+let majeur = null;
+function chercherMaj() {
+  if (!app.isPackaged) return;
+  if (!majeur) {
+    majeur = require('electron-updater').autoUpdater;
+    majeur.on('error', () => { /* hors ligne : nouvel essai plus tard */ });
+    majeur.on('update-downloaded', (i) => { maj = i.version; diffuser(); });
+  }
+  majeur.checkForUpdates().catch(() => { /* idem */ });
+}
+
+// ---------- Messages ----------
+const interne = (f) => (e, ...a) => { if (win && e.sender === win.webContents) return f(...a); };
+ipcMain.handle('etat', interne(etat));
+ipcMain.on('aller', interne((t) => { const u = versUrl(t); if (u) ouvrir(u); }));
+ipcMain.on('accueil', interne(fermerJeu));
+ipcMain.on('retour', interne(() => jeu?.webContents.navigationHistory.goBack()));
+ipcMain.on('recharger', interne(() => jeu?.webContents.reload()));
+ipcMain.on('plein', interne(() => { pleinEcran(true); jeu?.webContents.focus(); }));
+ipcMain.on('relancer', interne(() => { app.relaunch(); app.quit(); }));
+ipcMain.on('installer', interne(() => { if (maj) majeur.quitAndInstall(true, true); }));
+ipcMain.on('favori', interne(() => {
+  if (!jeu) return;
+  const url = jeu.webContents.getURL();
+  const i = reglages.jeux.findIndex((j) => j.url === url);
+  if (i >= 0) reglages.jeux.splice(i, 1);
+  else reglages.jeux.push({ url, nom: jeu.webContents.getTitle() || hote(url) });
+  enregistrer(); diffuser();
+}));
+ipcMain.on('retirer', interne((url) => { reglages.jeux = reglages.jeux.filter((j) => j.url !== url); enregistrer(); diffuser(); }));
+ipcMain.on('echelle', interne((v) => {
+  const val = v === 'auto' ? v : Number(v);
+  const h = jeu && hote(jeu.webContents.getURL());
+  if (!h || !ECHELLES.includes(val)) return;
+  reglages.echelles[h] = val;
+  enregistrer(); envoyerAuJeu(); diffuser(); jeu.webContents.focus();
+}));
+ipcMain.on('regler', interne((cle, v) => {
+  if (cle === 'moteur' ? !MOTEURS.includes(v) : !(['hud', 'illimite', 'pubs'].includes(cle) && typeof v === 'boolean')) return;
+  reglages[cle] = v;
+  enregistrer();
+  if (cle === 'pubs') filtrerPubs();
+  envoyerAuJeu(); diffuser();
+}));
+ipcMain.on('config-jeu', (e) => {
+  e.returnValue = jeu && e.sender === jeu.webContents ? configJeu(jeu.webContents.getURL() || e.senderFrame?.url) : null;
+});
+
+// ---------- Démarrage ----------
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  app.on('window-all-closed', () => app.quit());
+  app.whenReady().then(() => {
+    app.setAppUserModelId(ID);
+    Menu.setApplicationMenu(null);
+    const s = session.fromPartition('persist:jeux');
+    s.setUserAgent(s.getUserAgent().replace(/ (navigateur-?jeux|Electron)\/\S+/gi, ''));
+    s.setPermissionCheckHandler((_w, p) => PERMIS.includes(p));
+    s.setPermissionRequestHandler((_w, p, cb, d) => {
+      if (PERMIS.includes(p)) return cb(true);
+      if (p !== 'media') return cb(false);
+      dialog.showMessageBox(win, { type: 'question', message: tr('{0} veut utiliser votre micro ou votre caméra.', hote(d.requestingUrl)), buttons: [tr('Refuser'), tr('Autoriser')], defaultId: 0, cancelId: 0 })
+        .then((r) => cb(r.response === 1));
+    });
+    filtrerPubs();
+
+    win = new BrowserWindow({
+      width: 1600, height: 900, minWidth: 760, minHeight: 480, backgroundColor: '#101418', show: false, title: 'Navigateur Jeux', icon: ICONE,
+      webPreferences: { preload: path.join(__dirname, 'preload-ui.js'), sandbox: true, contextIsolation: true },
+    });
+    // Pour qu'épingler à la barre des tâches relance bien le navigateur, avec son icône.
+    win.setAppDetails({ appId: ID, appIconPath: app.isPackaged ? process.execPath : ICONE, appIconIndex: 0, relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${path.join(__dirname, '..')}"`, relaunchDisplayName: 'Navigateur Jeux' });
+    win.webContents.on('will-navigate', (e) => e.preventDefault());
+    win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+    win.webContents.on('before-input-event', raccourcis);
+    win.on('resize', placer);
+    win.on('leave-full-screen', () => pleinEcran(false));
+    win.on('moved', envoyerAuJeu);
+    win.on('focus', () => { if (jeu) jeu.webContents.focus(); });
+    win.once('ready-to-show', () => {
+      if (!options.hasSwitch('fenetre')) win.maximize();
+      win.show();
+      const u = options.getSwitchValue('ouvrir');
+      if (u) { ouvrir(versUrl(u)); if (options.hasSwitch('plein-ecran')) pleinEcran(true); }
+    });
+    win.loadFile(path.join(__dirname, 'ui.html'));
+    setInterval(prioriser, 15000).unref();
+    setTimeout(chercherMaj, 4000);
+    setInterval(chercherMaj, 6 * 3600 * 1000).unref();
+  });
+}

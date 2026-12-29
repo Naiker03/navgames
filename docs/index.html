@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navigateur Jeux</title>
+<meta name="description" content="Un navigateur Windows réservé aux jeux web : résolution adaptée quand un jeu rame, compteur d'images par seconde, touches laissées au jeu, pubs bloquées.">
+<link rel="icon" href="icone.ico">
+<script>
+// Langue : lien ?lang=xx, puis choix enregistré, puis navigateur, puis anglais.
+const LANGS={fr:'Français',en:'English'};
+function pickLang(){
+  let saved=null;try{saved=localStorage.getItem('langue')}catch(e){}
+  for(const w of [new URLSearchParams(location.search).get('lang'),saved,...(navigator.languages||[navigator.language])]){const c=(w||'').toLowerCase().split('-')[0];if(Object.hasOwn(LANGS,c))return c}
+  return 'en';
+}
+</script>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:500 900;font-stretch:112%;font-display:swap}
+:root{color-scheme:light dark;--v:#f2b544;--k:#1a2026;--bg:light-dark(#fff,#101418);--ink:light-dark(#1a2026,#e9eef0);--line:light-dark(#d5dadd,#38434c);--trait:light-dark(#a86f00,#f2b544)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,nav{font-family:Archivo,"Segoe UI",sans-serif;font-stretch:112%}
+h1{font-size:clamp(36px,5vw,54px);line-height:1.03;font-weight:850;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-weight:800;margin:0 0 28px;text-wrap:balance}
+h3{font-size:20px;font-weight:750;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px;max-width:64ch}a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.k{background:var(--k);color:#e9eef0}.v{background:var(--v);color:var(--k)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;font-weight:650;font-size:16px;margin-bottom:clamp(28px,4vw,52px)}
+nav b{margin-inline-end:auto;font-size:19px;font-weight:850;display:flex;align-items:center;gap:10px}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+nav select{font:inherit;color:inherit;background:transparent;border:1.5px solid currentColor;border-radius:9px;min-height:44px;padding:0 10px;cursor:pointer}nav option{color:#1a2026;background:#fff}
+.top{padding-top:18px}.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.btn{display:inline-block;background:var(--v);color:var(--k);font-weight:750;font-size:18px;padding:16px 26px;border-radius:12px;text-decoration:none}.btn:hover{background:#ffc75c}
+.v .btn{background:var(--k);color:#fff}.v .btn:hover{background:#000}
+.small{font-size:15px;margin-top:14px}
+.win{background:#101418;border:1px solid #3b4650;border-radius:12px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:14px}.bar span{flex:1;background:#1a2026;border:1px solid #38434c;border-radius:6px;padding:4px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.jeu{position:relative;aspect-ratio:16/9;overflow:hidden}.jeu canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;top:8px;right:8px;background:rgba(10,14,18,.82);border-radius:6px;padding:4px 9px;font:600 13px/1.4 Consolas,monospace;font-variant-numeric:tabular-nums}
+.pre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px}.pre b{font-size:14px;font-weight:600;margin-inline-end:4px}
+.pre button{font:600 14px "Segoe UI",sans-serif;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid #5a6670;background:none;color:#fff;cursor:pointer}.pre button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:var(--k)}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(24px,5vw,72px)}.f>div{border-top:3px solid var(--trait);padding-top:16px}.f p{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+ol{margin:0;padding-inline-start:1.3em}ol li{padding:6px 0 6px 6px}ol li::marker{font-weight:800}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;margin:0}.keys div{display:flex;gap:12px;align-items:center}.keys dt{flex:none;text-align:center;border:1.5px solid currentColor;border-bottom-width:4px;border-radius:8px;padding:5px 10px;font-weight:700}.keys dd{margin:0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:start;padding-bottom:10px;font-size:15px}th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child,th:last-child{text-align:end;padding-right:0;white-space:nowrap}
+code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}footer{font-size:15px}footer p{max-width:80ch}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.f,.keys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="band k top"><div class="in">
+<nav><b><img src="icone.ico" width="32" height="32" alt="">Navigateur Jeux</b><a href="#fonctions">Fonctionnalités</a><a href="#mesures">Mesures</a><a href="#installer">Installer</a><select id="lang" aria-label="Langue du site"></select></nav>
+<main class="hero"><div>
+<h1>Un navigateur rien que pour vos jeux web</h1>
+<p>Quand un jeu rame, il baisse sa résolution tout seul. Si ça n'apporte rien, il la remonte.</p>
+<p style="margin-top:26px"><a class="btn" href="https://github.com/Naiker03/navigateur-jeux/releases/latest/download/Installer-NavigateurJeux.exe">Télécharger pour Windows</a></p>
+<p class="small"><span>Gratuit, code ouvert.</span> <span>Version</span> <span data-version>1.0.0</span>, <span data-taille>113</span> <span>Mo, Windows 10 ou 11 en 64 bits. Sans droits administrateur.</span></p>
+</div>
+<div class="win"><div class="bar" aria-hidden="true"><span>exemple.com/course</span>☆</div>
+<div class="jeu"><canvas id="scene" role="img" aria-label="Illustration : une route de nuit, dessinée à la résolution choisie"></canvas><div class="hud" id="hud"></div></div>
+<div class="pre" role="group" aria-label="Essayer les résolutions"><b>Résolution</b><button data-e="1" aria-pressed="true">100 %</button><button data-e="0.75" aria-pressed="false">75 %</button><button data-e="0.5" aria-pressed="false">50 %</button><button data-e="0.25" aria-pressed="false">25 %</button></div></div>
+</main>
+<p class="small" style="margin-top:22px">Essayez les boutons : à 50 %, la carte graphique calcule quatre fois moins de points. L'application descend jusqu'à 50 %, le 25 % est là pour l'exemple.</p>
+</div></div>
+
+<section class="band" id="fonctions"><div class="in"><h2>Ce qu'il fait de plus</h2><div class="f">
+<div><h3>Résolution par jeu</h3><p>Automatique, ou fixée entre 50 et 100 %. Votre choix est retenu pour chaque site.</p></div>
+<div><h3>Compteur d'images par seconde</h3><p>Il affiche aussi les pires moments (1 % bas) et la résolution réelle du jeu.</p></div>
+<div><h3>Les touches restent au jeu</h3><p>Ctrl + W, Ctrl + R et Ctrl + S ne ferment ni ne rechargent plus la page en pleine partie.</p></div>
+<div><h3>Pubs et traceurs bloqués</h3><p>Les principales régies sont filtrées. Le blocage se coupe si un site refuse de démarrer.</p></div>
+<div><h3>Vos jeux sur l'accueil</h3><p>Une étoile suffit pour garder un jeu. Un clic le relance.</p></div>
+<div><h3>À jour tout seul</h3><p>Les nouvelles versions se téléchargent depuis GitHub et s'installent à la fermeture.</p></div>
+</div></div></section>
+
+<section class="band" id="mesures" style="padding-top:0"><div class="in two"><div><h2>Ce que vous y gagnez vraiment</h2>
+<p>Il utilise le même moteur que Chrome, Chromium. À résolution égale, il n'est donc pas plus rapide.</p>
+<p>Le gain apparaît quand la carte graphique est la limite. Si le jeu est freiné par son propre code, aucun navigateur n'y change grand-chose.</p></div>
+<div><table><caption>Mesuré en décembre 2026 sur un seul PC : Radeon RX 6900 XT, Ryzen 9 5900X, écran 3440 × 1440.</caption>
+<tr><th scope="col">Essai</th><th scope="col">Images/s</th></tr>
+<tr><td>Page de test limitée par la carte graphique, à 100 %</td><td>65</td></tr>
+<tr><td>La même, résolution automatique</td><td>114</td></tr>
+<tr><td>Jeu 3D limité par le processeur, dans Chrome</td><td>70–85</td></tr>
+<tr><td>Le même, dans Navigateur Jeux à 100 %</td><td>59–86</td></tr></table></div></div></section>
+
+<section class="band v"><div class="in"><h2>Au clavier</h2><dl class="keys">
+<div><dt>F11</dt><dd>Plein écran</dd></div><div><dt>F5</dt><dd>Recharger le jeu</dd></div><div><dt>Ctrl Maj F</dt><dd>Compteur</dd></div><div><dt>F12</dt><dd>Outils de développement</dd></div></dl></div></section>
+
+<section class="band" id="installer"><div class="in"><h2>Installer</h2><div class="two"><div><ol><li>Téléchargez et ouvrez l'installateur.</li><li>Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</li><li>Le navigateur s'installe et s'ouvre tout seul.</li></ol><p style="margin-top:24px"><a class="btn" href="https://github.com/Naiker03/navigateur-jeux/releases/latest/download/Installer-NavigateurJeux.exe">Télécharger pour Windows</a></p></div>
+<div><h3>Pourquoi cet avertissement ?</h3><p>Le programme n'est pas signé avec un certificat payant. Vous pouvez vérifier que votre fichier est bien l'original avec son empreinte SHA-256 :</p><p><code data-empreinte>a2503192bd2214326e849cb01ebe5295a0acc2b16c4f6e5a55d88d8f8108de64</code></p><h3 style="margin-top:26px">Bon à savoir</h3><p>L'application est récente et n'a été testée que sur un seul PC à ce jour. Gardez votre navigateur habituel pour le reste : il n'y a ni onglets, ni extensions, ni gestionnaire de mots de passe.</p><p>Au démarrage, il vérifie sur GitHub s'il existe une nouvelle version. Vos jeux et réglages restent sur votre PC.</p><p>Pour le désinstaller : Paramètres, Applications, Applications installées.</p></div></div></div></section>
+
+<footer class="band k" style="padding-block:36px"><div class="in"><p><span>Logiciel libre, sous licence GPL 3.</span> <a href="https://github.com/Naiker03/navigateur-jeux">Code source</a> · <a href="https://github.com/Naiker03/navigateur-jeux/blob/main/LICENSE">Texte de la licence</a></p><p><span>Construit avec</span> <a href="https://www.electronjs.org/">Electron</a> <span>et Chromium. Projet indépendant, sans lien avec Google ni avec les jeux ouverts.</span></p><p><a href="https://naiker03.github.io/">Mes autres projets</a></p></div></footer>
+<script src="en.js"></script>
+<script>{
+// Scène dessinée sur un vrai canvas : seul son nombre de points change, comme dans l'application.
+const c=document.getElementById('scene'),hud=document.getElementById('hud'),boutons=[...document.querySelectorAll('[data-e]')];let e=1;
+function dessiner(){
+  const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,Math.round(r.width*d*e));c.height=Math.max(1,Math.round(r.height*d*e));
+  const g=c.getContext('2d');g.scale(c.width/1600,c.height/900);
+  let s=g.createLinearGradient(0,0,0,470);s.addColorStop(0,'#0c1a33');s.addColorStop(.65,'#3a3f74');s.addColorStop(1,'#e08a5a');g.fillStyle=s;g.fillRect(0,0,1600,470);
+  let n=7;const h=()=>(n=n*16807%2147483647)/2147483647;
+  g.fillStyle='#fff';for(let i=0;i<110;i++){g.globalAlpha=.3+h()*.7;const t=1+h()*2;g.fillRect(h()*1600,h()*260,t,t)}g.globalAlpha=1;
+  for(let x=0;x<1600;){const w=34+h()*62,m=1-Math.abs(x-800)/1100,k=40+h()*200*(1.25-m);g.fillStyle='#171c33';g.fillRect(x,470-k,w,k);g.fillStyle='#ffd27a';for(let y=478-k;y<460;y+=13)for(let u=x+6;u<x+w-7;u+=11)if(h()<.36)g.fillRect(u,y,4,6);x+=w+2}
+  s=g.createLinearGradient(0,470,0,900);s.addColorStop(0,'#2b2f45');s.addColorStop(1,'#10131f');g.fillStyle=s;g.fillRect(0,470,1600,430);
+  const q=(a,b,y0,y1,f)=>{const t=y=>(y-470)/430;g.fillStyle=f;g.beginPath();g.moveTo(800+a*t(y0),y0);g.lineTo(800+b*t(y0),y0);g.lineTo(800+b*t(y1),y1);g.lineTo(800+a*t(y1),y1);g.fill()};
+  q(-1000,1000,470,900,'#33384a');q(-985,-955,470,900,'#f3efe6');q(955,985,470,900,'#f3efe6');
+  for(let z=1;z<30;z++){const a=470+430/(z*.9+.1),b=470+430/(z*.9+.45);if(b<900){q(-345,-320,Math.min(900,b),Math.min(900,a),'#f3efe6');q(320,345,Math.min(900,b),Math.min(900,a),'#f3efe6')}}
+  for(let z=14;z>=1;z--){const t=1/(z*.8+.35),y=470+430*t;for(const k of[-1,1]){const x=800+k*1130*t;g.strokeStyle='#8a90a6';g.lineWidth=16*t;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-900*t);g.lineTo(x-k*260*t,y-930*t);g.stroke();g.fillStyle='#ffe2a0';g.fillRect(x-k*260*t-34*t,y-930*t,68*t,16*t)}}
+  const v=(x,y,k,f)=>{g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.ellipse(0,4,165,16,0,0,7);g.fill();g.fillStyle='#090b12';g.fillRect(-140,-42,50,46);g.fillRect(90,-42,50,46);g.fillStyle=f;g.beginPath();g.roundRect(-150,-112,300,88,22);g.fill();g.beginPath();g.moveTo(-112,-106);g.lineTo(-80,-174);g.quadraticCurveTo(0,-190,80,-174);g.lineTo(112,-106);g.fill();g.fillStyle='#121827';g.beginPath();g.moveTo(-94,-110);g.lineTo(-69,-164);g.quadraticCurveTo(0,-176,69,-164);g.lineTo(94,-110);g.fill();g.fillStyle='#ff4b3a';g.fillRect(-138,-94,58,16);g.fillRect(80,-94,58,16);g.fillStyle='#f4f1e8';g.fillRect(-40,-72,80,24);g.fillStyle='#1a2026';g.font='700 19px Consolas,monospace';g.textAlign='center';g.fillText('JEU 16',0,-53);g.restore()};
+  v(1010,585,.42,'#7d8aa8');v(655,545,.26,'#b9563f');v(800,815,1.35,'#f2b544');
+  hud.textContent=c.width+'×'+c.height+'   '+Math.round(e*100)+' %';
+}
+boutons.forEach(b=>b.onclick=()=>{e=+b.dataset.e;boutons.forEach(x=>x.setAttribute('aria-pressed',x===b));dessiner()});
+new ResizeObserver(dessiner).observe(c.parentNode);
+
+// Chaque texte français sert de clé vers en.js.
+const items=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walk.nextNode()){const t=walk.currentNode,k=t.data.trim();if(k&&!t.parentNode.closest('script,.hud'))items.push([t.data,k,x=>t.data=x])}
+document.querySelectorAll('[aria-label]').forEach(x=>{const k=x.getAttribute('aria-label');items.push([k,k,v=>x.setAttribute('aria-label',v)])});
+const meta=document.querySelector('meta[name=description]');items.push([meta.content,meta.content,v=>meta.content=v]);
+const select=document.getElementById('lang');
+function show(l){document.documentElement.lang=l;select.value=l;for(const [t,k,set] of items)set(l==='en'&&EN[k]?t.replace(k,()=>EN[k]):t)}
+for(const l in LANGS)select.add(new Option(LANGS[l],l));
+select.onchange=()=>{try{localStorage.setItem('langue',select.value)}catch(e){}show(select.value)};
+show(pickLang());
+}</script></body></html>

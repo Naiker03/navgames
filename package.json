@@ -1,0 +1,67 @@
+{
+  "name": "navigateur-jeux",
+  "productName": "Navigateur Jeux",
+  "version": "1.0.0",
+  "description": "Navigateur dédié aux jeux web",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "mesure": "node outils/mesure.mjs nav",
+    "test": "node outils/test.mjs",
+    "installateur": "electron-builder --win --x64 --publish never && node outils/site.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "author": "Naiker03",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://naiker03.github.io/navigateur-jeux/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Naiker03/navigateur-jeux.git"
+  },
+  "build": {
+    "appId": "io.github.naiker03.navigateurjeux",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/icone.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Installer-NavigateurJeux.${ext}",
+      "shortcutName": "Navigateur Jeux"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Naiker03",
+      "repo": "navigateur-jeux"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  }
+}

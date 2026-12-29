@@ -1,0 +1,30 @@
+# Navigateur Jeux
+
+Un navigateur Windows réservé aux jeux web, basé sur [Electron](https://www.electronjs.org/) : résolution adaptée quand un jeu rame, compteur d'images par seconde, touches laissées au jeu, pubs bloquées. En français et en anglais.
+
+**[Site et téléchargement](https://naiker03.github.io/navigateur-jeux/)**
+
+## Lancer et compiler
+
+Il faut [Node.js](https://nodejs.org/) 22 ou plus récent.
+
+```
+npm install
+npm start                # lance l'application
+npm test                 # la vérifie de bout en bout (ouvre une fenêtre, charge la carte graphique)
+npm run installateur     # crée dist/Installer-NavigateurJeux.exe et met à jour le site
+```
+
+`node outils/test.mjs --sans-charge` saute l'essai qui charge la carte graphique. `node outils/mesure.mjs chrome` ou `nav` compare les images par seconde sur un jeu réel.
+
+## Publier une version
+
+1. Changer `version` dans `package.json`, puis `npm run installateur`.
+2. Créer la version GitHub `vX.Y.Z` avec trois fichiers de `dist/` : l'installateur, son `.blockmap` et `latest.yml`. Les applications installées se mettent à jour grâce à eux.
+3. Pousser `docs/`.
+
+Mettre Electron à jour régulièrement : il apporte les correctifs de sécurité de Chromium.
+
+## Licence
+
+GPL 3 ou ultérieure, voir [LICENSE](LICENSE). La police du site, Archivo, est sous licence SIL Open Font License.
