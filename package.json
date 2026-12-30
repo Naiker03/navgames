@@ -19,7 +19,7 @@
   "dependencies": {
     "electron-updater": "^6.8.11"
   },
-  "author": "Naiker03",
+  "author": "NaikeR",
   "license": "GPL-3.0-or-later",
   "homepage": "https://naiker03.github.io/navigateur-jeux/",
   "repository": {
