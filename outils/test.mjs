@@ -1,10 +1,11 @@
-// Vérifie le navigateur de bout en bout sur des pages locales. node outils/test.mjs [dossier de captures] [--sans-charge] [--exe=chemin] [--langue=en]
+// Vérifie le navigateur de bout en bout sur des pages locales. node outils/test.mjs [dossier de captures] [--sans-charge] [--exe=chemin] [--langue=en] [--partie=base|local] [--page=adresse à essayer]
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 const racine = path.join(import.meta.dirname, '..');
 const page = (boucles) => `<!DOCTYPE html><title>Essai</title><style>body{margin:0;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script>
 const c=document.getElementById('c'),g=c.getContext('webgl2');function t(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;g.viewport(0,0,c.width,c.height)}onresize=t;t();
@@ -14,12 +15,13 @@ const serveur = (f) => new Promise((r) => { const s = http.createServer((q, a) =
 const sJeu = await serveur((u) => page(u === '/lourd' ? 9000 : 10));
 const pJeu = sJeu.address().port;
 const sPortail = await serveur(() => `<!DOCTYPE html><title>Portail</title><style>body{margin:0}iframe{border:0;width:100vw;height:100vh}</style><iframe src="http://localhost:${pJeu}/leger"></iframe>`);
-const port = 9950, profil = fs.mkdtempSync(path.join(os.tmpdir(), 'nj-test-'));
+const partie = process.argv.find((a) => a.startsWith('--partie='))?.slice(9);
+const port = partie === 'local' ? 9951 : 9950, profil = fs.mkdtempSync(path.join(os.tmpdir(), 'nj-test-'));
 const opt = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const exe = opt('exe'), langue = opt('langue') || 'fr', captures = process.argv.slice(2).find((a) => !a.startsWith('--'));
 const proc = spawn(exe || path.join(racine, 'node_modules/electron/dist/electron.exe'), [`--remote-debugging-port=${port}`, `--user-data-dir=${profil}`, `--lang=${langue}`, ...(exe ? [] : [racine])]);
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-let rate = 0;
+let rate = 0, dernierAppel = '';
 const verifier = (nom, ok, info = '') => { console.log(ok ? 'OK   ' : 'ÉCHEC', nom, info); if (!ok) rate++; };
 const cibles = async () => (await fetch(`http://127.0.0.1:${port}/json`)).json();
 async function brancher(filtre) {
@@ -28,13 +30,13 @@ async function brancher(filtre) {
   if (!c) throw new Error('cible absente : ' + filtre);
   const ws = new WebSocket(c.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; });
   let id = 0; const att = new Map(); ws.onmessage = (m) => { const d = JSON.parse(m.data); att.get(d.id)?.(d); };
-  const cdp = (method, params = {}) => new Promise((r) => { att.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+  const cdp = (method, params = {}) => { dernierAppel = method + ' ' + (params.expression || '').slice(0, 120); return new Promise((r) => { att.set(++id, r); ws.send(JSON.stringify({ id, method, params })); }); };
   const js = async (e) => { const r = await cdp('Runtime.evaluate', { expression: e, returnByValue: true, awaitPromise: true, userGesture: true }); if (r.result.exceptionDetails) throw new Error(e + ' → ' + r.result.exceptionDetails.exception?.description); return r.result.result.value; };
   return { cdp, js };
 }
 const HUD = "[...document.documentElement.children].find(e=>e.tagName==='DIV')?.textContent||''";
 const capture = async (c, nom) => { if (captures) fs.writeFileSync(path.join(captures, nom), Buffer.from((await c.cdp('Page.captureScreenshot')).result.data, 'base64')); };
-setTimeout(() => { console.log('ÉCHEC trop long'); spawn('taskkill', ['/PID', String(proc.pid), '/T', '/F']).on('exit', () => process.exit(1)); }, 75000).unref();
+setTimeout(() => { console.log('ÉCHEC trop long, après :', dernierAppel); spawn('taskkill', ['/PID', String(proc.pid), '/T', '/F']).on('exit', () => process.exit(1)); }, 75000).unref();
 try {
   const ui = await brancher((t) => t.url.includes('ui.html'));
   await pause(600);
@@ -42,6 +44,8 @@ try {
   const LANGUES = createRequire(import.meta.url)('../src/langues.js');
   const titre = () => ui.js("document.querySelector('h1').textContent"), choisir = async (l) => { await ui.js(`(()=>{const s=document.querySelector('[data-cle=langue]');s.value='${l}';s.onchange()})()`); await pause(120); };
   verifier('langue du PC', await titre() === (langue === 'fr' ? 'Mes jeux' : LANGUES[langue]['Mes jeux']), await titre());
+  const aller = (u) => ui.js(`document.getElementById('adresse').value=${JSON.stringify(u)};document.getElementById('f').requestSubmit()`);
+  if (partie !== 'local') {
   const rates = [];
   for (const l of Object.keys(LANGUES)) {
     await choisir(l);
@@ -52,7 +56,6 @@ try {
   verifier('les 16 langues', !rates.length, rates.join());
   await choisir('auto');
   await capture(ui, `accueil-${langue}.png`);
-  const aller = (u) => ui.js(`document.getElementById('adresse').value=${JSON.stringify(u)};document.getElementById('f').requestSubmit()`);
   await aller(`http://127.0.0.1:${pJeu}/leger`);
   const jeu = await brancher((t) => t.url.includes('/leger'));
   await pause(2500);
@@ -96,6 +99,37 @@ try {
   for (let i = 0; i < 9; i++) { await pause(3000); suivi.push((await lourd.js(HUD)).match(/^\d+|\d+(?= %$)/g)?.join('@')); }
   verifier('auto : baisse et gagne', parseInt(suivi.at(-1)) > parseInt(suivi[0]) * 1.2, suivi.join('  '));
   await ui.js("document.getElementById('accueil').click()"); await pause(300);
+  }
+  }
+  if (partie !== 'base') {
+  // Jeu enregistré sur le PC.
+  const local = path.join(profil, 'mon jeu é'); fs.mkdirSync(local);
+  fs.writeFileSync(path.join(local, 'essai.js'), "document.title='Local';window.pret=1");
+  for (const n of ['index', 'deux']) fs.writeFileSync(path.join(local, n + '.html'), '<!DOCTYPE html><meta charset=utf-8><title>x</title><script src="essai.js"></script>');
+  const fichier = pathToFileURL(path.join(local, 'index.html')).href;
+  for (const [nom, u] of [['file:///', fichier], ['chemin entre guillemets', `"${path.join(local, 'index.html')}"`]]) {
+    await aller(u); const f = await brancher((t) => t.url === fichier); await pause(500);
+    verifier('fichier du PC : ' + nom, await f.js('window.pret===1'));
+    if (nom === 'file:///') {
+      await ui.js("document.getElementById('echelle').value='0.5';document.getElementById('echelle').onchange()"); await pause(400);
+      verifier('fichier du PC : échelle', Math.abs(await f.js('devicePixelRatio') - 0.5) < 0.01);
+      await ui.js("document.getElementById('favori').click()"); await pause(300);
+      verifier('fichier du PC : favori', (await ui.js("document.getElementById('jeux').textContent")).includes('mon jeu é/index.html'));
+      await f.js("location.href='deux.html'"); await brancher((t) => t.url.endsWith('/deux.html'));
+    }
+    await ui.js("document.getElementById('accueil').click()"); await pause(400);
+  }
+  await aller(`http://127.0.0.1:${pJeu}/leger`);
+  const site = await brancher((t) => t.url.includes('/leger')); await pause(500);
+  await site.js(`location.href=${JSON.stringify(fichier)}`).catch(() => {}); await pause(800);
+  verifier('un site ne peut pas ouvrir un fichier', (await cibles()).some((t) => t.url.includes('/leger')) && !(await cibles()).some((t) => t.url === fichier));
+  await ui.js("document.getElementById('accueil').click()"); await pause(400);
+  for (const u of ['file://serveur/x/index.html', 'file:///C:/Windows/win.ini']) {
+    await aller(u); await pause(400);
+    verifier('refusé : ' + u, !(await cibles()).some((t) => t.url.startsWith('file:') && !t.url.includes('ui.html')) && await ui.js("!document.getElementById('erreur').hidden"));
+  }
+  const reel = opt('page');
+  if (reel) { await aller(reel); const p = await brancher((t) => t.url === reel); await pause(2500); verifier('page demandée', true, await p.js("document.title+' | '+document.body.innerText.slice(0,150)")); await capture(p, 'page.png'); await ui.js("document.getElementById('accueil').click()"); await pause(400); }
   }
   await aller('http://127.0.0.1:9/'); await pause(1500);
   verifier('adresse morte : message', await ui.js("!document.getElementById('erreur').hidden"), await ui.js("document.getElementById('erreur').textContent"));

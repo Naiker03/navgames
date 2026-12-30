@@ -24,7 +24,7 @@ function carte(j) {
   const lettre = () => el('i', { textContent: (j.nom || '?')[0].toUpperCase() });
   let icone = lettre();
   if (j.icone) { icone = el('img', { src: j.icone, alt: '' }); icone.onerror = () => icone.replaceWith(lettre()); }
-  const lancer = el('button', { className: 'lancer' }, icone, el('div', {}, el('b', { textContent: j.nom }), el('small', { textContent: new URL(j.url).host })));
+  const lancer = el('button', { className: 'lancer' }, icone, el('div', {}, el('b', { textContent: j.nom }), el('small', { textContent: new URL(j.url).host || decodeURI(j.url).split('/').slice(-2).join('/') })));
   lancer.onclick = () => { $('erreur').hidden = true; nav.envoyer('aller', j.url); };
   const oter = el('button', { className: 'oter', textContent: '✕', title: tr('Retirer de mes jeux') });
   oter.setAttribute('aria-label', tr('Retirer {0}', j.nom));

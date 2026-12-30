@@ -1,7 +1,7 @@
 {
   "name": "navigateur-jeux",
   "productName": "Navigateur Jeux",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Navigateur dédié aux jeux web",
   "main": "src/main.js",
   "private": true,

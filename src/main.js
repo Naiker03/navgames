@@ -2,6 +2,7 @@ const { app, BrowserWindow, WebContentsView, Menu, dialog, ipcMain, screen, sess
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const LANGUES = require('./langues.js');
 
 const ICONE = path.join(__dirname, 'icone.ico');
@@ -53,12 +54,18 @@ const phrase = (texte) => LANGUES[langue()]?.[texte] || texte;
 const tr = (texte, ...v) => phrase(texte).replace(/\{(\d)\}/g, (_m, i) => v[i]);
 
 const estWeb = (u) => { try { return /^https?:$/.test(new URL(u).protocol); } catch { return false; } };
+// Page HTML de ce PC. Les adresses réseau (file://serveur/...) sont refusées : Windows y enverrait les identifiants de session.
+const estLocal = (u) => { try { const x = new URL(u); return x.protocol === 'file:' && !x.host && /^\/[a-z]:\/(?!\/).*\.html?$/i.test(x.pathname); } catch { return false; } };
 const hote = (u) => { try { return new URL(u).host; } catch { return ''; } };
-const echelleDe = (u) => reglages.echelles[hote(u)] ?? 'auto';
+// L'échelle est retenue par site, ou par fichier pour un jeu du PC.
+const cleEchelle = (u) => hote(u) || (estLocal(u) ? 'file:' + new URL(u).pathname : '');
+const echelleDe = (u) => reglages.echelles[cleEchelle(u)] ?? 'auto';
 
 function versUrl(texte) {
-  const t = String(texte).trim();
+  const t = String(texte).trim().replace(/^"(.*)"$/, '$1'); // « Copier en tant que chemin d'accès » ajoute des guillemets
   if (!t) return null;
+  if (/^file:/i.test(t)) return t;
+  if (/^[a-z]:[\\/]/i.test(t)) return pathToFileURL(t).href;
   if (/^https?:\/\//i.test(t)) return estWeb(t) ? t : null;
   if (/^localhost(:\d+)?(\/|$)/i.test(t)) return 'http://' + t;
   if (!/\s/.test(t) && /^[^/]+\.[^/.]+/.test(t) && estWeb('https://' + t)) return 'https://' + t;
@@ -122,7 +129,7 @@ function fermerJeu() {
 }
 
 function ouvrir(url) {
-  if (!estWeb(url)) return;
+  if (!estWeb(url) && !estLocal(url)) return win.webContents.send('erreur', tr('Impossible d\'ouvrir {0} ({1}).', url, '.html'));
   if (!jeu) {
     jeu = new WebContentsView({ webPreferences: {
       preload: path.join(__dirname, 'preload-jeu.js'), partition: 'persist:jeux',
@@ -139,7 +146,7 @@ function ouvrir(url) {
       const i = icones.find((u) => u.length < 20000 && /^(https:|data:image\/)/.test(u));
       if (j && i && j.icone !== i) { j.icone = i; enregistrer(); diffuser(); }
     });
-    wc.on('will-navigate', (e) => { if (!estWeb(e.url)) e.preventDefault(); });
+    wc.on('will-navigate', (e) => { if (!estWeb(e.url) && !(estLocal(e.url) && estLocal(wc.getURL()))) e.preventDefault(); }); // un site ne peut pas ouvrir un fichier du PC
     wc.on('did-fail-load', (_e, code, _d, u, principal) => {
       if (principal && code !== -3) win.webContents.send('erreur', tr('Impossible d\'ouvrir {0} ({1}).', hote(u) || u, _d || code)), fermerJeu();
     });
@@ -209,13 +216,13 @@ ipcMain.on('favori', interne(() => {
   const url = jeu.webContents.getURL();
   const i = reglages.jeux.findIndex((j) => j.url === url);
   if (i >= 0) reglages.jeux.splice(i, 1);
-  else reglages.jeux.push({ url, nom: jeu.webContents.getTitle() || hote(url) });
+  else reglages.jeux.push({ url, nom: jeu.webContents.getTitle() || hote(url) || url });
   enregistrer(); diffuser();
 }));
 ipcMain.on('retirer', interne((url) => { reglages.jeux = reglages.jeux.filter((j) => j.url !== url); enregistrer(); diffuser(); }));
 ipcMain.on('echelle', interne((v) => {
   const val = v === 'auto' ? v : Number(v);
-  const h = jeu && hote(jeu.webContents.getURL());
+  const h = jeu && cleEchelle(jeu.webContents.getURL());
   if (!h || !ECHELLES.includes(val)) return;
   reglages.echelles[h] = val;
   enregistrer(); envoyerAuJeu(); diffuser(); jeu.webContents.focus();
@@ -245,7 +252,7 @@ else {
     s.setPermissionRequestHandler((_w, p, cb, d) => {
       if (PERMIS.includes(p)) return cb(true);
       if (p !== 'media') return cb(false);
-      dialog.showMessageBox(win, { type: 'question', message: tr('{0} veut utiliser votre micro ou votre caméra.', hote(d.requestingUrl)), buttons: [tr('Refuser'), tr('Autoriser')], defaultId: 0, cancelId: 0 })
+      dialog.showMessageBox(win, { type: 'question', message: tr('{0} veut utiliser votre micro ou votre caméra.', hote(d.requestingUrl) || d.requestingUrl), buttons: [tr('Refuser'), tr('Autoriser')], defaultId: 0, cancelId: 0 })
         .then((r) => cb(r.response === 1));
     });
     filtrerPubs();
