@@ -4,6 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const LANGUES = require('./langues.js');
+const MES_JEUX = require('./mes-jeux.js');
 
 const ICONE = path.join(__dirname, 'icone.ico');
 const ID = 'io.github.naiker03.navigateurjeux'; // le même que dans package.json
@@ -19,9 +20,16 @@ const PUBS = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.com'
 const fichier = path.join(app.getPath('userData'), 'reglages.json');
 const reglages = {
   jeux: [{ url: 'https://istanbul.fatihd.mov/', nom: 'İstanbul Yolları' }],
+  proposes: [], // jeux de NaikeR déjà ajoutés une fois : un jeu retiré ne revient pas
   hud: true, illimite: false, moteur: 'auto', pubs: true, langue: 'auto', echelles: {},
 };
 try { Object.assign(reglages, JSON.parse(fs.readFileSync(fichier, 'utf8'))); } catch { /* premier lancement */ }
+for (const j of MES_JEUX) {
+  if (reglages.proposes.includes(j.url)) continue;
+  reglages.proposes.push(j.url);
+  const deja = reglages.jeux.find((x) => x.url === j.url);
+  if (deja) deja.icone = j.icone; else reglages.jeux.push({ ...j });
+}
 function enregistrer() {
   fs.mkdirSync(path.dirname(fichier), { recursive: true });
   fs.writeFileSync(fichier + '.tmp', JSON.stringify(reglages, null, 2));
@@ -144,6 +152,7 @@ function ouvrir(url) {
     wc.on('page-favicon-updated', (_e, icones) => {
       const j = reglages.jeux.find((x) => x.url === wc.getURL());
       const i = icones.find((u) => u.length < 20000 && /^(https:|data:image\/)/.test(u));
+      if (j?.icone && i?.endsWith('/favicon.ico')) return; // adresse par défaut, souvent vide
       if (j && i && j.icone !== i) { j.icone = i; enregistrer(); diffuser(); }
     });
     wc.on('will-navigate', (e) => { if (!estWeb(e.url) && !(estLocal(e.url) && estLocal(wc.getURL()))) e.preventDefault(); }); // un site ne peut pas ouvrir un fichier du PC
