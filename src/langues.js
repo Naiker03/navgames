@@ -36,7 +36,12 @@ const LANGUES = {
   "Autoriser": "سماح",
   "Langue": "اللغة",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% low {1}",
-  "échelle {0} %": "المقياس {0}%"
+  "échelle {0} %": "المقياس {0}%",
+  "Jouer": "العب",
+  "Fermer": "إغلاق",
+  "Animations": "الحركات",
+  "Jeu précédent": "اللعبة السابقة",
+  "Jeu suivant": "اللعبة التالية"
  },
  "de": {
   "Accueil": "Startseite",
@@ -74,7 +79,12 @@ const LANGUES = {
   "Autoriser": "Erlauben",
   "Langue": "Sprache",
   "{0} i/s   1 % bas {1}": "{0} FPS   1 % Low {1}",
-  "échelle {0} %": "Skalierung {0} %"
+  "échelle {0} %": "Skalierung {0} %",
+  "Jouer": "Spielen",
+  "Fermer": "Schließen",
+  "Animations": "Animationen",
+  "Jeu précédent": "Vorheriges Spiel",
+  "Jeu suivant": "Nächstes Spiel"
  },
  "en": {
   "Accueil": "Home",
@@ -112,7 +122,12 @@ const LANGUES = {
   "Autoriser": "Allow",
   "Langue": "Language",
   "{0} i/s   1 % bas {1}": "{0} fps   1% low {1}",
-  "échelle {0} %": "scale {0}%"
+  "échelle {0} %": "scale {0}%",
+  "Jouer": "Play",
+  "Fermer": "Close",
+  "Animations": "Animations",
+  "Jeu précédent": "Previous game",
+  "Jeu suivant": "Next game"
  },
  "es": {
   "Accueil": "Inicio",
@@ -150,7 +165,12 @@ const LANGUES = {
   "Autoriser": "Permitir",
   "Langue": "Idioma",
   "{0} i/s   1 % bas {1}": "{0} FPS   1 % bajo {1}",
-  "échelle {0} %": "escala {0} %"
+  "échelle {0} %": "escala {0} %",
+  "Jouer": "Jugar",
+  "Fermer": "Cerrar",
+  "Animations": "Animaciones",
+  "Jeu précédent": "Juego anterior",
+  "Jeu suivant": "Juego siguiente"
  },
  "hi": {
   "Accueil": "होम",
@@ -188,7 +208,12 @@ const LANGUES = {
   "Autoriser": "अनुमति दें",
   "Langue": "भाषा",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% low {1}",
-  "échelle {0} %": "स्केल {0}%"
+  "échelle {0} %": "स्केल {0}%",
+  "Jouer": "खेलें",
+  "Fermer": "बंद करें",
+  "Animations": "एनिमेशन",
+  "Jeu précédent": "पिछला गेम",
+  "Jeu suivant": "अगला गेम"
  },
  "it": {
   "Accueil": "Home",
@@ -226,7 +251,12 @@ const LANGUES = {
   "Autoriser": "Consenti",
   "Langue": "Lingua",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% minimo {1}",
-  "échelle {0} %": "scala {0}%"
+  "échelle {0} %": "scala {0}%",
+  "Jouer": "Gioca",
+  "Fermer": "Chiudi",
+  "Animations": "Animazioni",
+  "Jeu précédent": "Gioco precedente",
+  "Jeu suivant": "Gioco successivo"
  },
  "ja": {
   "Accueil": "ホーム",
@@ -264,7 +294,12 @@ const LANGUES = {
   "Autoriser": "許可",
   "Langue": "言語",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% low {1}",
-  "échelle {0} %": "スケール {0}%"
+  "échelle {0} %": "スケール {0}%",
+  "Jouer": "プレイ",
+  "Fermer": "閉じる",
+  "Animations": "アニメーション",
+  "Jeu précédent": "前のゲーム",
+  "Jeu suivant": "次のゲーム"
  },
  "ko": {
   "Accueil": "홈",
@@ -302,7 +337,12 @@ const LANGUES = {
   "Autoriser": "허용",
   "Langue": "언어",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% low {1}",
-  "échelle {0} %": "배율 {0}%"
+  "échelle {0} %": "배율 {0}%",
+  "Jouer": "플레이",
+  "Fermer": "닫기",
+  "Animations": "애니메이션",
+  "Jeu précédent": "이전 게임",
+  "Jeu suivant": "다음 게임"
  },
  "nl": {
   "Accueil": "Start",
@@ -340,7 +380,12 @@ const LANGUES = {
   "Autoriser": "Toestaan",
   "Langue": "Taal",
   "{0} i/s   1 % bas {1}": "{0} fps   1% laagste {1}",
-  "échelle {0} %": "schaal {0}%"
+  "échelle {0} %": "schaal {0}%",
+  "Jouer": "Spelen",
+  "Fermer": "Sluiten",
+  "Animations": "Animaties",
+  "Jeu précédent": "Vorig spel",
+  "Jeu suivant": "Volgend spel"
  },
  "pl": {
   "Accueil": "Start",
@@ -378,7 +423,12 @@ const LANGUES = {
   "Autoriser": "Zezwól",
   "Langue": "Język",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% min. {1}",
-  "échelle {0} %": "skala {0}%"
+  "échelle {0} %": "skala {0}%",
+  "Jouer": "Graj",
+  "Fermer": "Zamknij",
+  "Animations": "Animacje",
+  "Jeu précédent": "Poprzednia gra",
+  "Jeu suivant": "Następna gra"
  },
  "pt": {
   "Accueil": "Início",
@@ -416,7 +466,12 @@ const LANGUES = {
   "Autoriser": "Permitir",
   "Langue": "Idioma",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% baixo {1}",
-  "échelle {0} %": "escala {0}%"
+  "échelle {0} %": "escala {0}%",
+  "Jouer": "Jogar",
+  "Fermer": "Fechar",
+  "Animations": "Animações",
+  "Jeu précédent": "Jogo anterior",
+  "Jeu suivant": "Jogo seguinte"
  },
  "ru": {
   "Accueil": "Главная",
@@ -454,7 +509,12 @@ const LANGUES = {
   "Autoriser": "Разрешить",
   "Langue": "Язык",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% мин. {1}",
-  "échelle {0} %": "масштаб {0} %"
+  "échelle {0} %": "масштаб {0} %",
+  "Jouer": "Играть",
+  "Fermer": "Закрыть",
+  "Animations": "Анимация",
+  "Jeu précédent": "Предыдущая игра",
+  "Jeu suivant": "Следующая игра"
  },
  "tr": {
   "Accueil": "Ana sayfa",
@@ -492,7 +552,12 @@ const LANGUES = {
   "Autoriser": "İzin ver",
   "Langue": "Dil",
   "{0} i/s   1 % bas {1}": "{0} FPS   %1 düşük {1}",
-  "échelle {0} %": "ölçek %{0}"
+  "échelle {0} %": "ölçek %{0}",
+  "Jouer": "Oyna",
+  "Fermer": "Kapat",
+  "Animations": "Animasyonlar",
+  "Jeu précédent": "Önceki oyun",
+  "Jeu suivant": "Sonraki oyun"
  },
  "uk": {
   "Accueil": "Головна",
@@ -530,7 +595,12 @@ const LANGUES = {
   "Autoriser": "Дозволити",
   "Langue": "Мова",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% мін. {1}",
-  "échelle {0} %": "масштаб {0} %"
+  "échelle {0} %": "масштаб {0} %",
+  "Jouer": "Грати",
+  "Fermer": "Закрити",
+  "Animations": "Анімація",
+  "Jeu précédent": "Попередня гра",
+  "Jeu suivant": "Наступна гра"
  },
  "zh": {
   "Accueil": "主页",
@@ -568,7 +638,12 @@ const LANGUES = {
   "Autoriser": "允许",
   "Langue": "语言",
   "{0} i/s   1 % bas {1}": "{0} FPS   1% low {1}",
-  "échelle {0} %": "缩放 {0}%"
+  "échelle {0} %": "缩放 {0}%",
+  "Jouer": "开始游戏",
+  "Fermer": "关闭",
+  "Animations": "动画",
+  "Jeu précédent": "上一个游戏",
+  "Jeu suivant": "下一个游戏"
  }
 };
 if (typeof module !== 'undefined') module.exports = LANGUES;

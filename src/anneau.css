@@ -1,0 +1,20 @@
+/* Mur d'écrans courbé autour du joueur. Partagé par l'application et le site (copié dans docs/ par outils/site.mjs). */
+@property --lum{syntax:'<color>';inherits:true;initial-value:#7db4ff}
+@property --halo{syntax:'<color>';inherits:true;initial-value:#1f4f9a}
+.anneau{--W:min(74vh,60vw);--R:calc(var(--W)*1.55);position:relative;width:100%;height:calc(var(--W)*.5625);perspective:calc(var(--W)*4);perspective-origin:50% 42%;direction:ltr}
+.jeu{position:absolute;top:0;left:calc(50% - var(--W)/2);width:var(--W);height:100%;padding:0;border:0;border-radius:6px;background:none;color:inherit;cursor:pointer;transform:translateZ(var(--R)) rotateY(calc(var(--k)*-38deg)) translateZ(calc(var(--R)*-1));-webkit-box-reflect:below 10px linear-gradient(transparent 62%,rgb(0 0 0/.34))}
+.jeu:hover:not(:disabled){background:none}
+.jeu .face{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:inherit;background:oklch(.36 .11 var(--h,250))}
+.jeu .face>.affiche{width:100%;height:100%;object-fit:cover}
+.jeu .face>:is(.icone,i){width:22%;aspect-ratio:1;border-radius:18%;object-fit:contain}
+.jeu .face>i{display:grid;place-items:center;background:oklch(.78 .14 var(--h,250));color:#07080d;font:900 calc(var(--W)*.13)/1 var(--titre,sans-serif)}
+.jeu .face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#05060c;opacity:.52;box-shadow:none}
+.jeu:hover .face::after{opacity:.2}
+.jeu[aria-current] .face::after{opacity:1;background:none;box-shadow:inset 0 0 0 2px var(--lum)}
+.jeu[aria-current]{z-index:2;box-shadow:0 0 calc(var(--W)*.22) color-mix(in oklab,var(--lum) 60%,transparent)}
+.jeu.loin{opacity:0;visibility:hidden}
+.jeu:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.anime{transition:--lum .7s,--halo .7s}
+.anime .jeu{transition:transform .7s cubic-bezier(.2,.85,.25,1),opacity .45s,visibility .45s}
+.anime .jeu .face::after{transition:opacity .4s}
+.replie .jeu{transform:translateZ(calc(var(--R)*-.6)) rotateY(0) translateZ(0);opacity:0}

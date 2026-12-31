@@ -34,6 +34,11 @@ Erlauben
 Sprache
 {0} FPS   1 % Low {1}
 Skalierung {0} %
+Spielen
+Schließen
+Animationen
+Vorheriges Spiel
+Nächstes Spiel
 Ein Windows-Browser nur für Webspiele: angepasste Auflösung, wenn ein Spiel ruckelt, Anzeige der Bilder pro Sekunde, Tasten bleiben beim Spiel, Werbung wird blockiert.
 Messwerte
 Ein Browser nur für Ihre Webspiele

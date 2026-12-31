@@ -33,4 +33,4 @@ L'application s'appelait « Navigateur Jeux » jusqu'à la 1.1.2. L'identifiant 
 
 ## Licence
 
-GPL 3 ou ultérieure, voir [LICENSE](LICENSE). La police du site, Archivo, est sous licence SIL Open Font License.
+GPL 3 ou ultérieure, voir [LICENSE](LICENSE). La police, Archivo, est sous licence SIL Open Font License.

@@ -34,6 +34,11 @@ Reddet
 Dil
 {0} FPS   %1 düşük {1}
 ölçek %{0}
+Oyna
+Kapat
+Animasyonlar
+Önceki oyun
+Sonraki oyun
 Yalnızca web oyunları için bir Windows tarayıcısı: oyun kasınca uyarlanan çözünürlük, saniyedeki kare sayacı, oyuna bırakılan tuşlar, engellenen reklamlar.
 Ölçümler
 Yalnızca web oyunlarınız için bir tarayıcı

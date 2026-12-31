@@ -34,6 +34,11 @@ Toestaan
 Taal
 {0} fps   1% laagste {1}
 schaal {0}%
+Spelen
+Sluiten
+Animaties
+Vorig spel
+Volgend spel
 Een Windows-browser speciaal voor webspellen: aangepaste resolutie als een spel hapert, teller voor beelden per seconde, toetsen blijven voor het spel, advertenties geblokkeerd.
 Metingen
 Een browser alleen voor uw webspellen

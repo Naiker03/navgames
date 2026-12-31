@@ -34,6 +34,11 @@ Consenti
 Lingua
 {0} FPS   1% minimo {1}
 scala {0}%
+Gioca
+Chiudi
+Animazioni
+Gioco precedente
+Gioco successivo
 Un browser per Windows dedicato ai giochi web: risoluzione adattata quando un gioco rallenta, contatore dei fotogrammi al secondo, tasti lasciati al gioco, pubblicità bloccata.
 Misure
 Un browser solo per i giochi web

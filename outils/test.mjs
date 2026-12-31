@@ -19,7 +19,7 @@ const partie = process.argv.find((a) => a.startsWith('--partie='))?.slice(9);
 const port = partie === 'local' ? 9951 : 9950, profil = fs.mkdtempSync(path.join(os.tmpdir(), 'nj-test-'));
 const opt = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 // Réglages d'une ancienne version : les nouveaux jeux s'ajoutent, sauf celui retiré par l'utilisateur (3D) ; la page qui n'est plus un jeu s'en va.
-if (partie === 'local') fs.writeFileSync(path.join(profil, 'reglages.json'), JSON.stringify({ jeux: [{ url: 'https://example.com/', nom: 'Ancien' }, { url: 'https://naiker03.github.io/apes-strong-together/', nom: 'Apes' }, { url: 'https://naiker03.github.io/debout-la-ruche/', nom: 'Ruche' }], proposes: ['https://naiker03.github.io/bizim-bakkal-3d/', 'https://naiker03.github.io/debout-la-ruche/'] }));
+if (partie === 'local') fs.writeFileSync(path.join(profil, 'reglages.json'), JSON.stringify({ jeux: [{ url: 'https://example.com/', nom: 'Ancien' }, { url: 'https://naiker03.github.io/apes-strong-together/', nom: 'Apes' }, { url: 'https://naiker03.github.io/debout-la-ruche/', nom: 'Ruche' }], animations: true, proposes: ['https://naiker03.github.io/bizim-bakkal-3d/', 'https://naiker03.github.io/debout-la-ruche/'] }));
 const exe = opt('exe'), langue = opt('langue') || 'fr', captures = process.argv.slice(2).find((a) => !a.startsWith('--'));
 const proc = spawn(exe || path.join(racine, 'node_modules/electron/dist/electron.exe'), [`--remote-debugging-port=${port}`, `--user-data-dir=${profil}`, `--lang=${langue}`, ...(exe ? [] : [racine])]);
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -42,22 +42,24 @@ setTimeout(() => { console.log('ÉCHEC trop long, après :', dernierAppel); spaw
 try {
   const ui = await brancher((t) => t.url.includes('ui.html'));
   await pause(600);
-  if (partie === 'local') { const n = await ui.js("[...document.querySelectorAll('.jeu b')].map(e=>e.textContent).join()"); verifier('anciens réglages gardés', n === 'Ancien,Apes,Bizim Bakkal 2D,Dolmuş Express,Le Dernier Phare,Okey Dokey', n); }
-  else verifier('accueil', await ui.js("document.querySelectorAll('.jeu').length===7&&[...document.querySelectorAll('.jeu img')].filter(i=>i.naturalWidth===96).length===6"));
+  if (partie === 'local') { const n = await ui.js("[...document.querySelectorAll('.jeu')].map(e=>e.getAttribute('aria-label')).join()"); verifier('anciens réglages gardés', n === 'Ancien,Apes,Bizim Bakkal 2D,Dolmuş Express,Le Dernier Phare,Okey Dokey', n); }
+  else verifier('accueil', await ui.js("document.querySelectorAll('.jeu').length===7&&[...document.querySelectorAll('.jeu .affiche')].filter(i=>i.naturalWidth===1280).length===6&&[...document.querySelectorAll('#icones img')].filter(i=>i.naturalWidth===96).length===6"));
   const LANGUES = createRequire(import.meta.url)('../src/langues.js');
   const titre = () => ui.js("document.querySelector('h1').textContent"), choisir = async (l) => { await ui.js(`(()=>{const s=document.querySelector('[data-cle=langue]');s.value='${l}';s.onchange()})()`); await pause(120); };
   verifier('langue du PC', await titre() === (langue === 'fr' ? 'Mes jeux' : LANGUES[langue]['Mes jeux']), await titre());
   const aller = (u) => ui.js(`document.getElementById('adresse').value=${JSON.stringify(u)};document.getElementById('f').requestSubmit()`);
   if (partie !== 'local') {
   const rates = [];
+  await ui.js("document.getElementById('ouvrir-reglages').click()");
   for (const l of Object.keys(LANGUES)) {
     await choisir(l);
-    const e = await ui.js("({t:document.querySelector('h1').textContent,b:document.body.innerText,l:document.documentElement.lang,d:document.documentElement.scrollWidth-innerWidth})");
-    if (e.t !== LANGUES[l]['Mes jeux'] || e.l !== l || e.d > 0 || /Réglages|Bloquer|Moteur|cliquez/.test(e.b)) rates.push(l);
+    const e = await ui.js("({t:document.querySelector('h1').textContent,b:document.body.innerText,l:document.documentElement.lang,d:Math.max(document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('button,dialog')].map(b=>b.scrollWidth-b.clientWidth-1))})");
+    if (e.t !== LANGUES[l]['Mes jeux'] || e.l !== l || e.d > 0 || /Réglages|Bloquer|Moteur|cliquez|Fermer|Jouer\b/.test(e.b)) rates.push(l);
     if (l === 'ar' || l === 'ja') await capture(ui, `accueil-${l}.png`);
   }
   verifier('les 16 langues', !rates.length, rates.join());
   await choisir('auto');
+  await ui.js("document.getElementById('fermer-reglages').click()");
   await capture(ui, `accueil-${langue}.png`);
   await aller(`http://127.0.0.1:${pJeu}/leger`);
   const jeu = await brancher((t) => t.url.includes('/leger'));
@@ -86,6 +88,7 @@ try {
   verifier('puis retour', await jeu.js('innerHeight') === h);
   await ui.js("document.getElementById('accueil').click()"); await pause(600);
   verifier('accueil ferme le jeu', !(await cibles()).some((t) => t.url.includes('/leger')));
+  verifier('affiche du favori', await ui.js("(()=>{const i=document.querySelector('.jeu[aria-current] .affiche');return !!i&&i.src.startsWith('data:image/jpeg')&&i.naturalWidth===1280})()"));
   verifier('favori gardé', await ui.js("document.querySelectorAll('.jeu').length===8"));
 
   await aller(`http://127.0.0.1:${sPortail.address().port}/`);
@@ -105,6 +108,20 @@ try {
   }
   }
   if (partie !== 'base') {
+  // Mur d'écrans : clavier, tour complet, lancement animé.
+  const touche = async (key) => { for (const type of ['rawKeyDown', 'keyUp']) await ui.cdp('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: { ArrowLeft: 37, ArrowRight: 39 }[key] }); };
+  const nom = () => ui.js("document.getElementById('nom').textContent");
+  await ui.js('anneau.aller(0)'); await touche('ArrowRight');
+  const n1 = await nom(); await touche('ArrowLeft'); await touche('ArrowLeft');
+  verifier('flèches du clavier', n1 === 'Apes' && await nom() === 'Okey Dokey', `${n1}, ${await nom()}`);
+  const lum = await ui.js("document.documentElement.style.getPropertyValue('--lum')"); await ui.js('anneau.aller(4)');
+  verifier('la lumière suit le jeu', lum !== await ui.js("document.documentElement.style.getPropertyValue('--lum')"));
+  await pause(800);
+  await ui.js("anneau.cartes[4].click()");
+  const phare = await brancher((t) => t.url === 'https://naiker03.github.io/dernier-phare/'); await pause(1200);
+  verifier('lancement depuis le mur', await phare.js("document.title!==''") && await ui.js("document.body.className==='joue'"));
+  await ui.js("document.getElementById('accueil').click()"); await pause(600);
+  verifier('retour au mur', await ui.js("document.body.className===''&&anneau.i===4&&anneau.cartes[4].style.transform===''"));
   // Jeu enregistré sur le PC.
   const local = path.join(profil, 'mon jeu é'); fs.mkdirSync(local);
   fs.writeFileSync(path.join(local, 'essai.js'), "document.title='Local';window.pret=1");
@@ -117,7 +134,7 @@ try {
       await ui.js("document.getElementById('echelle').value='0.5';document.getElementById('echelle').onchange()"); await pause(400);
       verifier('fichier du PC : échelle', Math.abs(await f.js('devicePixelRatio') - 0.5) < 0.01);
       await ui.js("document.getElementById('favori').click()"); await pause(300);
-      verifier('fichier du PC : favori', (await ui.js("document.getElementById('jeux').textContent")).includes('mon jeu é/index.html'));
+      verifier('fichier du PC : favori', (await ui.js("document.getElementById('ou').textContent")) === 'mon jeu é/index.html', await ui.js("document.getElementById('ou').textContent"));
       await f.js("location.href='deux.html'"); await brancher((t) => t.url.endsWith('/deux.html'));
     }
     await ui.js("document.getElementById('accueil').click()"); await pause(400);

@@ -1,34 +1,48 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:">
-<title>Navgames</title><link rel="stylesheet" href="ui.css"></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src https: data:">
+<title>Navgames</title><link rel="stylesheet" href="anneau.css"><link rel="stylesheet" href="ui.css"></head>
 <body>
 <header>
-  <button id="accueil" title="Accueil">Accueil</button>
-  <button id="retour" title="Page précédente" aria-label="Page précédente">←</button>
-  <button id="recharger" title="Recharger (F5)" aria-label="Recharger">↻</button>
+  <b id="marque" translate="no">Navgames</b>
+  <button id="accueil" class="enjeu">Accueil</button>
+  <button id="retour" class="enjeu" title="Page précédente" aria-label="Page précédente">←</button>
+  <button id="recharger" class="enjeu" title="Recharger (F5)" aria-label="Recharger">↻</button>
   <form id="f"><input id="adresse" placeholder="Adresse d'un jeu, ou recherche" spellcheck="false" autocomplete="off" aria-label="Adresse"></form>
-  <button id="favori" aria-label="Ajouter à mes jeux">☆</button>
-  <label id="lech" title="Résolution à laquelle le jeu est calculé">Résolution
+  <button id="favori" class="enjeu" aria-label="Ajouter à mes jeux">☆</button>
+  <label id="lech" class="enjeu" title="Résolution à laquelle le jeu est calculé"><span>Résolution</span>
     <select id="echelle"><option value="auto">Auto</option><option value="1">100 %</option><option value="0.85">85 %</option><option value="0.75">75 %</option><option value="0.67">67 %</option><option value="0.5">50 %</option></select></label>
-  <button id="plein" title="Plein écran (F11)">Plein écran</button>
+  <button id="plein" class="enjeu" title="Plein écran (F11)">Plein écran</button>
+  <button id="ouvrir-reglages">Réglages</button>
 </header>
 <main>
-  <p id="erreur" role="alert" hidden></p>
-  <p id="maj" hidden><span></span><button id="installer">Installer maintenant</button></p>
   <h1>Mes jeux</h1>
-  <div id="jeux"></div>
+  <div id="avis">
+    <p id="erreur" role="alert" hidden></p>
+    <p id="maj" hidden><span></span><button id="installer">Installer maintenant</button></p>
+  </div>
+  <div id="scene"><div id="jeux" class="anneau replie"></div></div>
+  <div id="fiche">
+    <h2 id="nom" translate="no"></h2>
+    <small id="ou" translate="no"></small>
+    <p><button id="jouer">Jouer</button><button id="oter">Retirer de mes jeux</button></p>
+  </div>
+  <nav id="quai"><button id="avant" title="Jeu précédent" aria-label="Jeu précédent">‹</button><div id="icones"></div><button id="apres" title="Jeu suivant" aria-label="Jeu suivant">›</button></nav>
   <p id="vide" hidden>Aucun jeu enregistré. Ouvrez une adresse en haut, puis cliquez sur ☆ pour la garder ici.</p>
-  <h2>Réglages</h2>
+</main>
+<dialog id="reglages" aria-labelledby="titre-reglages">
+  <div class="tete"><h2 id="titre-reglages">Réglages</h2><button id="fermer-reglages">Fermer</button></div>
   <section>
     <label><span>Compteur d'images par seconde<small>Ctrl + Maj + F pendant le jeu</small></span><input type="checkbox" data-cle="hud"></label>
     <label><span>Bloquer pubs et traceurs<small>À couper si un portail de jeux refuse de démarrer</small></span><input type="checkbox" data-cle="pubs"></label>
     <label><span>Images par seconde illimitées<small>Dépasse la fréquence de l'écran : l'image peut se déchirer et la carte chauffe plus</small></span><input type="checkbox" data-cle="illimite"></label>
+    <label><span>Animations</span><input type="checkbox" data-cle="animations"></label>
     <label><span>Moteur graphique<small>À changer seulement si un jeu s'affiche mal</small></span>
       <select data-cle="moteur"><option value="auto">Automatique</option><option value="d3d11">Direct3D 11</option><option value="d3d11on12">Direct3D 12</option><option value="vulkan">Vulkan</option><option value="gl">OpenGL</option></select></label>
     <label><span>Langue</span><select data-cle="langue"><option value="auto">Automatique</option></select></label>
     <p id="relance" hidden>Ce changement s'applique au prochain démarrage. <button id="relancer">Redémarrer maintenant</button></p>
   </section>
-</main>
+</dialog>
 <script src="langues.js"></script>
+<script src="anneau.js"></script>
 <script src="ui.js"></script></body></html>

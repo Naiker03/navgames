@@ -34,6 +34,11 @@ Permitir
 Idioma
 {0} FPS   1% baixo {1}
 escala {0}%
+Jogar
+Fechar
+Animações
+Jogo anterior
+Jogo seguinte
 Um navegador para Windows dedicado aos jogos web: resolução adaptada quando um jogo fica lento, contador de imagens por segundo, teclas reservadas ao jogo e anúncios bloqueados.
 Medições
 Um navegador só para os seus jogos web

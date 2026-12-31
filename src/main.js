@@ -1,4 +1,5 @@
-const { app, BrowserWindow, WebContentsView, Menu, dialog, ipcMain, screen, session } = require('electron');
+const { app, BrowserWindow, WebContentsView, Menu, dialog, ipcMain, screen, session, systemPreferences } = require('electron');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -23,7 +24,7 @@ const fichier = path.join(app.getPath('userData'), 'reglages.json');
 const reglages = {
   jeux: [{ url: 'https://istanbul.fatihd.mov/', nom: 'İstanbul Yolları' }],
   proposes: [], // jeux de NaikeR déjà ajoutés une fois : un jeu retiré ne revient pas
-  hud: true, illimite: false, moteur: 'auto', pubs: true, langue: 'auto', echelles: {},
+  hud: true, illimite: false, moteur: 'auto', pubs: true, langue: 'auto', animations: null, echelles: {}, // animations null : comme Windows
 };
 try { Object.assign(reglages, JSON.parse(fs.readFileSync(fichier, 'utf8'))); } catch { /* premier lancement */ }
 // Ajouté d'office par la 1.1.2, mais cette page n'est plus un jeu.
@@ -36,7 +37,7 @@ for (const j of MES_JEUX) {
   if (reglages.proposes.includes(j.url)) continue;
   reglages.proposes.push(j.url);
   const deja = reglages.jeux.find((x) => x.url === j.url);
-  if (deja) deja.icone = j.icone; else reglages.jeux.push({ ...j });
+  if (deja) deja.icone = j.icone; else reglages.jeux.push({ url: j.url, nom: j.nom, icone: j.icone });
 }
 function enregistrer() {
   fs.mkdirSync(path.dirname(fichier), { recursive: true });
@@ -96,6 +97,7 @@ function etat() {
     retour: !!wc?.navigationHistory.canGoBack(), echelle: echelleDe(url),
     favori: reglages.jeux.some((j) => j.url === url),
     jeux: reglages.jeux, hud: reglages.hud, illimite: reglages.illimite, moteur: reglages.moteur, pubs: reglages.pubs,
+    animations: reglages.animations ?? !systemPreferences.getAnimationSettings().prefersReducedMotion,
     maj, langue: langue(), choixLangue: reglages.langue, redemarrer: reglages.moteur !== auDemarrage.moteur || reglages.illimite !== auDemarrage.illimite,
   };
 }
@@ -132,6 +134,30 @@ function prioriser() {
   if (p) pids.push(p);
   for (const pid of pids) { try { os.setPriority(pid, os.constants.priority.PRIORITY_ABOVE_NORMAL); } catch { /* processus terminé */ } }
 }
+
+// ---------- Affiches de l'accueil ----------
+// Celles de MES_JEUX sont fournies. Pour les autres favoris, c'est la dernière image vue en quittant le jeu, gardée sur ce PC.
+const dossierAffiches = path.join(app.getPath('userData'), 'affiches');
+const fichierAffiche = (url) => path.join(dossierAffiches, crypto.createHash('sha256').update(url).digest('hex').slice(0, 24) + '.jpg');
+const fournie = (url) => MES_JEUX.some((j) => j.url === url) && path.join(__dirname, 'affiches', new URL(url).pathname.split('/')[1] + '.webp');
+function affiche(url) {
+  const f = fournie(url);
+  try { return `data:image/${f ? 'webp' : 'jpeg'};base64,` + fs.readFileSync(f || fichierAffiche(url), 'base64'); } catch { return null; }
+}
+async function photographier() {
+  const wc = jeu?.webContents, url = wc?.getURL();
+  if (!url || fournie(url) || !reglages.jeux.some((j) => j.url === url)) return;
+  const image = await Promise.race([wc.capturePage().catch(() => null), new Promise((r) => { setTimeout(r, 400, null); })]);
+  if (!image || image.isEmpty()) return;
+  const { width: l, height: h } = image.getSize();
+  const c = Math.min(l, Math.round(h * 16 / 9)), b = Math.min(h, Math.round(l * 9 / 16)); // milieu de l'image, en 16:9
+  try {
+    fs.mkdirSync(dossierAffiches, { recursive: true });
+    fs.writeFileSync(fichierAffiche(url), image.crop({ x: (l - c) >> 1, y: (h - b) >> 1, width: c, height: b }).resize({ width: 1280 }).toJPEG(80));
+    win.webContents.send('affiche', url, affiche(url));
+  } catch { /* disque plein : l'accueil garde l'icône */ }
+}
+const oublier = (url) => fs.rmSync(fichierAffiche(url), { force: true });
 
 function fermerJeu() {
   if (!jeu) return;
@@ -222,7 +248,8 @@ function chercherMaj() {
 const interne = (f) => (e, ...a) => { if (win && e.sender === win.webContents) return f(...a); };
 ipcMain.handle('etat', interne(etat));
 ipcMain.on('aller', interne((t) => { const u = versUrl(t); if (u) ouvrir(u); }));
-ipcMain.on('accueil', interne(fermerJeu));
+ipcMain.on('accueil', interne(async () => { const v = jeu; await photographier(); if (v && jeu === v) fermerJeu(); }));
+ipcMain.handle('affiches', interne(() => Object.fromEntries(reglages.jeux.map((j) => [j.url, { image: affiche(j.url), teinte: MES_JEUX.find((m) => m.url === j.url)?.teinte }]))));
 ipcMain.on('retour', interne(() => jeu?.webContents.navigationHistory.goBack()));
 ipcMain.on('recharger', interne(() => jeu?.webContents.reload()));
 ipcMain.on('plein', interne(() => { pleinEcran(true); jeu?.webContents.focus(); }));
@@ -232,11 +259,12 @@ ipcMain.on('favori', interne(() => {
   if (!jeu) return;
   const url = jeu.webContents.getURL();
   const i = reglages.jeux.findIndex((j) => j.url === url);
-  if (i >= 0) reglages.jeux.splice(i, 1);
+  if (i >= 0) { reglages.jeux.splice(i, 1); oublier(url); }
   else reglages.jeux.push({ url, nom: jeu.webContents.getTitle() || hote(url) || url });
   enregistrer(); diffuser();
+  if (i < 0) photographier();
 }));
-ipcMain.on('retirer', interne((url) => { reglages.jeux = reglages.jeux.filter((j) => j.url !== url); enregistrer(); diffuser(); }));
+ipcMain.on('retirer', interne((url) => { oublier(url); reglages.jeux = reglages.jeux.filter((j) => j.url !== url); enregistrer(); diffuser(); }));
 ipcMain.on('echelle', interne((v) => {
   const val = v === 'auto' ? v : Number(v);
   const h = jeu && cleEchelle(jeu.webContents.getURL());
@@ -245,7 +273,7 @@ ipcMain.on('echelle', interne((v) => {
   enregistrer(); envoyerAuJeu(); diffuser(); jeu.webContents.focus();
 }));
 ipcMain.on('regler', interne((cle, v) => {
-  if (cle === 'langue' ? !(v === 'auto' || v === 'fr' || (typeof v === 'string' && Object.hasOwn(LANGUES, v))) : cle === 'moteur' ? !MOTEURS.includes(v) : !(['hud', 'illimite', 'pubs'].includes(cle) && typeof v === 'boolean')) return;
+  if (cle === 'langue' ? !(v === 'auto' || v === 'fr' || (typeof v === 'string' && Object.hasOwn(LANGUES, v))) : cle === 'moteur' ? !MOTEURS.includes(v) : !(['hud', 'illimite', 'pubs', 'animations'].includes(cle) && typeof v === 'boolean')) return;
   reglages[cle] = v;
   enregistrer();
   if (cle === 'pubs') filtrerPubs();
@@ -275,7 +303,7 @@ else {
     filtrerPubs();
 
     win = new BrowserWindow({
-      width: 1600, height: 900, minWidth: 760, minHeight: 480, backgroundColor: '#101418', show: false, title: 'Navgames', icon: ICONE,
+      width: 1600, height: 900, minWidth: 760, minHeight: 480, backgroundColor: '#07080d', show: false, title: 'Navgames', icon: ICONE,
       webPreferences: { preload: path.join(__dirname, 'preload-ui.js'), sandbox: true, contextIsolation: true },
     });
     // Pour qu'épingler à la barre des tâches relance bien le navigateur, avec son icône.

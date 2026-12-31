@@ -20,28 +20,65 @@ function traduire(l) {
   for (const [t, mettre] of textes) { const touche = t.match(/ \(F\d+\)$/)?.[0] || ''; mettre(tr(t.slice(0, t.length - touche.length)) + touche); }
 }
 
-function carte(j) {
-  const lettre = () => el('i', { textContent: (j.nom || '?')[0].toUpperCase() });
-  let icone = lettre();
-  if (j.icone) { icone = el('img', { src: j.icone, alt: '' }); icone.onerror = () => icone.replaceWith(lettre()); }
-  const lancer = el('button', { className: 'lancer' }, icone, el('div', {}, el('b', { textContent: j.nom }), el('small', { textContent: new URL(j.url).host || decodeURI(j.url).split('/').slice(-2).join('/') })));
-  lancer.onclick = () => { $('erreur').hidden = true; nav.envoyer('aller', j.url); };
-  const oter = el('button', { className: 'oter', textContent: '✕', title: tr('Retirer de mes jeux') });
-  oter.setAttribute('aria-label', tr('Retirer {0}', j.nom));
-  oter.onclick = () => nav.envoyer('retirer', j.url);
-  return el('div', { className: 'jeu' }, lancer, oter);
+// ---------- Accueil ----------
+const H = document.documentElement, B = document.body;
+const adresse = (u) => new URL(u).host || decodeURI(u).split('/').slice(-2).join('/');
+let etat = null, affiches = {}, dernier = '';
+const choisi = () => anneau.jeux[anneau.i];
+const anneau = new Anneau($('jeux'), {
+  choisir(j, i) {
+    $('nom').textContent = j.nom;
+    $('nom').classList.toggle('long', j.nom.length > 20);
+    $('ou').textContent = adresse(j.url);
+    $('oter').setAttribute('aria-label', tr('Retirer {0}', j.nom));
+    localStorage.setItem('choix', j.url);
+    [...$('icones').children].forEach((b, n) => { if (n === i) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else b.removeAttribute('aria-current'); });
+  },
+  lancer(j, b) {
+    $('erreur').hidden = true;
+    if (!etat.animations || B.classList.contains('lance')) return nav.envoyer('aller', j.url);
+    const r = b.getBoundingClientRect(), e = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.03;
+    B.classList.add('lance');
+    b.style.transform = `translateY(${innerHeight / 2 - r.top - r.height / 2}px) scale(${e})`;
+    setTimeout(() => nav.envoyer('aller', j.url), 400);
+    setTimeout(atterrir, 1500);
+  },
+});
+function atterrir() {
+  B.classList.remove('lance');
+  for (const b of anneau.cartes) b.style.transform = '';
 }
-let dernier = '';
+function remplir(jeux) {
+  const garde = localStorage.getItem('choix');
+  let i = jeux.findIndex((j) => j.url === garde);
+  if (i < 0) i = Math.max(0, garde ? Math.min(anneau.i, jeux.length - 1) : jeux.findIndex((j) => affiches[j.url]?.image));
+  $('icones').replaceChildren(...jeux.map((j, n) => {
+    const lettre = () => el('i', { textContent: (j.nom || '?')[0].toLocaleUpperCase() });
+    let x = lettre();
+    if (j.icone) { x = el('img', { src: j.icone, alt: '' }); x.onerror = () => x.replaceWith(lettre()); }
+    const b = el('button', { title: j.nom, tabIndex: -1 }, x);
+    b.setAttribute('aria-label', j.nom);
+    b.onclick = () => anneau.aller(n);
+    return b;
+  }));
+  anneau.afficher(jeux.map((j) => ({ ...j, affiche: affiches[j.url]?.image, teinte: affiches[j.url]?.teinte })), i);
+  B.classList.toggle('sansjeu', !jeux.length);
+}
+
 function afficher(s) {
+  etat = s;
   if (s.langue !== langue) { traduire(s.langue); dernier = ''; }
+  H.classList.toggle('anime', s.animations);
+  if (s.enJeu && !B.classList.contains('joue')) atterrir();
+  B.classList.toggle('joue', s.enJeu);
   document.title = s.titre || 'Navgames';
-  for (const id of ['recharger', 'favori', 'echelle', 'plein', 'accueil']) $(id).disabled = !s.enJeu;
   $('retour').disabled = !s.retour;
   $('recharger').textContent = s.charge ? '…' : '↻';
   if (document.activeElement !== $('adresse')) $('adresse').value = s.url;
   $('favori').textContent = s.favori ? '★' : '☆';
   $('favori').classList.toggle('oui', s.favori);
   $('favori').title = tr(s.favori ? 'Retirer de mes jeux' : 'Ajouter à mes jeux');
+  $('favori').setAttribute('aria-label', $('favori').title);
   $('echelle').value = String(s.echelle);
   for (const c of document.querySelectorAll('[data-cle]')) c.type === 'checkbox' ? c.checked = s[c.dataset.cle] : c.value = c.dataset.cle === 'langue' ? s.choixLangue : s[c.dataset.cle];
   $('relance').hidden = !s.redemarrer;
@@ -49,13 +86,38 @@ function afficher(s) {
   $('maj').firstChild.textContent = tr('La version {0} est prête. Elle s\'installera à la fermeture.', s.maj);
   $('vide').hidden = s.jeux.length > 0;
   const cle = JSON.stringify(s.jeux);
-  if (cle !== dernier) { dernier = cle; $('jeux').replaceChildren(...s.jeux.map(carte)); }
+  if (cle !== dernier) { dernier = cle; remplir(s.jeux); }
+  // Un jeu ouvert par son adresse devient le jeu choisi s'il est dans la liste : la barre prend sa couleur.
+  const i = s.enJeu ? s.jeux.findIndex((j) => j.url === s.url) : -1;
+  if (i >= 0 && i !== anneau.i) anneau.aller(i);
 }
+
 $('f').onsubmit = (e) => { e.preventDefault(); $('erreur').hidden = true; nav.envoyer('aller', $('adresse').value); $('adresse').blur(); };
 $('adresse').onfocus = () => $('adresse').select();
 for (const id of ['accueil', 'retour', 'recharger', 'favori', 'plein', 'relancer', 'installer']) $(id).onclick = () => nav.envoyer(id);
+$('jouer').onclick = () => anneau.lancer(choisi(), anneau.cartes[anneau.i]);
+$('oter').onclick = () => nav.envoyer('retirer', choisi().url);
+$('avant').onclick = () => anneau.pas(-1);
+$('apres').onclick = () => anneau.pas(1);
+$('ouvrir-reglages').onclick = () => $('reglages').showModal();
+$('fermer-reglages').onclick = () => $('reglages').close();
+$('reglages').onclick = (e) => { const r = $('reglages').getBoundingClientRect(); if (e.target === $('reglages') && (e.clientX < r.left || e.clientX > r.right)) $('reglages').close(); }; // clic à côté
+document.addEventListener('keydown', (e) => {
+  if (etat?.enJeu || $('reglages').open || e.target.matches('input,select') || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowLeft') anneau.pas(-1);
+  else if (e.key === 'ArrowRight') anneau.pas(1);
+  else if (e.key === 'Enter' && !e.target.closest('button') && choisi()) $('jouer').click();
+  else return;
+  e.preventDefault();
+});
 $('echelle').onchange = () => nav.envoyer('echelle', $('echelle').value);
 for (const c of document.querySelectorAll('[data-cle]')) c.onchange = () => nav.envoyer('regler', c.dataset.cle, c.type === 'checkbox' ? c.checked : c.value);
-nav.surEtat(afficher);
-nav.surErreur((m) => { $('erreur').textContent = m; $('erreur').hidden = false; });
-nav.etat().then(afficher);
+
+nav.surErreur((m) => { atterrir(); $('erreur').textContent = m; $('erreur').hidden = false; });
+nav.surAffiche((url, image) => { affiches[url] = { image }; anneau.changerAffiche(url, image); });
+Promise.all([nav.affiches(), nav.etat()]).then(([a, s]) => {
+  affiches = a;
+  afficher(s);
+  nav.surEtat(afficher);
+  requestAnimationFrame(() => requestAnimationFrame(() => $('jeux').classList.remove('replie'))); // le mur se déplie une fois, à l'ouverture
+});

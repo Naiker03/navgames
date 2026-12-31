@@ -34,6 +34,11 @@ Allow
 Language
 {0} fps   1% low {1}
 scale {0}%
+Play
+Close
+Animations
+Previous game
+Next game
 A Windows browser made only for web games: resolution that adapts when a game lags, frame rate counter, shortcuts left to the game, ads blocked.
 Measurements
 A browser just for your web games

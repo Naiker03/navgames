@@ -34,6 +34,11 @@ Zezwól
 Język
 {0} FPS   1% min. {1}
 skala {0}%
+Graj
+Zamknij
+Animacje
+Poprzednia gra
+Następna gra
 Przeglądarka dla Windows przeznaczona tylko do gier internetowych: rozdzielczość dostosowana, gdy gra się zacina, licznik klatek na sekundę, klawisze zostawione grze, zablokowane reklamy.
 Pomiary
 Przeglądarka tylko do gier internetowych
