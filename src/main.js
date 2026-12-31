@@ -7,7 +7,7 @@ const LANGUES = require('./langues.js');
 const MES_JEUX = require('./mes-jeux.js');
 
 const ICONE = path.join(__dirname, 'icone.ico');
-const ID = 'io.github.naiker03.navigateurjeux'; // le même que dans package.json
+const ID = 'io.github.naiker03.navigateurjeux'; // le même que dans package.json ; ancien nom gardé, sinon les applications installées ne se mettraient plus à jour
 const BARRE = 48;
 const ECHELLES = ['auto', 1, 0.85, 0.75, 0.67, 0.5];
 const MOTEURS = ['auto', 'd3d11', 'd3d11on12', 'vulkan', 'gl'];
@@ -17,6 +17,8 @@ const PERMIS = ['pointerLock', 'fullscreen', 'keyboardLock', 'clipboard-sanitize
 const PUBS = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.com', 'google-analytics.com', 'googletagmanager.com', 'adnxs.com', 'amazon-adsystem.com', 'criteo.com', 'criteo.net', 'taboola.com', 'outbrain.com', 'hotjar.com', 'scorecardresearch.com', 'pubmatic.com', 'rubiconproject.com', 'openx.net'];
 
 // ---------- Réglages ----------
+// L'application s'appelait « Navigateur Jeux » : le dossier garde ce nom pour ne perdre ni les jeux ni les sauvegardes.
+if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', path.join(app.getPath('appData'), 'Navigateur Jeux'));
 const fichier = path.join(app.getPath('userData'), 'reglages.json');
 const reglages = {
   jeux: [{ url: 'https://istanbul.fatihd.mov/', nom: 'İstanbul Yolları' }],
@@ -24,6 +26,12 @@ const reglages = {
   hud: true, illimite: false, moteur: 'auto', pubs: true, langue: 'auto', echelles: {},
 };
 try { Object.assign(reglages, JSON.parse(fs.readFileSync(fichier, 'utf8'))); } catch { /* premier lancement */ }
+// Ajouté d'office par la 1.1.2, mais cette page n'est plus un jeu.
+const RETIRE = 'https://naiker03.github.io/debout-la-ruche/';
+if (reglages.proposes.includes(RETIRE)) {
+  reglages.proposes = reglages.proposes.filter((u) => u !== RETIRE);
+  reglages.jeux = reglages.jeux.filter((j) => j.url !== RETIRE);
+}
 for (const j of MES_JEUX) {
   if (reglages.proposes.includes(j.url)) continue;
   reglages.proposes.push(j.url);
@@ -256,7 +264,7 @@ else {
     app.setAppUserModelId(ID);
     Menu.setApplicationMenu(null);
     const s = session.fromPartition('persist:jeux');
-    s.setUserAgent(s.getUserAgent().replace(/ (navigateur-?jeux|Electron)\/\S+/gi, ''));
+    s.setUserAgent(s.getUserAgent().replace(/ (navgames|navigateur-?jeux|Electron)\/\S+/gi, ''));
     s.setPermissionCheckHandler((_w, p) => PERMIS.includes(p));
     s.setPermissionRequestHandler((_w, p, cb, d) => {
       if (PERMIS.includes(p)) return cb(true);
@@ -267,11 +275,11 @@ else {
     filtrerPubs();
 
     win = new BrowserWindow({
-      width: 1600, height: 900, minWidth: 760, minHeight: 480, backgroundColor: '#101418', show: false, title: 'Navigateur Jeux', icon: ICONE,
+      width: 1600, height: 900, minWidth: 760, minHeight: 480, backgroundColor: '#101418', show: false, title: 'Navgames', icon: ICONE,
       webPreferences: { preload: path.join(__dirname, 'preload-ui.js'), sandbox: true, contextIsolation: true },
     });
     // Pour qu'épingler à la barre des tâches relance bien le navigateur, avec son icône.
-    win.setAppDetails({ appId: ID, appIconPath: app.isPackaged ? process.execPath : ICONE, appIconIndex: 0, relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${path.join(__dirname, '..')}"`, relaunchDisplayName: 'Navigateur Jeux' });
+    win.setAppDetails({ appId: ID, appIconPath: app.isPackaged ? process.execPath : ICONE, appIconIndex: 0, relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${path.join(__dirname, '..')}"`, relaunchDisplayName: 'Navgames' });
     win.webContents.on('will-navigate', (e) => e.preventDefault());
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     win.webContents.on('before-input-event', raccourcis);

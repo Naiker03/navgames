@@ -63,7 +63,7 @@ FPS
 Test page limited by the graphics card, at 100%
 Same page, automatic resolution
 3D game limited by the processor, in Chrome
-Same game, in Navigateur Jeux at 100%
+Same game, in Navgames at 100%
 Reload the game
 Ctrl Shift F
 Counter

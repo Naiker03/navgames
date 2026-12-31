@@ -63,7 +63,7 @@ FPS
 Strona testowa ograniczona przez kartę graficzną, 100%
 Ta sama strona, rozdzielczość automatyczna
 Gra 3D ograniczona przez procesor, w Chrome
-Ta sama gra, w Navigateur Jeux, 100%
+Ta sama gra, w Navgames, 100%
 Odświeżenie gry
 Ctrl Shift F
 Licznik

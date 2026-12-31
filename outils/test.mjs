@@ -18,8 +18,8 @@ const sPortail = await serveur(() => `<!DOCTYPE html><title>Portail</title><styl
 const partie = process.argv.find((a) => a.startsWith('--partie='))?.slice(9);
 const port = partie === 'local' ? 9951 : 9950, profil = fs.mkdtempSync(path.join(os.tmpdir(), 'nj-test-'));
 const opt = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
-// Réglages d'une ancienne version : les nouveaux jeux s'ajoutent, sauf celui déjà retiré.
-if (partie === 'local') fs.writeFileSync(path.join(profil, 'reglages.json'), JSON.stringify({ jeux: [{ url: 'https://example.com/', nom: 'Ancien' }, { url: 'https://naiker03.github.io/apes-strong-together/', nom: 'Apes' }], proposes: ['https://naiker03.github.io/debout-la-ruche/'] }));
+// Réglages d'une ancienne version : les nouveaux jeux s'ajoutent, sauf celui retiré par l'utilisateur (3D) ; la page qui n'est plus un jeu s'en va.
+if (partie === 'local') fs.writeFileSync(path.join(profil, 'reglages.json'), JSON.stringify({ jeux: [{ url: 'https://example.com/', nom: 'Ancien' }, { url: 'https://naiker03.github.io/apes-strong-together/', nom: 'Apes' }, { url: 'https://naiker03.github.io/debout-la-ruche/', nom: 'Ruche' }], proposes: ['https://naiker03.github.io/bizim-bakkal-3d/', 'https://naiker03.github.io/debout-la-ruche/'] }));
 const exe = opt('exe'), langue = opt('langue') || 'fr', captures = process.argv.slice(2).find((a) => !a.startsWith('--'));
 const proc = spawn(exe || path.join(racine, 'node_modules/electron/dist/electron.exe'), [`--remote-debugging-port=${port}`, `--user-data-dir=${profil}`, `--lang=${langue}`, ...(exe ? [] : [racine])]);
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -42,8 +42,8 @@ setTimeout(() => { console.log('ÉCHEC trop long, après :', dernierAppel); spaw
 try {
   const ui = await brancher((t) => t.url.includes('ui.html'));
   await pause(600);
-  if (partie === 'local') { const n = await ui.js("[...document.querySelectorAll('.jeu b')].map(e=>e.textContent).join()"); verifier('anciens réglages gardés', n === 'Ancien,Apes,Bizim Bakkal 3D,Bizim Bakkal 2D', n); }
-  else verifier('accueil', await ui.js("document.querySelectorAll('.jeu').length===5&&[...document.querySelectorAll('.jeu img')].filter(i=>i.naturalWidth===96).length===4"));
+  if (partie === 'local') { const n = await ui.js("[...document.querySelectorAll('.jeu b')].map(e=>e.textContent).join()"); verifier('anciens réglages gardés', n === 'Ancien,Apes,Bizim Bakkal 2D,Dolmuş Express,Le Dernier Phare,Okey Dokey', n); }
+  else verifier('accueil', await ui.js("document.querySelectorAll('.jeu').length===7&&[...document.querySelectorAll('.jeu img')].filter(i=>i.naturalWidth===96).length===6"));
   const LANGUES = createRequire(import.meta.url)('../src/langues.js');
   const titre = () => ui.js("document.querySelector('h1').textContent"), choisir = async (l) => { await ui.js(`(()=>{const s=document.querySelector('[data-cle=langue]');s.value='${l}';s.onchange()})()`); await pause(120); };
   verifier('langue du PC', await titre() === (langue === 'fr' ? 'Mes jeux' : LANGUES[langue]['Mes jeux']), await titre());
@@ -65,7 +65,7 @@ try {
   verifier('compteur affiché', /\d+×\d+/.test(await jeu.js(HUD)), (await jeu.js(HUD)).replace(/\s+/g, ' '));
   verifier('page isolée', await jeu.js("typeof require==='undefined'&&typeof process==='undefined'&&typeof nav==='undefined'"));
   verifier('fenêtre surgissante bloquée', await jeu.js("window.open('https://example.com')===null"));
-  const agent = await jeu.js('navigator.userAgent'); verifier('identité Chrome', !/Electron|avigateur/.test(agent), agent.slice(-50));
+  const agent = await jeu.js('navigator.userAgent'); verifier('identité Chrome', !/Electron|avigateur|avgames/i.test(agent), agent.slice(-50));
   const l1 = await jeu.js('c.width');
   await ui.js("const e=document.getElementById('echelle');e.value='0.5';e.onchange()"); await pause(500);
   verifier('échelle 50 %', Math.abs(await jeu.js('c.width') - l1 / 2) <= 1, `${l1} → ${await jeu.js('c.width')}`);
@@ -86,7 +86,7 @@ try {
   verifier('puis retour', await jeu.js('innerHeight') === h);
   await ui.js("document.getElementById('accueil').click()"); await pause(600);
   verifier('accueil ferme le jeu', !(await cibles()).some((t) => t.url.includes('/leger')));
-  verifier('favori gardé', await ui.js("document.querySelectorAll('.jeu').length===6"));
+  verifier('favori gardé', await ui.js("document.querySelectorAll('.jeu').length===8"));
 
   await aller(`http://127.0.0.1:${sPortail.address().port}/`);
   const cadre = await brancher((t) => t.type === 'iframe' && t.url.includes('/leger')); await pause(2500);

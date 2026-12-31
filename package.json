@@ -1,7 +1,7 @@
 {
-  "name": "navigateur-jeux",
-  "productName": "Navigateur Jeux",
-  "version": "1.1.2",
+  "name": "navgames",
+  "productName": "Navgames",
+  "version": "1.2.0",
   "description": "Navigateur dédié aux jeux web",
   "main": "src/main.js",
   "private": true,
@@ -21,10 +21,10 @@
   },
   "author": "NaikeR",
   "license": "GPL-3.0-or-later",
-  "homepage": "https://naiker03.github.io/navigateur-jeux/",
+  "homepage": "https://naiker03.github.io/navgames/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Naiker03/navigateur-jeux.git"
+    "url": "https://github.com/Naiker03/navgames.git"
   },
   "build": {
     "appId": "io.github.naiker03.navigateurjeux",
@@ -62,13 +62,13 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "artifactName": "Installer-NavigateurJeux.${ext}",
-      "shortcutName": "Navigateur Jeux"
+      "artifactName": "Installer-Navgames.${ext}",
+      "shortcutName": "Navgames"
     },
     "publish": {
       "provider": "github",
       "owner": "Naiker03",
-      "repo": "navigateur-jeux"
+      "repo": "navgames"
     },
     "electronFuses": {
       "runAsNode": false,

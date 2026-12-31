@@ -63,7 +63,7 @@ Fps
 Testpagina beperkt door de grafische kaart, op 100%
 Dezelfde pagina, automatische resolutie
 3D-spel beperkt door de processor, in Chrome
-Hetzelfde spel, in Navigateur Jeux op 100%
+Hetzelfde spel, in Navgames op 100%
 Het spel opnieuw laden
 Ctrl Shift F
 Teller

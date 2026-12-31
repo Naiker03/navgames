@@ -63,7 +63,7 @@ FPS
 Testseite mit der Grafikkarte als Engpass, bei 100 %
 Dieselbe Seite, automatische Auflösung
 3D-Spiel mit dem Prozessor als Engpass, in Chrome
-Dasselbe Spiel, in Navigateur Jeux bei 100 %
+Dasselbe Spiel, in Navgames bei 100 %
 Spiel neu laden
 Strg Umschalt F
 Anzeige

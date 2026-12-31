@@ -63,7 +63,7 @@ Ctrl + W、Ctrl + R 和 Ctrl + S 不会再在游戏途中关闭或重新加载�
 受显卡限制的测试页面，100%
 同一页面，自动分辨率
 受处理器限制的 3D 游戏，Chrome
-同一游戏，Navigateur Jeux，100%
+同一游戏，Navgames，100%
 重新加载游戏
 Ctrl Shift F
 计数器

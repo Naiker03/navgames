@@ -1,8 +1,8 @@
-# Navigateur Jeux
+# Navgames
 
 Un navigateur Windows réservé aux jeux web, basé sur [Electron](https://www.electronjs.org/) : résolution adaptée quand un jeu rame, compteur d'images par seconde, touches laissées au jeu, pubs bloquées. En 16 langues.
 
-**[Site et téléchargement](https://naiker03.github.io/navigateur-jeux/)**
+**[Site et téléchargement](https://naiker03.github.io/navgames/)**
 
 ## Lancer et compiler
 
@@ -12,7 +12,7 @@ Il faut [Node.js](https://nodejs.org/) 22 ou plus récent.
 npm install
 npm start                # lance l'application
 npm test                 # la vérifie de bout en bout (ouvre une fenêtre, charge la carte graphique)
-npm run installateur     # crée dist/Installer-NavigateurJeux.exe et met à jour le site
+npm run installateur     # crée dist/Installer-Navgames.exe et met à jour le site
 ```
 
 `node outils/test.mjs --sans-charge` saute l'essai qui charge la carte graphique. `node outils/mesure.mjs chrome` ou `nav` compare les images par seconde sur un jeu réel.
@@ -28,6 +28,8 @@ Les textes de l'application et du site sont dans `traductions/`, un par ligne, d
 3. Pousser `docs/`.
 
 Mettre Electron à jour régulièrement : il apporte les correctifs de sécurité de Chromium.
+
+L'application s'appelait « Navigateur Jeux » jusqu'à la 1.1.2. L'identifiant `io.github.naiker03.navigateurjeux` et le dossier des réglages gardent l'ancien nom : les changer couperait les mises à jour et ferait perdre les sauvegardes.
 
 ## Licence
 

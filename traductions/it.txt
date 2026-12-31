@@ -63,7 +63,7 @@ FPS
 Pagina di prova limitata dalla scheda grafica, al 100%
 La stessa, con risoluzione automatica
 Gioco 3D limitato dal processore, in Chrome
-Lo stesso, in Navigateur Jeux al 100%
+Lo stesso, in Navgames al 100%
 Ricaricare il gioco
 Ctrl Maiusc F
 Contatore

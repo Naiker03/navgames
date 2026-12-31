@@ -63,7 +63,7 @@ FPS
 그래픽 카드가 한계인 테스트 페이지, 100%
 같은 페이지, 자동 해상도
 프로세서가 한계인 3D 게임, Chrome
-같은 게임, Navigateur Jeux, 100%
+같은 게임, Navgames, 100%
 게임 새로고침
 Ctrl Shift F
 프레임 표시

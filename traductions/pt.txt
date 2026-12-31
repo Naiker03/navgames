@@ -63,7 +63,7 @@ FPS
 Página de teste limitada pela placa gráfica, a 100%
 A mesma, com resolução automática
 Jogo 3D limitado pelo processador, no Chrome
-O mesmo, no Navigateur Jeux a 100%
+O mesmo, no Navgames a 100%
 Recarregar o jogo
 Ctrl Shift F
 Contador

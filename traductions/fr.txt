@@ -63,7 +63,7 @@ Images/s
 Page de test limitée par la carte graphique, à 100 %
 La même, résolution automatique
 Jeu 3D limité par le processeur, dans Chrome
-Le même, dans Navigateur Jeux à 100 %
+Le même, dans Navgames à 100 %
 Recharger le jeu
 Ctrl Maj F
 Compteur

@@ -63,7 +63,7 @@ FPS
 Ekran kartının sınırladığı test sayfası, %100
 Aynı sayfa, otomatik çözünürlük
 İşlemcinin sınırladığı 3B oyun, Chrome'da
-Aynı oyun, Navigateur Jeux'de, %100
+Aynı oyun, Navgames'te, %100
 Oyunu yenile
 Ctrl Shift F
 Sayaç

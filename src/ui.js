@@ -34,7 +34,7 @@ function carte(j) {
 let dernier = '';
 function afficher(s) {
   if (s.langue !== langue) { traduire(s.langue); dernier = ''; }
-  document.title = s.titre || 'Navigateur Jeux';
+  document.title = s.titre || 'Navgames';
   for (const id of ['recharger', 'favori', 'echelle', 'plein', 'accueil']) $(id).disabled = !s.enJeu;
   $('retour').disabled = !s.retour;
   $('recharger').textContent = s.charge ? '…' : '↻';

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const r = path.join(import.meta.dirname, '..');
 const { version } = JSON.parse(fs.readFileSync(path.join(r, 'package.json'), 'utf8'));
-const f = fs.readFileSync(path.join(r, 'dist/Installer-NavigateurJeux.exe'));
+const f = fs.readFileSync(path.join(r, 'dist/Installer-Navgames.exe'));
 const sha = crypto.createHash('sha256').update(f).digest('hex'), mo = String(Math.round(f.length / 1e6));
 const page = path.join(r, 'docs/index.html');
 if (fs.existsSync(page)) {
