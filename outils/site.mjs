@@ -8,7 +8,7 @@ const { version } = JSON.parse(fs.readFileSync(path.join(r, 'package.json'), 'ut
 const f = fs.readFileSync(path.join(r, 'dist/Installer-Navgames.exe'));
 const sha = crypto.createHash('sha256').update(f).digest('hex'), mo = String(Math.round(f.length / 1e6));
 // Le site montre le même mur d'écrans que l'application.
-for (const f of ['anneau.js', 'anneau.css', 'icone.ico', 'affiches', 'polices']) fs.cpSync(path.join(r, 'src', f), path.join(r, 'docs', f), { recursive: true });
+for (const f of ['mur-gl.js', 'anneau.js', 'anneau.css', 'icone.ico', 'affiches', 'polices']) fs.cpSync(path.join(r, 'src', f), path.join(r, 'docs', f), { recursive: true });
 const jeux = createRequire(import.meta.url)('../src/mes-jeux.js').map(({ url, nom, teinte }) => ({ url, nom, teinte, affiche: `affiches/${new URL(url).pathname.split('/')[1]}.webp` }));
 fs.writeFileSync(path.join(r, 'docs/jeux.js'), '// Créé par outils/site.mjs.\nconst JEUX = ' + JSON.stringify(jeux, null, 1) + ';\n');
 const page = path.join(r, 'docs/index.html');

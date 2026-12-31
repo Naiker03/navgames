@@ -250,6 +250,16 @@ ipcMain.handle('etat', interne(etat));
 ipcMain.on('aller', interne((t) => { const u = versUrl(t); if (u) ouvrir(u); }));
 ipcMain.on('accueil', interne(async () => { const v = jeu; await photographier(); if (v && jeu === v) fermerJeu(); }));
 ipcMain.handle('affiches', interne(() => Object.fromEntries(reglages.jeux.map((j) => [j.url, { image: affiche(j.url), teinte: MES_JEUX.find((m) => m.url === j.url)?.teinte }]))));
+// Une image d'un autre site ne peut pas être dessinée sur le mur 3D : l'application la relit elle-même (icônes des favoris seulement).
+ipcMain.handle('icone', interne(async (url) => {
+  if (!/^https:/.test(url) || !reglages.jeux.some((j) => j.icone === url)) return null;
+  try {
+    const r = await session.defaultSession.fetch(url, { signal: AbortSignal.timeout(8000), credentials: 'omit' }), type = (r.headers.get('content-type') || '').split(';')[0].trim();
+    if (!r.ok || !/^image\/[\w.+-]+$/.test(type) || +r.headers.get('content-length') > 1e6) return null;
+    const b = Buffer.from(await r.arrayBuffer());
+    return b.length < 1e6 ? `data:${type};base64,${b.toString('base64')}` : null;
+  } catch { return null; }
+}));
 ipcMain.on('retour', interne(() => jeu?.webContents.navigationHistory.goBack()));
 ipcMain.on('recharger', interne(() => jeu?.webContents.reload()));
 ipcMain.on('plein', interne(() => { pleinEcran(true); jeu?.webContents.focus(); }));

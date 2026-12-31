@@ -37,16 +37,16 @@ const anneau = new Anneau($('jeux'), {
   lancer(j, b) {
     $('erreur').hidden = true;
     if (!etat.animations || B.classList.contains('lance')) return nav.envoyer('aller', j.url);
-    const r = b.getBoundingClientRect(), e = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.03;
     B.classList.add('lance');
-    b.style.transform = `translateY(${innerHeight / 2 - r.top - r.height / 2}px) scale(${e})`;
+    anneau.ouvrir(b);
     setTimeout(() => nav.envoyer('aller', j.url), 400);
     setTimeout(atterrir, 1500);
   },
+  lisible: (src) => nav.icone(src),
 });
 function atterrir() {
   B.classList.remove('lance');
-  for (const b of anneau.cartes) b.style.transform = '';
+  anneau.fermer();
 }
 function remplir(jeux) {
   const garde = localStorage.getItem('choix');
@@ -119,5 +119,5 @@ Promise.all([nav.affiches(), nav.etat()]).then(([a, s]) => {
   affiches = a;
   afficher(s);
   nav.surEtat(afficher);
-  requestAnimationFrame(() => requestAnimationFrame(() => $('jeux').classList.remove('replie'))); // le mur se déplie une fois, à l'ouverture
+  requestAnimationFrame(() => requestAnimationFrame(() => anneau.deplier())); // le mur se déplie une fois, à l'ouverture
 });

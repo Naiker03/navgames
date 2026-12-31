@@ -17,4 +17,10 @@
 .anime{transition:--lum .7s,--halo .7s}
 .anime .jeu{transition:transform .7s cubic-bezier(.2,.85,.25,1),opacity .45s,visibility .45s}
 .anime .jeu .face::after{transition:opacity .4s}
-.replie .jeu{transform:translateZ(calc(var(--R)*-.6)) rotateY(0) translateZ(0);opacity:0}
+.mur-gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+/* Dessiné par mur-gl.js : les boutons ne gardent que leur place, sans rien afficher ni animer. */
+/* À plat exprès : même vides, des boutons en 3D ralentissent toute la page (20 ms par image en 3440 px). */
+.anneau.gl{perspective:none}
+.gl .jeu,.anime .gl .jeu{transition:none;box-shadow:none;-webkit-box-reflect:none;transform:translateX(calc(var(--k)*105%)) scale(calc(1 + .09*var(--k)*var(--k)))}
+.gl .jeu .face{visibility:hidden}.anime .gl .jeu .face::after{transition:none}
+.replie:not(.gl) .jeu{transform:translateZ(calc(var(--R)*-.6)) rotateY(0) translateZ(0);opacity:0}
