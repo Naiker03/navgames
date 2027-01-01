@@ -23,7 +23,7 @@ function traduire(l) {
 // ---------- Accueil ----------
 const H = document.documentElement, B = document.body;
 const adresse = (u) => new URL(u).host || decodeURI(u).split('/').slice(-2).join('/');
-let etat = null, affiches = {}, dernier = '';
+let etat = null, affiches = {}, dernier = '', liberation = 0;
 const choisi = () => anneau.jeux[anneau.i];
 const anneau = new Anneau($('jeux'), {
   choisir(j, i) {
@@ -71,6 +71,8 @@ function afficher(s) {
   H.classList.toggle('anime', s.animations);
   if (s.enJeu && !B.classList.contains('joue')) atterrir();
   B.classList.toggle('joue', s.enJeu);
+  if (!s.enJeu) { clearTimeout(liberation); liberation = 0; anneau.gl?.reprendre(); }
+  else liberation ||= setTimeout(() => anneau.gl?.liberer(), 3000); // après l'animation de lancement
   document.title = s.titre || 'Navgames';
   $('retour').disabled = !s.retour;
   $('recharger').textContent = s.charge ? '…' : '↻';

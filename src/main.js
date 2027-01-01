@@ -24,7 +24,7 @@ const fichier = path.join(app.getPath('userData'), 'reglages.json');
 const reglages = {
   jeux: [{ url: 'https://istanbul.fatihd.mov/', nom: 'İstanbul Yolları' }],
   proposes: [], // jeux de NaikeR déjà ajoutés une fois : un jeu retiré ne revient pas
-  hud: true, illimite: false, moteur: 'auto', pubs: true, langue: 'auto', animations: null, echelles: {}, // animations null : comme Windows
+  hud: true, illimite: false, stable: false, moteur: 'auto', pubs: true, langue: 'auto', animations: null, echelles: {}, // animations null : comme Windows
 };
 try { Object.assign(reglages, JSON.parse(fs.readFileSync(fichier, 'utf8'))); } catch { /* premier lancement */ }
 // Ajouté d'office par la 1.1.2, mais cette page n'est plus un jeu.
@@ -96,7 +96,7 @@ function etat() {
     enJeu: !!jeu, url, titre: wc?.getTitle() || '', charge: !!wc?.isLoading(),
     retour: !!wc?.navigationHistory.canGoBack(), echelle: echelleDe(url),
     favori: reglages.jeux.some((j) => j.url === url),
-    jeux: reglages.jeux, hud: reglages.hud, illimite: reglages.illimite, moteur: reglages.moteur, pubs: reglages.pubs,
+    jeux: reglages.jeux, hud: reglages.hud, illimite: reglages.illimite, stable: reglages.stable, moteur: reglages.moteur, pubs: reglages.pubs,
     animations: reglages.animations ?? !systemPreferences.getAnimationSettings().prefersReducedMotion,
     maj, langue: langue(), choixLangue: reglages.langue, redemarrer: reglages.moteur !== auDemarrage.moteur || reglages.illimite !== auDemarrage.illimite,
   };
@@ -107,7 +107,7 @@ function hertz() {
   return Math.round(screen.getDisplayMatching(win.getBounds()).displayFrequency) || 60;
 }
 function configJeu(url) {
-  return { echelle: echelleDe(url), hud: reglages.hud, hertz: hertz(), mots: [phrase('{0} i/s   1 % bas {1}'), phrase('échelle {0} %')] };
+  return { echelle: echelleDe(url), hud: reglages.hud, stable: reglages.stable && !auDemarrage.illimite, hertz: hertz(), mots: [phrase('{0} i/s   1 % bas {1}'), phrase('échelle {0} %')] };
 }
 function envoyerAuJeu() {
   if (!jeu) return;
@@ -176,6 +176,7 @@ function ouvrir(url) {
     jeu = new WebContentsView({ webPreferences: {
       preload: path.join(__dirname, 'preload-jeu.js'), partition: 'persist:jeux',
       sandbox: true, contextIsolation: true, nodeIntegration: false, nodeIntegrationInSubFrames: true, spellcheck: false,
+      v8CacheOptions: 'bypassHeatCheck', // code du jeu gardé compilé dès la première visite
     } });
     jeu.setBackgroundColor('#000000');
     win.contentView.addChildView(jeu);
@@ -283,7 +284,7 @@ ipcMain.on('echelle', interne((v) => {
   enregistrer(); envoyerAuJeu(); diffuser(); jeu.webContents.focus();
 }));
 ipcMain.on('regler', interne((cle, v) => {
-  if (cle === 'langue' ? !(v === 'auto' || v === 'fr' || (typeof v === 'string' && Object.hasOwn(LANGUES, v))) : cle === 'moteur' ? !MOTEURS.includes(v) : !(['hud', 'illimite', 'pubs', 'animations'].includes(cle) && typeof v === 'boolean')) return;
+  if (cle === 'langue' ? !(v === 'auto' || v === 'fr' || (typeof v === 'string' && Object.hasOwn(LANGUES, v))) : cle === 'moteur' ? !MOTEURS.includes(v) : !(['hud', 'illimite', 'stable', 'pubs', 'animations'].includes(cle) && typeof v === 'boolean')) return;
   reglages[cle] = v;
   enregistrer();
   if (cle === 'pubs') filtrerPubs();

@@ -19,7 +19,7 @@ const partie = process.argv.find((a) => a.startsWith('--partie='))?.slice(9);
 const port = partie === 'local' ? 9951 : 9950, profil = fs.mkdtempSync(path.join(os.tmpdir(), 'nj-test-'));
 const opt = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 // Réglages d'une ancienne version : les nouveaux jeux s'ajoutent, sauf celui retiré par l'utilisateur (3D) ; la page qui n'est plus un jeu s'en va.
-if (partie === 'local') fs.writeFileSync(path.join(profil, 'reglages.json'), JSON.stringify({ jeux: [{ url: 'https://example.com/', nom: 'Ancien' }, { url: 'https://naiker03.github.io/apes-strong-together/', nom: 'Apes' }, { url: 'https://naiker03.github.io/debout-la-ruche/', nom: 'Ruche' }], animations: true, proposes: ['https://naiker03.github.io/bizim-bakkal-3d/', 'https://naiker03.github.io/debout-la-ruche/'] }));
+if (partie === 'local') fs.writeFileSync(path.join(profil, 'reglages.json'), JSON.stringify({ jeux: [{ url: 'https://example.com/', nom: 'Ancien' }, { url: 'https://naiker03.github.io/apes-strong-together/', nom: 'Apes' }, { url: 'https://naiker03.github.io/debout-la-ruche/', nom: 'Ruche' }], animations: true, stable: true, proposes: ['https://naiker03.github.io/bizim-bakkal-3d/', 'https://naiker03.github.io/debout-la-ruche/'] }));
 const exe = opt('exe'), langue = opt('langue') || 'fr', captures = process.argv.slice(2).find((a) => !a.startsWith('--'));
 const proc = spawn(exe || path.join(racine, 'node_modules/electron/dist/electron.exe'), [`--remote-debugging-port=${port}`, `--user-data-dir=${profil}`, `--lang=${langue}`, ...(exe ? [] : [racine])]);
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -141,6 +141,14 @@ try {
   }
   await aller(`http://127.0.0.1:${pJeu}/leger`);
   const site = await brancher((t) => t.url.includes('/leger')); await pause(500);
+  // Rythme stable : ordre des images et annulation respectés, puis cadence régulière quand le calcul dépasse un rafraîchissement.
+  const ordre = await site.js("new Promise(r=>{const o=[];requestAnimationFrame(()=>{o.push(1);cancelAnimationFrame(x);requestAnimationFrame(()=>{o.push(4);r(o.join())})});const x=requestAnimationFrame(()=>o.push(2));requestAnimationFrame(()=>o.push(3))})");
+  verifier('rythme stable : ordre', ordre === '1,3,4', ordre);
+  await ui.js("document.getElementById('echelle').value='1';document.getElementById('echelle').onchange()");
+  await site.js("(function f(){requestAnimationFrame(f);const z=performance.now()+1300/(window.hz||165);while(performance.now()<z);})()"); await pause(10000);
+  const [moy, pire] = (await site.js(HUD)).match(/^(\d+).*?bas (\d+)/).slice(1).map(Number);
+  verifier('rythme stable : régulier', pire >= moy * 0.93, `${moy} i/s, 1 % bas ${pire}`);
+  verifier('mur libéré pendant le jeu', await ui.js("!anneau.gl||anneau.gl.perdu===true"));
   await site.js(`location.href=${JSON.stringify(fichier)}`).catch(() => {}); await pause(800);
   verifier('un site ne peut pas ouvrir un fichier', (await cibles()).some((t) => t.url.includes('/leger')) && !(await cibles()).some((t) => t.url === fichier));
   await ui.js("document.getElementById('accueil').click()"); await pause(400);

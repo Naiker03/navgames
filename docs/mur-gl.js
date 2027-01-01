@@ -11,7 +11,7 @@ class MurGL {
     if (!this.gl) return;
     Object.assign(this, { zone, cartes: [], pos: 0, cible: 0, v: 0, pli: 1, lance: 0, sens: 0, image: 0, avant: 0 });
     this.preparer();
-    c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.perdu = true; });
+    c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.perdu = true; if (!this.libre) setTimeout(() => this.reprendre()); });
     c.addEventListener('webglcontextrestored', () => { this.perdu = false; this.preparer(); for (const k of this.cartes) { k.tex = null; if (k.dessin) this.envoyer(k); } this.reveiller(); });
     zone.classList.add('gl'); zone.before(c);
     new ResizeObserver(() => this.dessiner()).observe(c);
@@ -118,6 +118,9 @@ class MurGL {
     if (this.neuf) { this.neuf = false; this.pos = this.cible = i; this.v = 0; }
     this.reveiller();
   }
+  // Pendant une partie, le mur rend sa mémoire à la carte graphique ; il est recréé au retour à l'accueil.
+  liberer() { this.libre = true; this.perte ??= this.gl.getExtension('WEBGL_lose_context'); if (!this.perdu) this.perte?.loseContext(); }
+  reprendre() { this.libre = false; if (this.perdu) this.perte?.restoreContext(); }
   replier() { this.pli = 0; this.plie = true; this.dessiner(); }
   deplier() { this.plie = false; this.reveiller(); }
   ouvrir() { this.sens = 1; this.reveiller(); }

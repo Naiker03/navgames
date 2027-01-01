@@ -39,6 +39,8 @@ Cerrar
 Animaciones
 Juego anterior
 Juego siguiente
+Ritmo estable, como en consola
+Si el juego no alcanza la frecuencia de la pantalla, mantiene los fotogramas constantes en lugar de dejar que varíen. La tarjeta gráfica se calienta menos.
 Un navegador para Windows dedicado a los juegos web: resolución adaptada cuando un juego va lento, contador de imágenes por segundo, teclas reservadas para el juego y anuncios bloqueados.
 Mediciones
 Un navegador solo para sus juegos web

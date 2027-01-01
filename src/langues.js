@@ -41,7 +41,9 @@ const LANGUES = {
   "Fermer": "إغلاق",
   "Animations": "الحركات",
   "Jeu précédent": "اللعبة السابقة",
-  "Jeu suivant": "اللعبة التالية"
+  "Jeu suivant": "اللعبة التالية",
+  "Rythme stable, comme sur console": "إيقاع ثابت، كما في أجهزة الألعاب المنزلية",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "إذا لم تواكب اللعبة سرعة الشاشة، يبقى عدد الإطارات منتظمًا بدل أن يتقلّب. وتسخن بطاقة الرسومات أقل."
  },
  "de": {
   "Accueil": "Startseite",
@@ -84,7 +86,9 @@ const LANGUES = {
   "Fermer": "Schließen",
   "Animations": "Animationen",
   "Jeu précédent": "Vorheriges Spiel",
-  "Jeu suivant": "Nächstes Spiel"
+  "Jeu suivant": "Nächstes Spiel",
+  "Rythme stable, comme sur console": "Gleichmäßiges Tempo, wie auf der Konsole",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Kommt das Spiel nicht mit dem Bildschirm mit, bleibt die Bildrate gleichmäßig, statt zu schwanken. Die Grafikkarte wird weniger warm."
  },
  "en": {
   "Accueil": "Home",
@@ -127,7 +131,9 @@ const LANGUES = {
   "Fermer": "Close",
   "Animations": "Animations",
   "Jeu précédent": "Previous game",
-  "Jeu suivant": "Next game"
+  "Jeu suivant": "Next game",
+  "Rythme stable, comme sur console": "Steady pace, like on a console",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "If the game can't keep up with the screen, holds an even frame rate instead of letting it vary. The graphics card runs cooler."
  },
  "es": {
   "Accueil": "Inicio",
@@ -170,7 +176,9 @@ const LANGUES = {
   "Fermer": "Cerrar",
   "Animations": "Animaciones",
   "Jeu précédent": "Juego anterior",
-  "Jeu suivant": "Juego siguiente"
+  "Jeu suivant": "Juego siguiente",
+  "Rythme stable, comme sur console": "Ritmo estable, como en consola",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Si el juego no alcanza la frecuencia de la pantalla, mantiene los fotogramas constantes en lugar de dejar que varíen. La tarjeta gráfica se calienta menos."
  },
  "hi": {
   "Accueil": "होम",
@@ -213,7 +221,9 @@ const LANGUES = {
   "Fermer": "बंद करें",
   "Animations": "एनिमेशन",
   "Jeu précédent": "पिछला गेम",
-  "Jeu suivant": "अगला गेम"
+  "Jeu suivant": "अगला गेम",
+  "Rythme stable, comme sur console": "स्थिर गति, कंसोल की तरह",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "अगर गेम स्क्रीन की गति तक नहीं पहुँचता, तो फ़्रेम दर घटने-बढ़ने के बजाय एक समान रहती है। ग्राफ़िक्स कार्ड कम गर्म होता है।"
  },
  "it": {
   "Accueil": "Home",
@@ -256,7 +266,9 @@ const LANGUES = {
   "Fermer": "Chiudi",
   "Animations": "Animazioni",
   "Jeu précédent": "Gioco precedente",
-  "Jeu suivant": "Gioco successivo"
+  "Jeu suivant": "Gioco successivo",
+  "Rythme stable, comme sur console": "Ritmo stabile, come su console",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Se il gioco non sta al passo con lo schermo, mantiene i fotogrammi costanti invece di lasciarli variare. La scheda grafica scalda meno."
  },
  "ja": {
   "Accueil": "ホーム",
@@ -299,7 +311,9 @@ const LANGUES = {
   "Fermer": "閉じる",
   "Animations": "アニメーション",
   "Jeu précédent": "前のゲーム",
-  "Jeu suivant": "次のゲーム"
+  "Jeu suivant": "次のゲーム",
+  "Rythme stable, comme sur console": "ゲーム機のような安定したペース",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "ゲームが画面の速度に追いつかないとき、フレームレートを変動させず一定に保ちます。グラフィックカードの発熱も減ります。"
  },
  "ko": {
   "Accueil": "홈",
@@ -342,7 +356,9 @@ const LANGUES = {
   "Fermer": "닫기",
   "Animations": "애니메이션",
   "Jeu précédent": "이전 게임",
-  "Jeu suivant": "다음 게임"
+  "Jeu suivant": "다음 게임",
+  "Rythme stable, comme sur console": "콘솔처럼 일정한 속도",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "게임이 화면 속도를 따라가지 못하면 프레임 수가 들쭉날쭉하지 않도록 일정하게 유지합니다. 그래픽 카드 발열도 줄어듭니다."
  },
  "nl": {
   "Accueil": "Start",
@@ -385,7 +401,9 @@ const LANGUES = {
   "Fermer": "Sluiten",
   "Animations": "Animaties",
   "Jeu précédent": "Vorig spel",
-  "Jeu suivant": "Volgend spel"
+  "Jeu suivant": "Volgend spel",
+  "Rythme stable, comme sur console": "Stabiel ritme, zoals op een console",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Kan het spel het scherm niet bijhouden, dan blijft het aantal beelden gelijkmatig in plaats van te schommelen. De grafische kaart wordt minder warm."
  },
  "pl": {
   "Accueil": "Start",
@@ -428,7 +446,9 @@ const LANGUES = {
   "Fermer": "Zamknij",
   "Animations": "Animacje",
   "Jeu précédent": "Poprzednia gra",
-  "Jeu suivant": "Następna gra"
+  "Jeu suivant": "Następna gra",
+  "Rythme stable, comme sur console": "Stałe tempo, jak na konsoli",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Gdy gra nie nadąża za ekranem, utrzymuje równą liczbę klatek zamiast pozwalać jej się wahać. Karta graficzna mniej się nagrzewa."
  },
  "pt": {
   "Accueil": "Início",
@@ -471,7 +491,9 @@ const LANGUES = {
   "Fermer": "Fechar",
   "Animations": "Animações",
   "Jeu précédent": "Jogo anterior",
-  "Jeu suivant": "Jogo seguinte"
+  "Jeu suivant": "Jogo seguinte",
+  "Rythme stable, comme sur console": "Ritmo estável, como numa consola",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Se o jogo não acompanhar o ecrã, mantém os fotogramas constantes em vez de os deixar variar. A placa gráfica aquece menos."
  },
  "ru": {
   "Accueil": "Главная",
@@ -514,7 +536,9 @@ const LANGUES = {
   "Fermer": "Закрыть",
   "Animations": "Анимация",
   "Jeu précédent": "Предыдущая игра",
-  "Jeu suivant": "Следующая игра"
+  "Jeu suivant": "Следующая игра",
+  "Rythme stable, comme sur console": "Стабильный ритм, как на консоли",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Если игра не успевает за экраном, частота кадров остаётся ровной, а не скачет. Видеокарта меньше греется."
  },
  "tr": {
   "Accueil": "Ana sayfa",
@@ -557,7 +581,9 @@ const LANGUES = {
   "Fermer": "Kapat",
   "Animations": "Animasyonlar",
   "Jeu précédent": "Önceki oyun",
-  "Jeu suivant": "Sonraki oyun"
+  "Jeu suivant": "Sonraki oyun",
+  "Rythme stable, comme sur console": "Sabit tempo, konsoldaki gibi",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Oyun ekran hızına yetişemezse kare hızını dalgalandırmak yerine sabit tutar. Ekran kartı daha az ısınır."
  },
  "uk": {
   "Accueil": "Головна",
@@ -600,7 +626,9 @@ const LANGUES = {
   "Fermer": "Закрити",
   "Animations": "Анімація",
   "Jeu précédent": "Попередня гра",
-  "Jeu suivant": "Наступна гра"
+  "Jeu suivant": "Наступна гра",
+  "Rythme stable, comme sur console": "Стабільний ритм, як на консолі",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Якщо гра не встигає за екраном, частота кадрів лишається рівною, а не стрибає. Відеокарта менше гріється."
  },
  "zh": {
   "Accueil": "主页",
@@ -643,7 +671,9 @@ const LANGUES = {
   "Fermer": "关闭",
   "Animations": "动画",
   "Jeu précédent": "上一个游戏",
-  "Jeu suivant": "下一个游戏"
+  "Jeu suivant": "下一个游戏",
+  "Rythme stable, comme sur console": "稳定节奏，如同游戏主机",
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "游戏跟不上屏幕刷新率时，保持均匀的帧率，而不是忽高忽低。显卡发热更少。"
  }
 };
 if (typeof module !== 'undefined') module.exports = LANGUES;

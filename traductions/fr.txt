@@ -39,6 +39,8 @@ Fermer
 Animations
 Jeu précédent
 Jeu suivant
+Rythme stable, comme sur console
+Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.
 Un navigateur Windows réservé aux jeux web : résolution adaptée quand un jeu rame, compteur d'images par seconde, touches laissées au jeu, pubs bloquées.
 Mesures
 Un navigateur rien que pour vos jeux web

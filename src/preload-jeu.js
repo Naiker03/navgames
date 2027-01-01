@@ -19,6 +19,66 @@ if (config) {
     },
     args: [echelle],
   });
+  // ---------- Rythme stable ----------
+  // Comme sur console : si le jeu ne suit pas l'écran, il est appelé à intervalle régulier (un rafraîchissement sur 2, sur 3...)
+  // au lieu d'alterner images courtes et longues. Installé seulement si le réglage est actif au chargement de la page.
+  let cadence = 1, mesures = null;
+  if (config.stable) {
+    window.addEventListener('nj-rythme', (e) => { mesures = String(e.detail).split('|').map(Number); cadence = mesures[2] || 1; });
+    contextBridge.executeInMainWorld({ args: [config.hertz], func: (depart) => {
+      const natif = window.requestAnimationFrame.bind(window), dire = window.dispatchEvent.bind(window);
+      let hertz = depart, actif = true, pret = false, k = 1, essai = false, mauvais = 0, attente = 20000, change = 0, debut = 0;
+      let file = new Map(), enCours = null, id = 0, prevu = false, dernier = 0, travail = 0, vus = [], seconde = 0;
+      window.requestAnimationFrame = function requestAnimationFrame(f) {
+        if (typeof f !== 'function') return natif(f); // même erreur que d'habitude
+        file.set(++id, f);
+        if (!prevu) { prevu = true; natif(tour); }
+        return id;
+      };
+      window.cancelAnimationFrame = function cancelAnimationFrame(n) { file.delete(Number(n)); enCours?.delete(Number(n)); };
+      window.addEventListener('nj-pret', (e) => { pret = !!e.detail; });
+      window.addEventListener('nj-stable', (e) => { hertz = Math.abs(e.detail); actif = e.detail > 0; if (!actif) k = 1; raz(); });
+      function raz() { vus = []; travail = 0; debut = 0; mauvais = 0; }
+      function tour(t) {
+        const p = 1000 / hertz, d = t - dernier;
+        if (k > 1 && d >= 0 && d < (k - 0.5) * p) { natif(tour); return; }
+        prevu = false;
+        dernier = t;
+        const a = performance.now();
+        enCours = file; file = new Map();
+        for (const [n, f] of enCours) { enCours.delete(n); try { f(t); } catch (e) { reportError(e); } }
+        enCours = null;
+        if (d > 500 || d <= 0) { raz(); seconde = t; return; } // chargement, ou page restée cachée
+        travail += performance.now() - a;
+        vus.push(d);
+        if (!debut) { debut = t; seconde = t; }
+        if (t - seconde >= 1000) {
+          const r = vus.slice(-Math.max(1, Math.round(hertz * 3 / k))).sort((x, y) => x - y), moy = r.reduce((x, y) => x + y, 0) / r.length;
+          dire(new CustomEvent('nj-rythme', { detail: `${Math.round(1000 / moy)}|${Math.round(1000 / r[Math.floor(r.length * 0.99)])}|${k}` }));
+          seconde = t;
+        }
+        if (t - debut >= 3000) { if (actif) juger(t, p); vus = []; travail = 0; debut = t; }
+      }
+      function juger(t, p) {
+        const rates = vus.filter((x) => x > (k + 0.5) * p).length / vus.length, max = Math.max(1, Math.floor(hertz / 30));
+        if (rates > 0.05) {
+          mauvais++;
+          if (k < max && (essai || (pret && mauvais >= 2))) {
+            const tri = vus.sort((x, y) => x - y);
+            k = essai ? k + 1 : Math.min(max, Math.max(k + 1, Math.round(tri[Math.floor(tri.length * 0.9)] / p)));
+            if (essai) attente = Math.min(240000, attente * 2); // remontée trop tôt : le prochain essai attendra plus
+            essai = false; mauvais = 0; change = t;
+          }
+          return;
+        }
+        mauvais = 0;
+        if (essai) { essai = false; change = t; return; }
+        if (k > 1 && t - change > attente && travail / vus.length < 0.8 * (k - 1) * p) { k--; essai = true; change = t; }
+      }
+    } });
+  }
+  const signaler = (nom, v) => window.dispatchEvent(new CustomEvent(nom, { detail: v }));
+
   const appliquer = (e) => {
     if (e === echelle) return;
     echelle = e;
@@ -27,19 +87,29 @@ if (config) {
 
   // ---------- Échelle automatique ----------
   // Baisse d'un palier si le jeu reste sous la cible, et revient en arrière si cela n'a rien apporté
-  // (dans ce cas c'est le processeur qui limite, pas la carte graphique).
-  let bas = 0, essai = null, bloque = false, attente = 2;
-  const remise = () => { bas = 0; essai = null; bloque = false; attente = 2; palier = 0; };
+  // (dans ce cas c'est le processeur qui limite, pas la carte graphique) ; nouvel essai plus tard, la scène ayant pu changer.
+  // Remonte d'un palier quand le jeu tient la cible depuis un moment. Chaque essai raté double l'attente du suivant.
+  let bas = 0, essai = null, bloque = 0, attente = 2, repos = 20, haut = 0, montee = 10, remonte = false;
+  const remise = () => { bas = haut = bloque = palier = 0; essai = null; remonte = false; attente = 2; repos = 20; montee = 10; };
   function auto(ips) {
-    if (config.echelle !== 'auto' || bloque) return;
+    const limite = config.stable ? 2 : PALIERS.length - 1; // en rythme stable, ralentir vaut mieux qu'une image floue
+    if (config.stable) signaler('nj-pret', config.echelle !== 'auto' || bloque > 0 || palier >= limite || ips >= config.hertz * 0.88);
+    if (config.echelle !== 'auto' || cadence > 1) return;
+    if (bloque > 0) { bloque--; return; }
     if (attente > 0) { attente--; return; }
+    if (remonte) {
+      remonte = false;
+      if (ips < config.hertz * 0.88) { palier++; appliquer(PALIERS[palier]); montee = Math.min(160, montee * 2); attente = 1; return; }
+    }
     if (essai !== null) {
       const gagne = ips > essai * 1.07;
       essai = null;
-      if (!gagne) { palier--; appliquer(PALIERS[palier]); bloque = true; return; }
+      if (!gagne) { palier--; appliquer(PALIERS[palier]); bloque = repos; repos = Math.min(320, repos * 2); return; }
     }
     bas = ips < config.hertz * 0.88 ? bas + 1 : 0;
-    if (bas >= 2 && palier < PALIERS.length - 1) {
+    haut = palier > 0 && ips >= config.hertz * 0.97 ? haut + 1 : 0;
+    if (haut >= montee) { haut = 0; attente = 1; remonte = true; palier--; appliquer(PALIERS[palier]); return; }
+    if (bas >= 2 && palier < limite) {
       essai = ips; bas = 0; attente = 1;
       palier++;
       appliquer(PALIERS[palier]);
@@ -48,6 +118,7 @@ if (config) {
 
   ipcRenderer.on('config', (_e, c) => {
     const change = c.echelle !== config.echelle || c.hertz !== config.hertz;
+    if (c.stable !== config.stable || c.hertz !== config.hertz) signaler('nj-stable', c.stable ? c.hertz : -c.hertz); // sans effet si la page a été chargée sans ce réglage
     config = c;
     if (change) { remise(); appliquer(c.echelle === 'auto' ? 1 : c.echelle); }
     dessiner();
@@ -84,12 +155,13 @@ if (config) {
     durees[n++ % N] = d;
     imagesHud++; imagesAuto++;
     if (t - debutHud >= 1000) {
-      const ips = imagesHud * 1000 / (t - debutHud);
+      let ips = imagesHud * 1000 / (t - debutHud);
       debutHud = t; imagesHud = 0;
       chercher();
       if (toile && config.hud) {
         const tri = durees.slice(0, Math.min(n, N)).sort();
-        const pire = tri[Math.floor(tri.length * 0.99)];
+        let pire = tri[Math.floor(tri.length * 0.99)];
+        if (mesures) { ips = mesures[0]; pire = 1000 / mesures[1]; } // images du jeu, pas celles de l'écran
         const [ligne1, ligne2] = config.mots;
         texte = `${ligne1.replace('{0}', Math.round(ips)).replace('{1}', Math.round(1000 / pire))}\n${toile.width}×${toile.height}   ${ligne2.replace('{0}', Math.round(echelle * 100))}`;
       }

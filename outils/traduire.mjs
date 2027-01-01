@@ -2,7 +2,7 @@
 // puis crée src/langues.js pour l'application et docs/langues/*.js pour le site.
 import fs from 'node:fs';
 import path from 'node:path';
-const r = path.join(import.meta.dirname, '..'), APP = 41, SITE_AUSSI = [8, 10, 14, 36, 38, 39, 40]; // phrases de l'application reprises sur le site
+const r = path.join(import.meta.dirname, '..'), APP = 43, SITE_AUSSI = [8, 10, 14, 36, 38, 39, 40, 41, 42]; // phrases de l'application reprises sur le site
 const lire = (l) => fs.readFileSync(path.join(r, 'traductions', l + '.txt'), 'utf8').trim().split(/\r?\n/);
 const fr = lire('fr'), app = {}, erreurs = [];
 const trous = (s) => (s.match(/\{\w\}/g) || []).sort().join();

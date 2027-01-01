@@ -39,6 +39,8 @@ Fechar
 Animações
 Jogo anterior
 Jogo seguinte
+Ritmo estável, como numa consola
+Se o jogo não acompanhar o ecrã, mantém os fotogramas constantes em vez de os deixar variar. A placa gráfica aquece menos.
 Um navegador para Windows dedicado aos jogos web: resolução adaptada quando um jogo fica lento, contador de imagens por segundo, teclas reservadas ao jogo e anúncios bloqueados.
 Medições
 Um navegador só para os seus jogos web

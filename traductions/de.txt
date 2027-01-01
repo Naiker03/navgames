@@ -39,6 +39,8 @@ Schließen
 Animationen
 Vorheriges Spiel
 Nächstes Spiel
+Gleichmäßiges Tempo, wie auf der Konsole
+Kommt das Spiel nicht mit dem Bildschirm mit, bleibt die Bildrate gleichmäßig, statt zu schwanken. Die Grafikkarte wird weniger warm.
 Ein Windows-Browser nur für Webspiele: angepasste Auflösung, wenn ein Spiel ruckelt, Anzeige der Bilder pro Sekunde, Tasten bleiben beim Spiel, Werbung wird blockiert.
 Messwerte
 Ein Browser nur für Ihre Webspiele
