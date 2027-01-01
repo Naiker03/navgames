@@ -41,6 +41,11 @@ Poprzednia gra
 Następna gra
 Stałe tempo, jak na konsoli
 Gdy gra nie nadąża za ekranem, utrzymuje równą liczbę klatek zamiast pozwalać jej się wahać. Karta graficzna mniej się nagrzewa.
+Sprawdź aktualizacje
+Sprawdzanie…
+Navgames jest aktualny.
+Pobieranie wersji {0}…
+Nie udało się sprawdzić. Sprawdź połączenie i spróbuj ponownie.
 Przeglądarka dla Windows przeznaczona tylko do gier internetowych: rozdzielczość dostosowana, gdy gra się zacina, licznik klatek na sekundę, klawisze zostawione grze, zablokowane reklamy.
 Pomiary
 Przeglądarka tylko do gier internetowych

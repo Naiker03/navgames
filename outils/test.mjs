@@ -48,6 +48,8 @@ try {
   const titre = () => ui.js("document.querySelector('h1').textContent"), choisir = async (l) => { await ui.js(`(()=>{const s=document.querySelector('[data-cle=langue]');s.value='${l}';s.onchange()})()`); await pause(120); };
   verifier('langue du PC', await titre() === (langue === 'fr' ? 'Mes jeux' : LANGUES[langue]['Mes jeux']), await titre());
   const aller = (u) => ui.js(`document.getElementById('adresse').value=${JSON.stringify(u)};document.getElementById('f').requestSubmit()`);
+  const version = JSON.parse(fs.readFileSync(path.join(racine, 'package.json'), 'utf8')).version;
+  verifier('version affichée', await ui.js("document.getElementById('version').textContent+document.getElementById('version-complete').textContent") === version + 'Navgames ' + version);
   if (partie !== 'local') {
   const rates = [];
   await ui.js("document.getElementById('ouvrir-reglages').click()");
@@ -119,7 +121,9 @@ try {
   await pause(800);
   await ui.js("anneau.cartes[4].click()");
   const phare = await brancher((t) => t.url === 'https://naiker03.github.io/dernier-phare/'); await pause(1200);
-  verifier('lancement depuis le mur', await phare.js("document.title!==''") && await ui.js("document.body.className==='joue'"));
+  for (let i = 0; i < 30 && !await phare.js("document.title"); i++) await pause(200); // vrai site : le réseau peut être lent
+  const lance = `${await phare.js("document.title+'/'+document.readyState")} ${await ui.js("document.body.className")}`;
+  verifier('lancement depuis le mur', /^[^/]+\/\w+ joue$/.test(lance), lance);
   await ui.js("document.getElementById('accueil').click()"); await pause(600);
   verifier('retour au mur', await ui.js("document.body.className===''&&anneau.i===4&&anneau.cartes[4].style.transform===''"));
   // Jeu enregistré sur le PC.

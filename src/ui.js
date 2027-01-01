@@ -86,6 +86,13 @@ function afficher(s) {
   $('relance').hidden = !s.redemarrer;
   $('maj').hidden = !s.maj;
   $('maj').firstChild.textContent = tr('La version {0} est prête. Elle s\'installera à la fermeture.', s.maj);
+  $('version').textContent = s.version;
+  $('version-complete').textContent = 'Navgames ' + s.version;
+  $('suivi').textContent = s.maj ? tr('La version {0} est prête. Elle s\'installera à la fermeture.', s.maj) : s.suivi?.version ? tr('Téléchargement de la version {0}…', s.suivi.version)
+    : s.suivi ? tr({ cherche: 'Recherche en cours…', ajour: 'Navgames est à jour.', erreur: 'Recherche impossible. Vérifiez votre connexion, puis réessayez.' }[s.suivi]) : '';
+  $('chercher').textContent = tr(s.maj ? 'Installer maintenant' : 'Chercher une mise à jour');
+  $('chercher').hidden = !s.majPossible;
+  $('chercher').disabled = s.suivi === 'cherche' || !!s.suivi?.version;
   $('vide').hidden = s.jeux.length > 0;
   const cle = JSON.stringify(s.jeux);
   if (cle !== dernier) { dernier = cle; remplir(s.jeux); }
@@ -112,6 +119,7 @@ document.addEventListener('keydown', (e) => {
   else return;
   e.preventDefault();
 });
+$('chercher').onclick = () => nav.envoyer(etat.maj ? 'installer' : 'chercher');
 $('echelle').onchange = () => nav.envoyer('echelle', $('echelle').value);
 for (const c of document.querySelectorAll('[data-cle]')) c.onchange = () => nav.envoyer('regler', c.dataset.cle, c.type === 'checkbox' ? c.checked : c.value);
 

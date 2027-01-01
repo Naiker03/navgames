@@ -41,6 +41,11 @@ Gioco precedente
 Gioco successivo
 Ritmo stabile, come su console
 Se il gioco non sta al passo con lo schermo, mantiene i fotogrammi costanti invece di lasciarli variare. La scheda grafica scalda meno.
+Cerca aggiornamenti
+Ricerca in corso…
+Navgames è aggiornato.
+Download della versione {0}…
+Ricerca non riuscita. Controlli la connessione e riprovi.
 Un browser per Windows dedicato ai giochi web: risoluzione adattata quando un gioco rallenta, contatore dei fotogrammi al secondo, tasti lasciati al gioco, pubblicità bloccata.
 Misure
 Un browser solo per i giochi web

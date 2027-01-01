@@ -41,6 +41,11 @@ Previous game
 Next game
 Steady pace, like on a console
 If the game can't keep up with the screen, holds an even frame rate instead of letting it vary. The graphics card runs cooler.
+Check for updates
+Checking…
+Navgames is up to date.
+Downloading version {0}…
+Couldn't check. Check your connection, then try again.
 A Windows browser made only for web games: resolution that adapts when a game lags, frame rate counter, shortcuts left to the game, ads blocked.
 Measurements
 A browser just for your web games

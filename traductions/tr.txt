@@ -41,6 +41,11 @@ Animasyonlar
 Sonraki oyun
 Sabit tempo, konsoldaki gibi
 Oyun ekran hızına yetişemezse kare hızını dalgalandırmak yerine sabit tutar. Ekran kartı daha az ısınır.
+Güncelleme ara
+Aranıyor…
+Navgames güncel.
+{0} sürümü indiriliyor…
+Güncelleme aranamadı. Bağlantınızı kontrol edip yeniden deneyin.
 Yalnızca web oyunları için bir Windows tarayıcısı: oyun kasınca uyarlanan çözünürlük, saniyedeki kare sayacı, oyuna bırakılan tuşlar, engellenen reklamlar.
 Ölçümler
 Yalnızca web oyunlarınız için bir tarayıcı

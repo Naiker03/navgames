@@ -41,6 +41,11 @@ Vorig spel
 Volgend spel
 Stabiel ritme, zoals op een console
 Kan het spel het scherm niet bijhouden, dan blijft het aantal beelden gelijkmatig in plaats van te schommelen. De grafische kaart wordt minder warm.
+Zoeken naar updates
+Bezig met zoeken…
+Navgames is up-to-date.
+Versie {0} wordt gedownload…
+Zoeken is mislukt. Controleer uw verbinding en probeer het opnieuw.
 Een Windows-browser speciaal voor webspellen: aangepaste resolutie als een spel hapert, teller voor beelden per seconde, toetsen blijven voor het spel, advertenties geblokkeerd.
 Metingen
 Een browser alleen voor uw webspellen

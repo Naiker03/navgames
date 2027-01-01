@@ -61,6 +61,7 @@ if (reglages.illimite) {
 const auDemarrage = { moteur: reglages.moteur, illimite: reglages.illimite };
 
 let win, jeu = null, plein = false, maj = null;
+let suivi = null; // recherche de mise à jour : 'cherche', 'ajour', 'erreur', ou { version } pendant le téléchargement
 
 // Langue choisie, sinon celle du PC, sinon l'anglais.
 function langue() {
@@ -98,7 +99,7 @@ function etat() {
     favori: reglages.jeux.some((j) => j.url === url),
     jeux: reglages.jeux, hud: reglages.hud, illimite: reglages.illimite, stable: reglages.stable, moteur: reglages.moteur, pubs: reglages.pubs,
     animations: reglages.animations ?? !systemPreferences.getAnimationSettings().prefersReducedMotion,
-    maj, langue: langue(), choixLangue: reglages.langue, redemarrer: reglages.moteur !== auDemarrage.moteur || reglages.illimite !== auDemarrage.illimite,
+    maj, suivi, version: app.getVersion(), majPossible: app.isPackaged, langue: langue(), choixLangue: reglages.langue, redemarrer: reglages.moteur !== auDemarrage.moteur || reglages.illimite !== auDemarrage.illimite,
   };
 }
 const diffuser = () => { if (win && !win.isDestroyed()) win.webContents.send('etat', etat()); };
@@ -234,14 +235,19 @@ function filtrerPubs() {
 // ---------- Mises à jour ----------
 // Un navigateur doit suivre les correctifs de sécurité de Chromium : la nouvelle version est téléchargée
 // depuis GitHub, vérifiée par son empreinte, puis installée à la fermeture.
-let majeur = null;
-function chercherMaj() {
-  if (!app.isPackaged) return;
+let majeur = null, demandee = false;
+function chercherMaj(clic = false) {
+  if (!app.isPackaged || maj || suivi === 'cherche' || suivi?.version) return;
+  demandee = clic || suivi === 'erreur'; // l'échec d'une recherche demandée reste affiché
+  const noter = (v) => { suivi = v; diffuser(); };
   if (!majeur) {
     majeur = require('electron-updater').autoUpdater;
-    majeur.on('error', () => { /* hors ligne : nouvel essai plus tard */ });
-    majeur.on('update-downloaded', (i) => { maj = i.version; diffuser(); });
+    majeur.on('error', () => noter(demandee ? 'erreur' : null)); // recherche automatique hors ligne : sans message, nouvel essai plus tard
+    majeur.on('update-not-available', () => noter('ajour'));
+    majeur.on('update-available', (i) => noter({ version: i.version }));
+    majeur.on('update-downloaded', (i) => { maj = i.version; noter(null); });
   }
+  noter('cherche');
   majeur.checkForUpdates().catch(() => { /* idem */ });
 }
 
@@ -265,6 +271,7 @@ ipcMain.on('retour', interne(() => jeu?.webContents.navigationHistory.goBack()))
 ipcMain.on('recharger', interne(() => jeu?.webContents.reload()));
 ipcMain.on('plein', interne(() => { pleinEcran(true); jeu?.webContents.focus(); }));
 ipcMain.on('relancer', interne(() => { app.relaunch(); app.quit(); }));
+ipcMain.on('chercher', interne(() => chercherMaj(true)));
 ipcMain.on('installer', interne(() => { if (maj) majeur.quitAndInstall(true, true); }));
 ipcMain.on('favori', interne(() => {
   if (!jeu) return;
@@ -334,7 +341,7 @@ else {
     });
     win.loadFile(path.join(__dirname, 'ui.html'));
     setInterval(prioriser, 15000).unref();
-    setTimeout(chercherMaj, 4000);
-    setInterval(chercherMaj, 6 * 3600 * 1000).unref();
+    setTimeout(() => chercherMaj(), 4000);
+    setInterval(() => chercherMaj(), 6 * 3600 * 1000).unref();
   });
 }

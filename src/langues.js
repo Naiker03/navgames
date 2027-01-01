@@ -43,7 +43,12 @@ const LANGUES = {
   "Jeu précédent": "اللعبة السابقة",
   "Jeu suivant": "اللعبة التالية",
   "Rythme stable, comme sur console": "إيقاع ثابت، كما في أجهزة الألعاب المنزلية",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "إذا لم تواكب اللعبة سرعة الشاشة، يبقى عدد الإطارات منتظمًا بدل أن يتقلّب. وتسخن بطاقة الرسومات أقل."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "إذا لم تواكب اللعبة سرعة الشاشة، يبقى عدد الإطارات منتظمًا بدل أن يتقلّب. وتسخن بطاقة الرسومات أقل.",
+  "Chercher une mise à jour": "البحث عن تحديثات",
+  "Recherche en cours…": "جارٍ البحث…",
+  "Navgames est à jour.": "لديك أحدث إصدار من Navgames.",
+  "Téléchargement de la version {0}…": "جارٍ تنزيل الإصدار {0}…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "تعذّر البحث. تحقق من اتصالك ثم أعد المحاولة."
  },
  "de": {
   "Accueil": "Startseite",
@@ -88,7 +93,12 @@ const LANGUES = {
   "Jeu précédent": "Vorheriges Spiel",
   "Jeu suivant": "Nächstes Spiel",
   "Rythme stable, comme sur console": "Gleichmäßiges Tempo, wie auf der Konsole",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Kommt das Spiel nicht mit dem Bildschirm mit, bleibt die Bildrate gleichmäßig, statt zu schwanken. Die Grafikkarte wird weniger warm."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Kommt das Spiel nicht mit dem Bildschirm mit, bleibt die Bildrate gleichmäßig, statt zu schwanken. Die Grafikkarte wird weniger warm.",
+  "Chercher une mise à jour": "Nach Updates suchen",
+  "Recherche en cours…": "Suche läuft…",
+  "Navgames est à jour.": "Navgames ist auf dem neuesten Stand.",
+  "Téléchargement de la version {0}…": "Version {0} wird heruntergeladen…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "Suche nicht möglich. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
  },
  "en": {
   "Accueil": "Home",
@@ -133,7 +143,12 @@ const LANGUES = {
   "Jeu précédent": "Previous game",
   "Jeu suivant": "Next game",
   "Rythme stable, comme sur console": "Steady pace, like on a console",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "If the game can't keep up with the screen, holds an even frame rate instead of letting it vary. The graphics card runs cooler."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "If the game can't keep up with the screen, holds an even frame rate instead of letting it vary. The graphics card runs cooler.",
+  "Chercher une mise à jour": "Check for updates",
+  "Recherche en cours…": "Checking…",
+  "Navgames est à jour.": "Navgames is up to date.",
+  "Téléchargement de la version {0}…": "Downloading version {0}…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "Couldn't check. Check your connection, then try again."
  },
  "es": {
   "Accueil": "Inicio",
@@ -178,7 +193,12 @@ const LANGUES = {
   "Jeu précédent": "Juego anterior",
   "Jeu suivant": "Juego siguiente",
   "Rythme stable, comme sur console": "Ritmo estable, como en consola",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Si el juego no alcanza la frecuencia de la pantalla, mantiene los fotogramas constantes en lugar de dejar que varíen. La tarjeta gráfica se calienta menos."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Si el juego no alcanza la frecuencia de la pantalla, mantiene los fotogramas constantes en lugar de dejar que varíen. La tarjeta gráfica se calienta menos.",
+  "Chercher une mise à jour": "Buscar actualizaciones",
+  "Recherche en cours…": "Buscando…",
+  "Navgames est à jour.": "Navgames está actualizado.",
+  "Téléchargement de la version {0}…": "Descargando la versión {0}…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "No se pudo buscar. Compruebe su conexión e inténtelo de nuevo."
  },
  "hi": {
   "Accueil": "होम",
@@ -223,7 +243,12 @@ const LANGUES = {
   "Jeu précédent": "पिछला गेम",
   "Jeu suivant": "अगला गेम",
   "Rythme stable, comme sur console": "स्थिर गति, कंसोल की तरह",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "अगर गेम स्क्रीन की गति तक नहीं पहुँचता, तो फ़्रेम दर घटने-बढ़ने के बजाय एक समान रहती है। ग्राफ़िक्स कार्ड कम गर्म होता है।"
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "अगर गेम स्क्रीन की गति तक नहीं पहुँचता, तो फ़्रेम दर घटने-बढ़ने के बजाय एक समान रहती है। ग्राफ़िक्स कार्ड कम गर्म होता है।",
+  "Chercher une mise à jour": "अपडेट खोजें",
+  "Recherche en cours…": "खोज जारी है…",
+  "Navgames est à jour.": "Navgames अप टू डेट है।",
+  "Téléchargement de la version {0}…": "संस्करण {0} डाउनलोड हो रहा है…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "खोज नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।"
  },
  "it": {
   "Accueil": "Home",
@@ -268,7 +293,12 @@ const LANGUES = {
   "Jeu précédent": "Gioco precedente",
   "Jeu suivant": "Gioco successivo",
   "Rythme stable, comme sur console": "Ritmo stabile, come su console",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Se il gioco non sta al passo con lo schermo, mantiene i fotogrammi costanti invece di lasciarli variare. La scheda grafica scalda meno."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Se il gioco non sta al passo con lo schermo, mantiene i fotogrammi costanti invece di lasciarli variare. La scheda grafica scalda meno.",
+  "Chercher une mise à jour": "Cerca aggiornamenti",
+  "Recherche en cours…": "Ricerca in corso…",
+  "Navgames est à jour.": "Navgames è aggiornato.",
+  "Téléchargement de la version {0}…": "Download della versione {0}…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "Ricerca non riuscita. Controlli la connessione e riprovi."
  },
  "ja": {
   "Accueil": "ホーム",
@@ -313,7 +343,12 @@ const LANGUES = {
   "Jeu précédent": "前のゲーム",
   "Jeu suivant": "次のゲーム",
   "Rythme stable, comme sur console": "ゲーム機のような安定したペース",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "ゲームが画面の速度に追いつかないとき、フレームレートを変動させず一定に保ちます。グラフィックカードの発熱も減ります。"
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "ゲームが画面の速度に追いつかないとき、フレームレートを変動させず一定に保ちます。グラフィックカードの発熱も減ります。",
+  "Chercher une mise à jour": "更新を確認",
+  "Recherche en cours…": "確認中…",
+  "Navgames est à jour.": "Navgames は最新です。",
+  "Téléchargement de la version {0}…": "バージョン {0} をダウンロード中…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "確認できませんでした。接続を確認して、もう一度お試しください。"
  },
  "ko": {
   "Accueil": "홈",
@@ -358,7 +393,12 @@ const LANGUES = {
   "Jeu précédent": "이전 게임",
   "Jeu suivant": "다음 게임",
   "Rythme stable, comme sur console": "콘솔처럼 일정한 속도",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "게임이 화면 속도를 따라가지 못하면 프레임 수가 들쭉날쭉하지 않도록 일정하게 유지합니다. 그래픽 카드 발열도 줄어듭니다."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "게임이 화면 속도를 따라가지 못하면 프레임 수가 들쭉날쭉하지 않도록 일정하게 유지합니다. 그래픽 카드 발열도 줄어듭니다.",
+  "Chercher une mise à jour": "업데이트 확인",
+  "Recherche en cours…": "확인 중…",
+  "Navgames est à jour.": "Navgames가 최신 버전입니다.",
+  "Téléchargement de la version {0}…": "버전 {0} 다운로드 중…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "확인할 수 없습니다. 연결을 확인한 후 다시 시도하세요."
  },
  "nl": {
   "Accueil": "Start",
@@ -403,7 +443,12 @@ const LANGUES = {
   "Jeu précédent": "Vorig spel",
   "Jeu suivant": "Volgend spel",
   "Rythme stable, comme sur console": "Stabiel ritme, zoals op een console",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Kan het spel het scherm niet bijhouden, dan blijft het aantal beelden gelijkmatig in plaats van te schommelen. De grafische kaart wordt minder warm."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Kan het spel het scherm niet bijhouden, dan blijft het aantal beelden gelijkmatig in plaats van te schommelen. De grafische kaart wordt minder warm.",
+  "Chercher une mise à jour": "Zoeken naar updates",
+  "Recherche en cours…": "Bezig met zoeken…",
+  "Navgames est à jour.": "Navgames is up-to-date.",
+  "Téléchargement de la version {0}…": "Versie {0} wordt gedownload…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "Zoeken is mislukt. Controleer uw verbinding en probeer het opnieuw."
  },
  "pl": {
   "Accueil": "Start",
@@ -448,7 +493,12 @@ const LANGUES = {
   "Jeu précédent": "Poprzednia gra",
   "Jeu suivant": "Następna gra",
   "Rythme stable, comme sur console": "Stałe tempo, jak na konsoli",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Gdy gra nie nadąża za ekranem, utrzymuje równą liczbę klatek zamiast pozwalać jej się wahać. Karta graficzna mniej się nagrzewa."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Gdy gra nie nadąża za ekranem, utrzymuje równą liczbę klatek zamiast pozwalać jej się wahać. Karta graficzna mniej się nagrzewa.",
+  "Chercher une mise à jour": "Sprawdź aktualizacje",
+  "Recherche en cours…": "Sprawdzanie…",
+  "Navgames est à jour.": "Navgames jest aktualny.",
+  "Téléchargement de la version {0}…": "Pobieranie wersji {0}…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "Nie udało się sprawdzić. Sprawdź połączenie i spróbuj ponownie."
  },
  "pt": {
   "Accueil": "Início",
@@ -493,7 +543,12 @@ const LANGUES = {
   "Jeu précédent": "Jogo anterior",
   "Jeu suivant": "Jogo seguinte",
   "Rythme stable, comme sur console": "Ritmo estável, como numa consola",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Se o jogo não acompanhar o ecrã, mantém os fotogramas constantes em vez de os deixar variar. A placa gráfica aquece menos."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Se o jogo não acompanhar o ecrã, mantém os fotogramas constantes em vez de os deixar variar. A placa gráfica aquece menos.",
+  "Chercher une mise à jour": "Procurar atualizações",
+  "Recherche en cours…": "A procurar…",
+  "Navgames est à jour.": "O Navgames está atualizado.",
+  "Téléchargement de la version {0}…": "A transferir a versão {0}…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "Não foi possível procurar. Verifique a ligação e tente novamente."
  },
  "ru": {
   "Accueil": "Главная",
@@ -538,7 +593,12 @@ const LANGUES = {
   "Jeu précédent": "Предыдущая игра",
   "Jeu suivant": "Следующая игра",
   "Rythme stable, comme sur console": "Стабильный ритм, как на консоли",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Если игра не успевает за экраном, частота кадров остаётся ровной, а не скачет. Видеокарта меньше греется."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Если игра не успевает за экраном, частота кадров остаётся ровной, а не скачет. Видеокарта меньше греется.",
+  "Chercher une mise à jour": "Проверить обновления",
+  "Recherche en cours…": "Проверка…",
+  "Navgames est à jour.": "У вас последняя версия Navgames.",
+  "Téléchargement de la version {0}…": "Загрузка версии {0}…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "Не удалось проверить. Проверьте подключение и повторите попытку."
  },
  "tr": {
   "Accueil": "Ana sayfa",
@@ -583,7 +643,12 @@ const LANGUES = {
   "Jeu précédent": "Önceki oyun",
   "Jeu suivant": "Sonraki oyun",
   "Rythme stable, comme sur console": "Sabit tempo, konsoldaki gibi",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Oyun ekran hızına yetişemezse kare hızını dalgalandırmak yerine sabit tutar. Ekran kartı daha az ısınır."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Oyun ekran hızına yetişemezse kare hızını dalgalandırmak yerine sabit tutar. Ekran kartı daha az ısınır.",
+  "Chercher une mise à jour": "Güncelleme ara",
+  "Recherche en cours…": "Aranıyor…",
+  "Navgames est à jour.": "Navgames güncel.",
+  "Téléchargement de la version {0}…": "{0} sürümü indiriliyor…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "Güncelleme aranamadı. Bağlantınızı kontrol edip yeniden deneyin."
  },
  "uk": {
   "Accueil": "Головна",
@@ -628,7 +693,12 @@ const LANGUES = {
   "Jeu précédent": "Попередня гра",
   "Jeu suivant": "Наступна гра",
   "Rythme stable, comme sur console": "Стабільний ритм, як на консолі",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Якщо гра не встигає за екраном, частота кадрів лишається рівною, а не стрибає. Відеокарта менше гріється."
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "Якщо гра не встигає за екраном, частота кадрів лишається рівною, а не стрибає. Відеокарта менше гріється.",
+  "Chercher une mise à jour": "Перевірити оновлення",
+  "Recherche en cours…": "Перевірка…",
+  "Navgames est à jour.": "У вас остання версія Navgames.",
+  "Téléchargement de la version {0}…": "Завантаження версії {0}…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "Не вдалося перевірити. Перевірте з'єднання та спробуйте ще раз."
  },
  "zh": {
   "Accueil": "主页",
@@ -673,7 +743,12 @@ const LANGUES = {
   "Jeu précédent": "上一个游戏",
   "Jeu suivant": "下一个游戏",
   "Rythme stable, comme sur console": "稳定节奏，如同游戏主机",
-  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "游戏跟不上屏幕刷新率时，保持均匀的帧率，而不是忽高忽低。显卡发热更少。"
+  "Si le jeu ne suit pas l'écran, garde un nombre d'images régulier au lieu de le laisser varier. La carte graphique chauffe moins.": "游戏跟不上屏幕刷新率时，保持均匀的帧率，而不是忽高忽低。显卡发热更少。",
+  "Chercher une mise à jour": "检查更新",
+  "Recherche en cours…": "正在检查…",
+  "Navgames est à jour.": "Navgames 已是最新版本。",
+  "Téléchargement de la version {0}…": "正在下载版本 {0}…",
+  "Recherche impossible. Vérifiez votre connexion, puis réessayez.": "无法检查更新。请检查网络连接后重试。"
  }
 };
 if (typeof module !== 'undefined') module.exports = LANGUES;

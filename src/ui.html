@@ -4,7 +4,7 @@
 <title>Navgames</title><link rel="stylesheet" href="anneau.css"><link rel="stylesheet" href="ui.css"></head>
 <body>
 <header>
-  <b id="marque" translate="no">Navgames</b>
+  <b id="marque" translate="no">Navgames <small id="version"></small></b>
   <button id="accueil" class="enjeu">Accueil</button>
   <button id="retour" class="enjeu" title="Page précédente" aria-label="Page précédente">←</button>
   <button id="recharger" class="enjeu" title="Recharger (F5)" aria-label="Recharger">↻</button>
@@ -42,6 +42,7 @@
       <select data-cle="moteur"><option value="auto">Automatique</option><option value="d3d11">Direct3D 11</option><option value="d3d11on12">Direct3D 12</option><option value="vulkan">Vulkan</option><option value="gl">OpenGL</option></select></label>
     <label><span>Langue</span><select data-cle="langue"><option value="auto">Automatique</option></select></label>
     <p id="relance" hidden>Ce changement s'applique au prochain démarrage. <button id="relancer">Redémarrer maintenant</button></p>
+    <div id="a-propos"><span><span id="version-complete" translate="no"></span><small id="suivi" role="status"></small></span><button id="chercher">Chercher une mise à jour</button></div>
   </section>
 </dialog>
 <script src="langues.js"></script>
