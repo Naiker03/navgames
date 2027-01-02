@@ -75,7 +75,7 @@ Provare le risoluzioni
 Provare i pulsanti: al 50% la scheda grafica calcola quattro volte meno pixel. L'applicazione scende fino al 50%; il 25% è solo un esempio.
 Che cosa offre in più
 Risoluzione per gioco
-Automatica, oppure fissa tra 50 e 100%. La scelta viene ricordata per ogni sito.
+Automatica, oppure fissa tra 50 e 100%. La scelta viene ricordata per ogni gioco.
 Mostra anche i momenti peggiori (1% minimo) e la risoluzione reale del gioco.
 I tasti restano al gioco
 Ctrl + W, Ctrl + R e Ctrl + S non chiudono né ricaricano più la pagina a metà partita.
@@ -91,11 +91,9 @@ Il vantaggio si vede quando il limite è la scheda grafica. Se il gioco è frena
 Misurato a dicembre 2026 su un solo PC: Radeon RX 6900 XT, Ryzen 9 5900X, schermo 3440 × 1440.
 Prova
 FPS
-Pagina di prova limitata dalla scheda grafica, al 100%
-La stessa, con risoluzione automatica
 Gioco 3D limitato dal processore, in Chrome
 Lo stesso, in Navgames al 100%
-Ricaricare il gioco
+Ricaricare il gioco (premere due volte)
 Ctrl Maiusc F
 Contatore
 Strumenti di sviluppo
@@ -120,3 +118,6 @@ Codice sorgente
 Testo della licenza
 Gratis. Versione {v}, {t} MB, Windows 10 o 11 a 64 bit. Senza diritti di amministratore.
 Per disinstallarla: Impostazioni, App, App installate.
+Si usa con il controller
+Scelga e avvii un gioco dalla schermata iniziale, poi ci torni, senza toccare la tastiera.
+14 giochi e 4 portali da provare, tutti su siti indipendenti.

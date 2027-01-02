@@ -75,7 +75,7 @@ example.com/race
 Düğmeleri deneyin: %50'de ekran kartı dört kat daha az piksel hesaplar. Uygulama %50'ye kadar iner; %25 yalnızca örnek içindir.
 Fazladan sundukları
 Oyuna göre çözünürlük
-Otomatik ya da %50 ile %100 arasında sabit. Seçiminiz her site için hatırlanır.
+Otomatik ya da %50 ile %100 arasında sabit. Seçiminiz her oyun için hatırlanır.
 En kötü anları (%1 düşük) ve oyunun gerçek çözünürlüğünü de gösterir.
 Tuşlar oyuna kalır
 Ctrl + W, Ctrl + R ve Ctrl + S artık oyunun ortasında sayfayı kapatmaz ya da yenilemez.
@@ -91,11 +91,9 @@ Kazanç, sınırı ekran kartı belirlediğinde ortaya çıkar. Oyunu kendi kodu
 Aralık 2026'da tek bir bilgisayarda ölçüldü: Radeon RX 6900 XT, Ryzen 9 5900X, 3440 × 1440 ekran.
 Deneme
 FPS
-Ekran kartının sınırladığı test sayfası, %100
-Aynı sayfa, otomatik çözünürlük
 İşlemcinin sınırladığı 3B oyun, Chrome'da
 Aynı oyun, Navgames'te, %100
-Oyunu yenile
+Oyunu yenile (iki kez basın)
 Ctrl Shift F
 Sayaç
 Geliştirici araçları
@@ -120,3 +118,6 @@ Kaynak kodu
 Lisans metni
 Ücretsiz. Sürüm {v}, {t} MB, 64 bit Windows 10 veya 11. Yönetici izni gerekmez.
 Kaldırmak için: Ayarlar, Uygulamalar, Yüklü uygulamalar.
+Oyun koluyla kullanılır
+Klavyeye dokunmadan ana ekrandan bir oyun seçip başlatın, sonra ana ekrana dönün.
+Denenecek 14 oyun ve 4 portal, hepsi bağımsız sitelerde.

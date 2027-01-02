@@ -75,7 +75,7 @@ Resoluties uitproberen
 Probeer de knoppen: bij 50% berekent de grafische kaart vier keer minder pixels. De app gaat tot 50%, de 25% dient alleen als voorbeeld.
 Wat hij extra doet
 Resolutie per spel
-Automatisch, of vast tussen 50 en 100%. Uw keuze wordt per site onthouden.
+Automatisch, of vast tussen 50 en 100%. Uw keuze wordt per spel onthouden.
 Toont ook de slechtste momenten (1% laagste) en de werkelijke resolutie van het spel.
 De toetsen blijven voor het spel
 Ctrl + W, Ctrl + R en Ctrl + S sluiten of herladen de pagina niet meer midden in een spel.
@@ -91,11 +91,9 @@ De winst is er als de grafische kaart de beperking is. Wordt een spel afgeremd d
 Gemeten in december 2026 op één pc: Radeon RX 6900 XT, Ryzen 9 5900X, scherm van 3440 × 1440.
 Test
 Fps
-Testpagina beperkt door de grafische kaart, op 100%
-Dezelfde pagina, automatische resolutie
 3D-spel beperkt door de processor, in Chrome
 Hetzelfde spel, in Navgames op 100%
-Het spel opnieuw laden
+Het spel opnieuw laden (twee keer drukken)
 Ctrl Shift F
 Teller
 Ontwikkelaarstools
@@ -120,3 +118,6 @@ Broncode
 Licentietekst
 Gratis. Versie {v}, {t} MB, Windows 10 of 11, 64-bits. Geen beheerdersrechten nodig.
 Verwijderen: Instellingen, Apps, Geïnstalleerde apps.
+Werkt met een controller
+Kies en start een spel vanaf het startscherm en keer ernaar terug, zonder het toetsenbord aan te raken.
+14 spellen en 4 portalen om te proberen, allemaal op onafhankelijke sites.

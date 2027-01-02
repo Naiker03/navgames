@@ -75,7 +75,7 @@ Wypróbuj rozdzielczości
 Warto wypróbować przyciski: przy 50% karta graficzna oblicza cztery razy mniej pikseli. Aplikacja schodzi do 50%, a 25% to tylko przykład.
 Co oferuje dodatkowo
 Rozdzielczość dla każdej gry
-Automatyczna lub stała, od 50 do 100%. Wybór jest zapamiętywany dla każdej strony.
+Automatyczna lub stała, od 50 do 100%. Wybór jest zapamiętywany dla każdej gry.
 Pokazuje też najgorsze momenty (1% min.) i rzeczywistą rozdzielczość gry.
 Klawisze zostają dla gry
 Ctrl + W, Ctrl + R i Ctrl + S nie zamykają już ani nie odświeżają strony w trakcie gry.
@@ -91,11 +91,9 @@ Zysk widać, gdy ograniczeniem jest karta graficzna. Jeśli grę spowalnia jej w
 Zmierzono w grudniu 2026 na jednym komputerze: Radeon RX 6900 XT, Ryzen 9 5900X, ekran 3440 × 1440.
 Test
 FPS
-Strona testowa ograniczona przez kartę graficzną, 100%
-Ta sama strona, rozdzielczość automatyczna
 Gra 3D ograniczona przez procesor, w Chrome
 Ta sama gra, w Navgames, 100%
-Odświeżenie gry
+Odświeżenie gry (nacisnąć dwa razy)
 Ctrl Shift F
 Licznik
 Narzędzia deweloperskie
@@ -120,3 +118,6 @@ Kod źródłowy
 Tekst licencji
 Za darmo. Wersja {v}, {t} MB, Windows 10 lub 11, 64-bitowy. Bez uprawnień administratora.
 Aby ją odinstalować: Ustawienia, Aplikacje, Zainstalowane aplikacje.
+Obsługa pada
+Wybierz i uruchom grę z ekranu głównego, a potem do niego wróć, bez dotykania klawiatury.
+14 gier i 4 portale do wypróbowania, wszystkie na niezależnych stronach.

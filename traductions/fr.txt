@@ -75,7 +75,7 @@ Essayer les résolutions
 Essayez les boutons : à 50 %, la carte graphique calcule quatre fois moins de points. L'application descend jusqu'à 50 %, le 25 % est là pour l'exemple.
 Ce qu'il fait de plus
 Résolution par jeu
-Automatique, ou fixée entre 50 et 100 %. Votre choix est retenu pour chaque site.
+Automatique, ou fixée entre 50 et 100 %. Votre choix est retenu pour chaque jeu.
 Il affiche aussi les pires moments (1 % bas) et la résolution réelle du jeu.
 Les touches restent au jeu
 Ctrl + W, Ctrl + R et Ctrl + S ne ferment ni ne rechargent plus la page en pleine partie.
@@ -91,11 +91,9 @@ Le gain apparaît quand la carte graphique est la limite. Si le jeu est freiné 
 Mesuré en décembre 2026 sur un seul PC : Radeon RX 6900 XT, Ryzen 9 5900X, écran 3440 × 1440.
 Essai
 Images/s
-Page de test limitée par la carte graphique, à 100 %
-La même, résolution automatique
 Jeu 3D limité par le processeur, dans Chrome
 Le même, dans Navgames à 100 %
-Recharger le jeu
+Recharger le jeu (deux appuis)
 Ctrl Maj F
 Compteur
 Outils de développement
@@ -120,3 +118,6 @@ Code source
 Texte de la licence
 Gratuit. Version {v}, {t} Mo, Windows 10 ou 11 en 64 bits. Sans droits administrateur.
 Pour le désinstaller : Paramètres, Applications, Applications installées.
+Jouable à la manette
+Choisissez et lancez un jeu depuis l'accueil, puis revenez-y, sans toucher au clavier.
+14 jeux et 4 portails à essayer, tous sur des sites indépendants.

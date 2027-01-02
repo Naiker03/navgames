@@ -21,7 +21,7 @@ const opt = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.le
 // Réglages d'une ancienne version : les nouveaux jeux s'ajoutent, sauf celui retiré par l'utilisateur (3D) ; la page qui n'est plus un jeu s'en va.
 if (partie === 'local') fs.writeFileSync(path.join(profil, 'reglages.json'), JSON.stringify({ jeux: [{ url: 'https://example.com/', nom: 'Ancien' }, { url: 'https://naiker03.github.io/apes-strong-together/', nom: 'Apes' }, { url: 'https://naiker03.github.io/debout-la-ruche/', nom: 'Ruche' }], animations: true, stable: true, proposes: ['https://naiker03.github.io/bizim-bakkal-3d/', 'https://naiker03.github.io/debout-la-ruche/'] }));
 const exe = opt('exe'), langue = opt('langue') || 'fr', captures = process.argv.slice(2).find((a) => !a.startsWith('--'));
-const proc = spawn(exe || path.join(racine, 'node_modules/electron/dist/electron.exe'), [`--remote-debugging-port=${port}`, `--user-data-dir=${profil}`, `--lang=${langue}`, ...(exe ? [] : [racine])]);
+const proc = spawn(exe || path.join(racine, 'node_modules/electron/dist/electron.exe'), [`--remote-debugging-port=${port}`, `--user-data-dir=${profil}`, `--lang=${langue}`, '--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', ...(exe ? [] : [racine])]);
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 let rate = 0, dernierAppel = '';
 const verifier = (nom, ok, info = '') => { console.log(ok ? 'OK   ' : 'ÉCHEC', nom, info); if (!ok) rate++; };

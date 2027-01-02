@@ -75,7 +75,7 @@ Try the resolutions
 Try the buttons: at 50%, the graphics card draws only a quarter of the pixels. The app goes down to 50%; 25% is only here as an example.
 What it adds
 Resolution per game
-Automatic, or fixed between 50 and 100%. Your choice is remembered for each site.
+Automatic, or fixed between 50 and 100%. Your choice is remembered for each game.
 It also shows the worst moments (1% low) and the game's actual resolution.
 Shortcuts stay with the game
 Ctrl + W, Ctrl + R and Ctrl + S no longer close or reload the page in the middle of a game.
@@ -91,11 +91,9 @@ The gain shows when the graphics card is the limit. If a game is held back by it
 Measured in December 2026 on a single PC: Radeon RX 6900 XT, Ryzen 9 5900X, 3440 × 1440 screen.
 Test
 FPS
-Test page limited by the graphics card, at 100%
-Same page, automatic resolution
 3D game limited by the processor, in Chrome
 Same game, in Navgames at 100%
-Reload the game
+Reload the game (press twice)
 Ctrl Shift F
 Counter
 Developer tools
@@ -120,3 +118,6 @@ Source code
 Licence text
 Free. Version {v}, {t} MB, Windows 10 or 11, 64-bit. No administrator rights needed.
 To uninstall it: Settings, Apps, Installed apps.
+Works with a controller
+Pick and start a game from the home screen, then come back to it, without touching the keyboard.
+14 games and 4 portals to try, all on independent sites.

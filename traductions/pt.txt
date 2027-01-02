@@ -75,7 +75,7 @@ Experimentar as resoluções
 Experimente os botões: a 50%, a placa gráfica calcula quatro vezes menos píxeis. A aplicação desce até 50%; os 25% são só um exemplo.
 O que acrescenta
 Resolução por jogo
-Automática, ou fixa entre 50 e 100%. A sua escolha é guardada para cada site.
+Automática, ou fixa entre 50 e 100%. A sua escolha é guardada para cada jogo.
 Mostra também os piores momentos (1% baixo) e a resolução real do jogo.
 As teclas ficam para o jogo
 Ctrl + W, Ctrl + R e Ctrl + S já não fecham nem recarregam a página a meio do jogo.
@@ -91,11 +91,9 @@ O ganho surge quando o limite é a placa gráfica. Se o jogo é travado pelo seu
 Medido em dezembro de 2026 num único PC: Radeon RX 6900 XT, Ryzen 9 5900X, ecrã de 3440 × 1440.
 Teste
 FPS
-Página de teste limitada pela placa gráfica, a 100%
-A mesma, com resolução automática
 Jogo 3D limitado pelo processador, no Chrome
 O mesmo, no Navgames a 100%
-Recarregar o jogo
+Recarregar o jogo (premir duas vezes)
 Ctrl Shift F
 Contador
 Ferramentas de desenvolvimento
@@ -120,3 +118,6 @@ Código-fonte
 Texto da licença
 Grátis. Versão {v}, {t} MB, Windows 10 ou 11 de 64 bits. Sem direitos de administrador.
 Para a desinstalar: Definições, Aplicações, Aplicações instaladas.
+Funciona com comando
+Escolha e inicie um jogo a partir do ecrã inicial e volte a ele sem tocar no teclado.
+14 jogos e 4 portais para experimentar, todos em sites independentes.

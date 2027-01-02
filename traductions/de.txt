@@ -75,7 +75,7 @@ Auflösungen ausprobieren
 Probieren Sie die Schaltflächen aus: Bei 50 % berechnet die Grafikkarte nur ein Viertel der Pixel. Die App geht bis auf 50 % herunter, die 25 % dienen nur als Beispiel.
 Was er zusätzlich bietet
 Auflösung pro Spiel
-Automatisch oder fest zwischen 50 und 100 %. Ihre Wahl wird für jede Website gespeichert.
+Automatisch oder fest zwischen 50 und 100 %. Ihre Wahl wird für jedes Spiel gespeichert.
 Sie zeigt auch die schlechtesten Momente (1 % Low) und die tatsächliche Auflösung des Spiels.
 Die Tasten bleiben beim Spiel
 Strg + W, Strg + R und Strg + S schließen die Seite nicht mehr mitten im Spiel und laden sie auch nicht neu.
@@ -91,11 +91,9 @@ Der Gewinn zeigt sich, wenn die Grafikkarte der Engpass ist. Wird ein Spiel durc
 Gemessen im Dezember 2026 auf einem einzigen PC: Radeon RX 6900 XT, Ryzen 9 5900X, Bildschirm mit 3440 × 1440.
 Test
 FPS
-Testseite mit der Grafikkarte als Engpass, bei 100 %
-Dieselbe Seite, automatische Auflösung
 3D-Spiel mit dem Prozessor als Engpass, in Chrome
 Dasselbe Spiel, in Navgames bei 100 %
-Spiel neu laden
+Spiel neu laden (zweimal drücken)
 Strg Umschalt F
 Anzeige
 Entwicklertools
@@ -120,3 +118,6 @@ Quellcode
 Lizenztext
 Kostenlos. Version {v}, {t} MB, Windows 10 oder 11 mit 64 Bit. Ohne Administratorrechte.
 Zum Deinstallieren: Einstellungen, Apps, Installierte Apps.
+Mit Controller bedienbar
+Spiel auf der Startseite auswählen, starten und wieder zurückkehren, ganz ohne Tastatur.
+14 Spiele und 4 Portale zum Ausprobieren, alle auf unabhängigen Websites.
