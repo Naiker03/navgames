@@ -46,6 +46,25 @@ Aranıyor…
 Navgames güncel.
 {0} sürümü indiriliyor…
 Güncelleme aranamadı. Bağlantınızı kontrol edip yeniden deneyin.
+Oyunu yeniden yüklemek için F5'e bir kez daha basın.
+Pencere engellendi: {0}
+Aç
+Pencereye izin verildi. Oyunda yeniden deneyin.
+Keşfet
+Denenecek web oyunları. Bu siteler Navgames'ten bağımsızdır.
+Zekâ
+Aksiyon
+Yarış
+Yönetim
+Çok oyunculu
+Oyun portalları
+Oyun verileri
+Önbellek: {0} MB. Temizlemek kayıtlı oyunları etkilemez.
+Önbelleği temizle
+Her şeyi sil
+Tüm oyun kayıtları, oturumlar ve oyun önbelleği silinsin mi? Oyun listeniz kalır. Bu işlem geri alınamaz.
+İptal
+Oyun kolu: oynamak için A, keşfetmek için Y, buraya dönmek için Select + Start'ı basılı tutun.
 Yalnızca web oyunları için bir Windows tarayıcısı: oyun kasınca uyarlanan çözünürlük, saniyedeki kare sayacı, oyuna bırakılan tuşlar, engellenen reklamlar.
 Ölçümler
 Yalnızca web oyunlarınız için bir tarayıcı

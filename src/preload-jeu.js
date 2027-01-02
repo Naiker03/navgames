@@ -86,28 +86,30 @@ if (config) {
   };
 
   // ---------- Échelle automatique ----------
+  // La cible est 60 images par seconde, ou la fréquence de l'écran si elle est plus basse : au-dessus, le jeu ne rame pas et garde sa netteté.
   // Baisse d'un palier si le jeu reste sous la cible, et revient en arrière si cela n'a rien apporté
   // (dans ce cas c'est le processeur qui limite, pas la carte graphique) ; nouvel essai plus tard, la scène ayant pu changer.
   // Remonte d'un palier quand le jeu tient la cible depuis un moment. Chaque essai raté double l'attente du suivant.
   let bas = 0, essai = null, bloque = 0, attente = 2, repos = 20, haut = 0, montee = 10, remonte = false;
   const remise = () => { bas = haut = bloque = palier = 0; essai = null; remonte = false; attente = 2; repos = 20; montee = 10; };
   function auto(ips) {
+    const cible = Math.min(60, config.hertz), rame = ips < cible * 0.88;
     const limite = config.stable ? 2 : PALIERS.length - 1; // en rythme stable, ralentir vaut mieux qu'une image floue
-    if (config.stable) signaler('nj-pret', config.echelle !== 'auto' || bloque > 0 || palier >= limite || ips >= config.hertz * 0.88);
+    if (config.stable) signaler('nj-pret', config.echelle !== 'auto' || bloque > 0 || palier >= limite || !rame);
     if (config.echelle !== 'auto' || cadence > 1) return;
     if (bloque > 0) { bloque--; return; }
     if (attente > 0) { attente--; return; }
     if (remonte) {
       remonte = false;
-      if (ips < config.hertz * 0.88) { palier++; appliquer(PALIERS[palier]); montee = Math.min(160, montee * 2); attente = 1; return; }
+      if (rame) { palier++; appliquer(PALIERS[palier]); montee = Math.min(160, montee * 2); attente = 1; return; }
     }
     if (essai !== null) {
       const gagne = ips > essai * 1.07;
       essai = null;
       if (!gagne) { palier--; appliquer(PALIERS[palier]); bloque = repos; repos = Math.min(320, repos * 2); return; }
     }
-    bas = ips < config.hertz * 0.88 ? bas + 1 : 0;
-    haut = palier > 0 && ips >= config.hertz * 0.97 ? haut + 1 : 0;
+    bas = rame ? bas + 1 : 0;
+    haut = palier > 0 && ips >= Math.min(config.hertz * 0.97, cible * 1.25) ? haut + 1 : 0;
     if (haut >= montee) { haut = 0; attente = 1; remonte = true; palier--; appliquer(PALIERS[palier]); return; }
     if (bas >= 2 && palier < limite) {
       essai = ips; bas = 0; attente = 1;
@@ -123,6 +125,35 @@ if (config) {
     if (change) { remise(); appliquer(c.echelle === 'auto' ? 1 : c.echelle); }
     dessiner();
   });
+
+  // ---------- Messages et manette ----------
+  let avis = null, finAvis = 0;
+  ipcRenderer.on('message', (_e, t) => {
+    if (window === top ? document.fullscreenElement?.tagName === 'IFRAME' : !document.fullscreenElement) return; // un seul cadre l'affiche
+    if (!avis) {
+      avis = document.createElement('div');
+      avis.popover = 'manual'; // visible même au-dessus d'un jeu en plein écran
+      avis.setAttribute('role', 'status');
+      avis.style.cssText = 'position:fixed;inset:auto auto 8vh 50%;transform:translateX(-50%);margin:0;border:0;pointer-events:none;padding:12px 20px;border-radius:6px;background:rgba(10,14,18,.9);color:#f5f6fa;font:600 17px/1.4 "Segoe UI",sans-serif;max-width:80vw;text-align:center';
+    }
+    avis.textContent = t;
+    document.documentElement.append(avis);
+    avis.showPopover();
+    clearTimeout(finAvis);
+    finAvis = setTimeout(() => avis.remove(), 2500);
+  });
+
+  // Select + Start maintenus : retour à l'accueil. Lu seulement si une manette a servi à l'accueil.
+  let lu = 0, tenu = 0;
+  function manette(t) {
+    if (!config.manette || t - lu < 150) return;
+    lu = t;
+    let oui = false;
+    try { oui = navigator.getGamepads().some((m) => m?.buttons[8]?.pressed && m.buttons[9]?.pressed); } catch { /* cadre sans accès à la manette */ }
+    if (!oui) tenu = 0;
+    else if (!tenu) tenu = t;
+    else if (t - tenu > 1200) { tenu = Infinity; ipcRenderer.send('accueil-manette'); }
+  }
 
   // ---------- Mesure et compteur ----------
   let hud = null, toile = null, texte = '';
@@ -149,6 +180,7 @@ if (config) {
   }
   function boucle(t) {
     requestAnimationFrame(boucle);
+    manette(t);
     const d = t - dernier;
     dernier = t;
     if (d > 1000 || d <= 0) { debutHud = debutAuto = t; imagesHud = imagesAuto = 0; return; }

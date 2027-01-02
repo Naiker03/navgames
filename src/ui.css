@@ -19,9 +19,9 @@ header{height:48px;flex:none;display:flex;align-items:center;gap:6px;padding:0 1
 #favori{font-size:18px}#favori.oui{color:var(--lum)}#lech{color:var(--doux);white-space:nowrap}#lech select{color:var(--clair);margin-inline-start:4px}
 [dir=rtl] #retour{transform:scaleX(-1)}[dir=rtl] #adresse:not(:placeholder-shown){direction:ltr;text-align:end}
 /* À l'accueil : la barre s'efface, l'adresse est au milieu. En jeu : les commandes du jeu. */
-body:not(.joue) .enjeu,.joue :is(#marque,#ouvrir-reglages){display:none}
+body:not(.joue) .enjeu,.joue :is(#marque,#ouvrir-decouvrir,#ouvrir-reglages){display:none}
 body:not(.joue) #f{flex:0 1 620px;margin-inline:auto}
-body:not(.joue) :is(#marque,#ouvrir-reglages){flex:none}
+body:not(.joue) :is(#marque,#ouvrir-decouvrir,#ouvrir-reglages){flex:none}
 .joue main{visibility:hidden}
 
 main{--u:clamp(40px,5.2vh,76px);flex:1;min-height:0;width:100%;overflow-x:clip;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
@@ -53,8 +53,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
 .anime .lance .jeu[aria-current]{transition:transform .42s cubic-bezier(.6,0,.8,.4);-webkit-box-reflect:none}
 .anime :is(#fiche,#quai,header){transition:opacity .25s}
 
-#reglages{position:fixed;inset:0;inset-inline-start:auto;margin:0;height:100vh;max-height:none;width:min(480px,100vw);border:0;padding:20px 28px;overflow:auto;color:var(--clair);background:color-mix(in oklab,var(--halo) 30%,var(--nuit))}
-#reglages::backdrop{background:rgb(3 4 8/.6)}
+.panneau{position:fixed;inset:0;inset-inline-start:auto;margin:0;height:100vh;max-height:none;width:min(480px,100vw);border:0;padding:20px 28px;overflow:auto;color:var(--clair);background:color-mix(in oklab,var(--halo) 30%,var(--nuit))}
+dialog::backdrop{background:rgb(3 4 8/.6)}
 .tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.tete h2{margin:0;font-size:32px;font-weight:900;font-stretch:125%;letter-spacing:-.02em}
 section label{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:56px;padding:10px 0;cursor:pointer}
 section small{display:block}
@@ -65,3 +65,14 @@ section input:checked{background:var(--lum)}section input:checked::before{inset-
 @media(max-width:900px){#lech span{display:none}}
 #marque small{font-weight:500;font-stretch:100%;letter-spacing:0}
 #a-propos{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:18px;padding-top:18px;border-top:1px solid rgb(255 255 255/.16)}#chercher{flex:none;max-width:52%;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.45)}
+#debloquer{display:flex;align-items:center;max-width:34vw;background:var(--creux)}#debloquer span{overflow:hidden;text-overflow:ellipsis}#debloquer b{color:var(--lum);margin-inline-start:10px}
+#manette{margin:0;color:var(--doux);font-size:14px;text-align:center}
+#decouvrir>p{color:var(--doux);margin:0}
+#catalogue h3{margin:22px 0 4px;font-size:17px;font-weight:800;color:var(--lum)}
+#catalogue button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;height:42px;text-align:start;font-weight:650}
+#catalogue small{direction:ltr;overflow:hidden;text-overflow:ellipsis}
+#donnees{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0}#donnees>span{flex:1 1 100%}
+#donnees button,#confirmer .fermer{box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.45)}
+#confirmer{width:min(460px,92vw);padding:24px 28px;border:0;border-radius:8px;color:var(--clair);background:color-mix(in oklab,var(--halo) 30%,var(--nuit));font-size:17px}
+#confirmer p{margin:0}#confirmer p+p{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:22px}
+#effacer-oui{background:#ff6b5e;color:#07080d;font-weight:800}#effacer-oui:hover:not(:disabled){background:#fff}

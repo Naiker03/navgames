@@ -46,6 +46,25 @@ Bezig met zoeken…
 Navgames is up-to-date.
 Versie {0} wordt gedownload…
 Zoeken is mislukt. Controleer uw verbinding en probeer het opnieuw.
+Druk nogmaals op F5 om het spel te herladen.
+Venster geblokkeerd: {0}
+Openen
+Venster toegestaan. Probeer het opnieuw in het spel.
+Ontdekken
+Webspellen om te proberen. Deze sites staan los van Navgames.
+Puzzel
+Actie
+Racen
+Management
+Multiplayer
+Spelportalen
+Spelgegevens
+Cache: {0} MB. Legen heeft geen invloed op opgeslagen spellen.
+Cache legen
+Alles wissen
+Alle opgeslagen spellen, aanmeldingen en de spelcache wissen? Je lijst met spellen blijft. Dit kan niet ongedaan worden gemaakt.
+Annuleren
+Controller: A om te spelen, Y om te ontdekken, houd Select + Start ingedrukt om hier terug te komen.
 Een Windows-browser speciaal voor webspellen: aangepaste resolutie als een spel hapert, teller voor beelden per seconde, toetsen blijven voor het spel, advertenties geblokkeerd.
 Metingen
 Een browser alleen voor uw webspellen

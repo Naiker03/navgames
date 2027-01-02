@@ -12,6 +12,7 @@ Il faut [Node.js](https://nodejs.org/) 22 ou plus récent.
 npm install
 npm start                # lance l'application
 npm test                 # la vérifie de bout en bout (ouvre une fenêtre, charge la carte graphique)
+npm run test-usage       # fermeture, F5, résolution par jeu, fenêtres bloquées, manette, effacement (ne charge pas la carte graphique)
 npm run installateur     # crée dist/Installer-Navgames.exe et met à jour le site
 ```
 
@@ -19,12 +20,19 @@ npm run installateur     # crée dist/Installer-Navgames.exe et met à jour le s
 
 ## Performances
 
-- **Résolution automatique** : baisse si cela fait gagner des images, remonte quand la scène s'allège.
+- **Résolution automatique** : sous 60 images par seconde, baisse si cela en fait gagner, remonte quand la scène s'allège. Un réglage fixe est retenu pour chaque jeu.
 - **Rythme stable** (réglage, coupé au départ) : un jeu qui ne suit pas l'écran est appelé un rafraîchissement sur 2, sur 3…
 - **Pendant une partie**, le mur de l'accueil rend sa mémoire à la carte graphique.
 - **Code des jeux** gardé compilé dès la première visite.
 
 Essayés sans gain mesurable, donc non retenus : priorité haute, jeu réservé à un groupe de cœurs, autres tailles de mémoire JavaScript.
+
+## Pendant une partie
+
+- **Quitter** : le jeu est prévenu et peut sauvegarder ; s'il ne répond pas, il est coupé au bout de 2 secondes.
+- **F5** va d'abord au jeu ; un deuxième appui dans les 2 secondes recharge la page.
+- **Fenêtres surgissantes** : les connexions courantes s'ouvrent, les autres sont bloquées, avec un bouton pour les ouvrir.
+- **Manette** : à l'accueil, A lance le jeu et Y ouvre « Découvrir » (`src/decouvrir.js`) ; en jeu, Select + Start maintenus ramènent à l'accueil.
 
 ## Traductions
 

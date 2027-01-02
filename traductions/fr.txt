@@ -46,6 +46,25 @@ Recherche en cours…
 Navgames est à jour.
 Téléchargement de la version {0}…
 Recherche impossible. Vérifiez votre connexion, puis réessayez.
+Appuyez encore sur F5 pour recharger le jeu.
+Fenêtre bloquée : {0}
+Ouvrir
+Fenêtre autorisée. Recommencez dans le jeu.
+Découvrir
+Des jeux web à essayer. Ces sites sont indépendants de Navgames.
+Réflexion
+Action
+Course
+Gestion
+À plusieurs
+Portails de jeux
+Données des jeux
+Cache : {0} Mo. Le vider ne touche pas aux sauvegardes.
+Vider le cache
+Tout effacer
+Effacer toutes les sauvegardes, les connexions et le cache des jeux ? Votre liste de jeux reste. C'est définitif.
+Annuler
+Manette : A pour jouer, Y pour découvrir, Select + Start maintenus pour revenir ici.
 Un navigateur Windows réservé aux jeux web : résolution adaptée quand un jeu rame, compteur d'images par seconde, touches laissées au jeu, pubs bloquées.
 Mesures
 Un navigateur rien que pour vos jeux web

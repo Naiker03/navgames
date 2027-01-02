@@ -46,6 +46,25 @@ Checking…
 Navgames is up to date.
 Downloading version {0}…
 Couldn't check. Check your connection, then try again.
+Press F5 again to reload the game.
+Window blocked: {0}
+Open
+Window allowed. Try again in the game.
+Discover
+Web games to try. These sites are independent from Navgames.
+Puzzle
+Action
+Racing
+Management
+Multiplayer
+Game portals
+Game data
+Cache: {0} MB. Clearing it does not affect saved games.
+Clear cache
+Erase everything
+Erase all saved games, sign-ins and the game cache? Your list of games is kept. This cannot be undone.
+Cancel
+Controller: A to play, Y to discover, hold Select + Start to come back here.
 A Windows browser made only for web games: resolution that adapts when a game lags, frame rate counter, shortcuts left to the game, ads blocked.
 Measurements
 A browser just for your web games

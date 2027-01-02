@@ -12,8 +12,9 @@ const ID = 'io.github.naiker03.navigateurjeux'; // le même que dans package.jso
 const BARRE = 48;
 const ECHELLES = ['auto', 1, 0.85, 0.75, 0.67, 0.5];
 const MOTEURS = ['auto', 'd3d11', 'd3d11on12', 'vulkan', 'gl'];
-// Seules fenêtres surgissantes acceptées : les connexions à un compte.
+// Fenêtres surgissantes ouvertes d'office : les connexions à un compte. Les autres sont bloquées, avec un bouton pour les ouvrir.
 const CONNEXION = ['accounts.google.com', 'discord.com', 'github.com', 'login.microsoftonline.com', 'login.live.com', 'appleid.apple.com', 'www.facebook.com'];
+const SERVICES = /\.(firebaseapp\.com|auth0\.com|supabase\.co|clerk\.accounts\.dev)$/; // connexions toutes faites, courantes dans les jeux web
 const PERMIS = ['pointerLock', 'fullscreen', 'keyboardLock', 'clipboard-sanitized-write', 'screen-wake-lock'];
 const PUBS = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.com', 'google-analytics.com', 'googletagmanager.com', 'adnxs.com', 'amazon-adsystem.com', 'criteo.com', 'criteo.net', 'taboola.com', 'outbrain.com', 'hotjar.com', 'scorecardresearch.com', 'pubmatic.com', 'rubiconproject.com', 'openx.net'];
 
@@ -61,6 +62,9 @@ if (reglages.illimite) {
 const auDemarrage = { moteur: reglages.moteur, illimite: reglages.illimite };
 
 let win, jeu = null, plein = false, maj = null;
+let bloquee = null, autorisees = new Set(); // dernière fenêtre bloquée { url, hote }, et sites autorisés pendant cette partie
+let manette = false; // une manette a servi à l'accueil
+const fermetures = new Set(); // jeux en train de se fermer
 let suivi = null; // recherche de mise à jour : 'cherche', 'ajour', 'erreur', ou { version } pendant le téléchargement
 
 // Langue choisie, sinon celle du PC, sinon l'anglais.
@@ -75,8 +79,10 @@ const estWeb = (u) => { try { return /^https?:$/.test(new URL(u).protocol); } ca
 // Page HTML de ce PC. Les adresses réseau (file://serveur/...) sont refusées : Windows y enverrait les identifiants de session.
 const estLocal = (u) => { try { const x = new URL(u); return x.protocol === 'file:' && !x.host && /^\/[a-z]:\/(?!\/).*\.html?$/i.test(x.pathname); } catch { return false; } };
 const hote = (u) => { try { return new URL(u).host; } catch { return ''; } };
-// L'échelle est retenue par site, ou par fichier pour un jeu du PC.
-const cleEchelle = (u) => hote(u) || (estLocal(u) ? 'file:' + new URL(u).pathname : '');
+// L'échelle est retenue par jeu, donc par page : plusieurs jeux peuvent partager le même site.
+const cleEchelle = (u) => (estLocal(u) ? 'file:' + new URL(u).pathname : estWeb(u) ? hote(u) + new URL(u).pathname.replace(/\/(index\.html?)?$/, '') : '');
+const estConnexion = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && (CONNEXION.includes(x.host) || SERVICES.test(x.host) || x.pathname.startsWith('/__/auth/')); } catch { return false; } };
+const estPub = (u) => reglages.pubs && PUBS.some((d) => ('.' + hote(u)).endsWith('.' + d));
 const echelleDe = (u) => reglages.echelles[cleEchelle(u)] ?? 'auto';
 
 function versUrl(texte) {
@@ -99,7 +105,7 @@ function etat() {
     favori: reglages.jeux.some((j) => j.url === url),
     jeux: reglages.jeux, hud: reglages.hud, illimite: reglages.illimite, stable: reglages.stable, moteur: reglages.moteur, pubs: reglages.pubs,
     animations: reglages.animations ?? !systemPreferences.getAnimationSettings().prefersReducedMotion,
-    maj, suivi, version: app.getVersion(), majPossible: app.isPackaged, langue: langue(), choixLangue: reglages.langue, redemarrer: reglages.moteur !== auDemarrage.moteur || reglages.illimite !== auDemarrage.illimite,
+    bloquee: bloquee?.hote, maj, suivi, version: app.getVersion(), majPossible: app.isPackaged, langue: langue(), choixLangue: reglages.langue, redemarrer: reglages.moteur !== auDemarrage.moteur || reglages.illimite !== auDemarrage.illimite,
   };
 }
 const diffuser = () => { if (win && !win.isDestroyed()) win.webContents.send('etat', etat()); };
@@ -108,12 +114,17 @@ function hertz() {
   return Math.round(screen.getDisplayMatching(win.getBounds()).displayFrequency) || 60;
 }
 function configJeu(url) {
-  return { echelle: echelleDe(url), hud: reglages.hud, stable: reglages.stable && !auDemarrage.illimite, hertz: hertz(), mots: [phrase('{0} i/s   1 % bas {1}'), phrase('échelle {0} %')] };
+  return { echelle: echelleDe(url), hud: reglages.hud, stable: reglages.stable && !auDemarrage.illimite, hertz: hertz(), manette, mots: [phrase('{0} i/s   1 % bas {1}'), phrase('échelle {0} %')] };
 }
 function envoyerAuJeu() {
   if (!jeu) return;
   const c = configJeu(jeu.webContents.getURL());
   for (const f of jeu.webContents.mainFrame.framesInSubtree) f.send('config', c);
+}
+
+// Court message par-dessus le jeu.
+function annoncer(texte) {
+  if (jeu) for (const f of jeu.webContents.mainFrame.framesInSubtree) f.send('message', texte);
 }
 
 function placer() {
@@ -162,18 +173,37 @@ const oublier = (url) => fs.rmSync(fichierAffiche(url), { force: true });
 
 function fermerJeu() {
   if (!jeu) return;
-  const v = jeu;
-  jeu = null;
+  const v = jeu, wc = v.webContents;
+  jeu = null; bloquee = null;
   win.contentView.removeChildView(v);
-  v.webContents.close();
+  wc.setAudioMuted(true);
+  // Le jeu est prévenu (beforeunload, pagehide) : beaucoup sauvegardent à ce moment. S'il ne répond pas, il est coupé.
+  const fin = new Promise((r) => { wc.once('destroyed', r); setTimeout(r, 4000); }).then(() => fermetures.delete(fin));
+  fermetures.add(fin);
+  setTimeout(() => { if (!wc.isDestroyed()) wc.close(); }, 2000);
+  wc.close({ waitForBeforeUnload: true });
   if (plein) pleinEcran(false);
   win.webContents.focus();
   diffuser();
 }
 
+async function accueil() { const v = jeu; await photographier(); if (v && jeu === v) fermerJeu(); }
+
+// Petites fenêtres (connexion, lien autorisé) : pas de barre d'adresse, donc le titre montre toujours le vrai site.
+const fenetre = () => ({ width: 520, height: 700, autoHideMenuBar: true, parent: win });
+function surveiller(w) {
+  const titrer = () => w.setTitle(hote(w.webContents.getURL()) || 'Navgames');
+  w.on('page-title-updated', (e) => { e.preventDefault(); titrer(); });
+  w.webContents.on('did-navigate', titrer);
+  w.webContents.on('will-navigate', (e) => { if (!estWeb(e.url)) e.preventDefault(); });
+  w.webContents.setWindowOpenHandler(({ url }) => (estConnexion(url) ? { action: 'allow', overrideBrowserWindowOptions: fenetre() } : { action: 'deny' }));
+  w.webContents.on('did-create-window', surveiller);
+}
+
 function ouvrir(url) {
   if (!estWeb(url) && !estLocal(url)) return win.webContents.send('erreur', tr('Impossible d\'ouvrir {0} ({1}).', url, '.html'));
   if (!jeu) {
+    autorisees = new Set();
     jeu = new WebContentsView({ webPreferences: {
       preload: path.join(__dirname, 'preload-jeu.js'), partition: 'persist:jeux',
       sandbox: true, contextIsolation: true, nodeIntegration: false, nodeIntegrationInSubFrames: true, spellcheck: false,
@@ -184,7 +214,9 @@ function ouvrir(url) {
     placer();
     const wc = jeu.webContents;
     for (const e of ['did-start-loading', 'did-stop-loading', 'did-navigate', 'did-navigate-in-page', 'page-title-updated']) wc.on(e, diffuser);
-    wc.on('did-navigate', prioriser);
+    wc.on('did-navigate', () => { bloquee = null; prioriser(); diffuser(); });
+    wc.on('will-prevent-unload', (e) => e.preventDefault()); // « Voulez-vous quitter ? » : sans cela, recharger et changer d'adresse restent sans effet
+    wc.on('did-create-window', surveiller);
     wc.on('page-favicon-updated', (_e, icones) => {
       const j = reglages.jeux.find((x) => x.url === wc.getURL());
       const i = icones.find((u) => u.length < 20000 && /^(https:|data:image\/)/.test(u));
@@ -193,7 +225,7 @@ function ouvrir(url) {
     });
     wc.on('will-navigate', (e) => { if (!estWeb(e.url) && !(estLocal(e.url) && estLocal(wc.getURL()))) e.preventDefault(); }); // un site ne peut pas ouvrir un fichier du PC
     wc.on('did-fail-load', (_e, code, _d, u, principal) => {
-      if (principal && code !== -3) win.webContents.send('erreur', tr('Impossible d\'ouvrir {0} ({1}).', hote(u) || u, _d || code)), fermerJeu();
+      if (principal && code !== -3 && jeu?.webContents === wc) win.webContents.send('erreur', tr('Impossible d\'ouvrir {0} ({1}).', hote(u) || u, _d || code)), fermerJeu();
     });
     wc.on('render-process-gone', (_e, d) => {
       if (d.reason === 'clean-exit' || jeu?.webContents !== wc) return;
@@ -204,8 +236,12 @@ function ouvrir(url) {
     wc.on('leave-html-full-screen', () => pleinEcran(false));
     wc.on('before-input-event', raccourcis);
     wc.setWindowOpenHandler(({ url: u }) => {
-      if (CONNEXION.includes(hote(u)) && u.startsWith('https:')) {
-        return { action: 'allow', overrideBrowserWindowOptions: { width: 520, height: 700, autoHideMenuBar: true } };
+      const vide = u === 'about:blank', h = hote(u) || u;
+      if (estConnexion(u) || ((estWeb(u) || vide) && autorisees.has(h))) return { action: 'allow', overrideBrowserWindowOptions: fenetre() };
+      if ((estWeb(u) || vide) && !estPub(u)) {
+        bloquee = { url: u, hote: h };
+        diffuser();
+        if (plein) annoncer(tr('Fenêtre bloquée : {0}', h)); // la barre et son bouton sont cachés
       }
       return { action: 'deny' };
     });
@@ -216,10 +252,17 @@ function ouvrir(url) {
 }
 
 // Pas de Ctrl+W, Ctrl+R ni Ctrl+S : ces touches restent au jeu (s'accroupir et avancer ne ferme rien).
+// F5 va d'abord au jeu (souvent la sauvegarde rapide) ; un deuxième appui dans les 2 s recharge.
+let f5 = 0;
 function raccourcis(e, i) {
   if (i.type !== 'keyDown' || i.isAutoRepeat) return;
   if (i.key === 'F11') pleinEcran(!plein);
-  else if (i.key === 'F5') jeu?.webContents.reload();
+  else if (i.key === 'F5') {
+    if (!jeu) return;
+    if (Date.now() - f5 > 2000) { f5 = Date.now(); annoncer(phrase('Appuyez encore sur F5 pour recharger le jeu.')); return; }
+    f5 = 0;
+    jeu.webContents.reload();
+  }
   else if (i.key === 'F12' && jeu) jeu.webContents.openDevTools({ mode: 'detach' });
   else if (i.control && i.shift && i.key.toLowerCase() === 'f') { reglages.hud = !reglages.hud; enregistrer(); envoyerAuJeu(); diffuser(); }
   else return;
@@ -255,7 +298,28 @@ function chercherMaj(clic = false) {
 const interne = (f) => (e, ...a) => { if (win && e.sender === win.webContents) return f(...a); };
 ipcMain.handle('etat', interne(etat));
 ipcMain.on('aller', interne((t) => { const u = versUrl(t); if (u) ouvrir(u); }));
-ipcMain.on('accueil', interne(async () => { const v = jeu; await photographier(); if (v && jeu === v) fermerJeu(); }));
+ipcMain.on('accueil', interne(accueil));
+ipcMain.on('accueil-manette', (e) => { if (jeu && e.sender === jeu.webContents) accueil(); });
+ipcMain.on('manette', interne(() => { manette = true; envoyerAuJeu(); }));
+ipcMain.on('debloquer', interne(() => {
+  if (!jeu || !bloquee) return;
+  const { url, hote: h } = bloquee;
+  autorisees.add(h); bloquee = null; diffuser();
+  if (!estWeb(url)) { annoncer(phrase('Fenêtre autorisée. Recommencez dans le jeu.')); return; }
+  const w = new BrowserWindow({ ...fenetre(), webPreferences: { partition: 'persist:jeux', sandbox: true, contextIsolation: true, spellcheck: false } });
+  surveiller(w);
+  w.loadURL(url).catch(() => { /* la fenêtre reste vide, à fermer */ });
+}));
+// Données des jeux : le cache seul, ou tout (sauvegardes et connexions comprises). La liste des jeux est dans reglages.json, à part.
+ipcMain.handle('cache', interne(async () => Math.round(await session.fromPartition('persist:jeux').getCacheSize() / 1e6)));
+ipcMain.handle('effacer', interne(async (tout) => {
+  if (jeu) return;
+  await Promise.all(fermetures); // un jeu qui se ferme peut encore écrire
+  const s = session.fromPartition('persist:jeux');
+  await s.clearCache();
+  await s.clearCodeCaches({});
+  if (tout === true) await s.clearData();
+}));
 ipcMain.handle('affiches', interne(() => Object.fromEntries(reglages.jeux.map((j) => [j.url, { image: affiche(j.url), teinte: MES_JEUX.find((m) => m.url === j.url)?.teinte }]))));
 // Une image d'un autre site ne peut pas être dessinée sur le mur 3D : l'application la relit elle-même (icônes des favoris seulement).
 ipcMain.handle('icone', interne(async (url) => {
@@ -332,6 +396,13 @@ else {
     win.on('resize', placer);
     win.on('leave-full-screen', () => pleinEcran(false));
     win.on('moved', envoyerAuJeu);
+    win.on('close', (e) => { // laisse au jeu le temps de sauvegarder
+      if (!jeu && !fermetures.size) return;
+      e.preventDefault();
+      fermerJeu();
+      win.hide();
+      Promise.all(fermetures).then(() => win.close());
+    });
     win.on('focus', () => { if (jeu) jeu.webContents.focus(); });
     win.once('ready-to-show', () => {
       if (!options.hasSwitch('fenetre')) win.maximize();

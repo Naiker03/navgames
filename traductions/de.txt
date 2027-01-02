@@ -46,6 +46,25 @@ Suche läuft…
 Navgames ist auf dem neuesten Stand.
 Version {0} wird heruntergeladen…
 Suche nicht möglich. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
+Zum Neuladen des Spiels noch einmal F5 drücken.
+Fenster blockiert: {0}
+Öffnen
+Fenster erlaubt. Bitte im Spiel erneut versuchen.
+Entdecken
+Webspiele zum Ausprobieren. Diese Websites sind unabhängig von Navgames.
+Knobeln
+Action
+Rennen
+Aufbau
+Mehrspieler
+Spieleportale
+Spieldaten
+Cache: {0} MB. Das Leeren lässt Spielstände unberührt.
+Cache leeren
+Alles löschen
+Alle Spielstände, Anmeldungen und den Cache der Spiele löschen? Die Spieleliste bleibt erhalten. Das lässt sich nicht rückgängig machen.
+Abbrechen
+Controller: A zum Spielen, Y zum Entdecken, Select + Start halten, um hierher zurückzukehren.
 Ein Windows-Browser nur für Webspiele: angepasste Auflösung, wenn ein Spiel ruckelt, Anzeige der Bilder pro Sekunde, Tasten bleiben beim Spiel, Werbung wird blockiert.
 Messwerte
 Ein Browser nur für Ihre Webspiele

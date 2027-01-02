@@ -17,8 +17,19 @@ function traduire(l) {
   langue = l;
   document.documentElement.lang = l;
   document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  catalogue();
   for (const [t, mettre] of textes) { const touche = t.match(/ \(F\d+\)$/)?.[0] || ''; mettre(tr(t.slice(0, t.length - touche.length)) + touche); }
 }
+
+// ---------- Découvrir ----------
+function catalogue() {
+  $('catalogue').replaceChildren(...DECOUVRIR.flatMap(([genre, ...jeux]) => [el('h3', { textContent: tr(genre) }), ...jeux.map(([nom, url]) => {
+    const b = el('button', { type: 'button' }, el('span', { textContent: nom, translate: false }), el('small', { textContent: new URL(url).host.replace(/^www\./, ''), translate: false }));
+    b.onclick = () => { $('decouvrir').close(); $('erreur').hidden = true; nav.envoyer('aller', url); };
+    return b;
+  })]));
+}
+catalogue();
 
 // ---------- Accueil ----------
 const H = document.documentElement, B = document.body;
@@ -71,7 +82,9 @@ function afficher(s) {
   H.classList.toggle('anime', s.animations);
   if (s.enJeu && !B.classList.contains('joue')) atterrir();
   B.classList.toggle('joue', s.enJeu);
-  if (!s.enJeu) { clearTimeout(liberation); liberation = 0; anneau.gl?.reprendre(); }
+  $('debloquer').hidden = !s.bloquee;
+  $('debloquer').firstChild.textContent = $('debloquer').title = tr('Fenêtre bloquée : {0}', s.bloquee);
+  if (!s.enJeu) { ecouterManette(); clearTimeout(liberation); liberation = 0; anneau.gl?.reprendre(); }
   else liberation ||= setTimeout(() => anneau.gl?.liberer(), 3000); // après l'animation de lancement
   document.title = s.titre || 'Navgames';
   $('retour').disabled = !s.retour;
@@ -103,16 +116,27 @@ function afficher(s) {
 
 $('f').onsubmit = (e) => { e.preventDefault(); $('erreur').hidden = true; nav.envoyer('aller', $('adresse').value); $('adresse').blur(); };
 $('adresse').onfocus = () => $('adresse').select();
-for (const id of ['accueil', 'retour', 'recharger', 'favori', 'plein', 'relancer', 'installer']) $(id).onclick = () => nav.envoyer(id);
+for (const id of ['accueil', 'retour', 'recharger', 'favori', 'plein', 'relancer', 'installer', 'debloquer']) $(id).onclick = () => nav.envoyer(id);
 $('jouer').onclick = () => anneau.lancer(choisi(), anneau.cartes[anneau.i]);
 $('oter').onclick = () => nav.envoyer('retirer', choisi().url);
 $('avant').onclick = () => anneau.pas(-1);
 $('apres').onclick = () => anneau.pas(1);
-$('ouvrir-reglages').onclick = () => $('reglages').showModal();
-$('fermer-reglages').onclick = () => $('reglages').close();
-$('reglages').onclick = (e) => { const r = $('reglages').getBoundingClientRect(); if (e.target === $('reglages') && (e.clientX < r.left || e.clientX > r.right)) $('reglages').close(); }; // clic à côté
+const mesurer = async () => { const mo = await nav.cache(); $('taille').textContent = tr('Cache : {0} Mo. Le vider ne touche pas aux sauvegardes.', mo); };
+$('ouvrir-reglages').onclick = () => { $('reglages').showModal(); mesurer(); };
+$('ouvrir-decouvrir').onclick = () => $('decouvrir').showModal();
+for (const d of document.querySelectorAll('dialog')) {
+  d.querySelector('.fermer').onclick = () => d.close();
+  d.onclick = (e) => { const r = d.getBoundingClientRect(); if (e.target === d && (e.clientX < r.left || e.clientX > r.right)) d.close(); }; // clic à côté
+}
+async function effacer(tout) {
+  for (const id of ['vider', 'effacer']) $(id).disabled = true;
+  try { await nav.effacer(tout); await mesurer(); } finally { for (const id of ['vider', 'effacer']) $(id).disabled = false; }
+}
+$('vider').onclick = () => effacer(false);
+$('effacer').onclick = () => $('confirmer').showModal();
+$('effacer-oui').onclick = () => { $('confirmer').close(); effacer(true); };
 document.addEventListener('keydown', (e) => {
-  if (etat?.enJeu || $('reglages').open || e.target.matches('input,select') || e.ctrlKey || e.altKey) return;
+  if (etat?.enJeu || document.querySelector('dialog[open]') || e.target.matches('input,select') || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowLeft') anneau.pas(-1);
   else if (e.key === 'ArrowRight') anneau.pas(1);
   else if (e.key === 'Enter' && !e.target.closest('button') && choisi()) $('jouer').click();
@@ -122,6 +146,42 @@ document.addEventListener('keydown', (e) => {
 $('chercher').onclick = () => nav.envoyer(etat.maj ? 'installer' : 'chercher');
 $('echelle').onchange = () => nav.envoyer('echelle', $('echelle').value);
 for (const c of document.querySelectorAll('[data-cle]')) c.onchange = () => nav.envoyer('regler', c.dataset.cle, c.type === 'checkbox' ? c.checked : c.value);
+
+// ---------- Manette ----------
+// Lue seulement à l'accueil, et seulement s'il y en a une.
+const manettes = () => navigator.getGamepads().filter((m) => m?.connected);
+let minuteur = 0, avant = null, tenu = 0;
+function ecouterManette() {
+  const la = manettes().length > 0;
+  $('manette').hidden = !la;
+  if (la && !minuteur && !etat?.enJeu) { avant = null; nav.envoyer('manette'); minuteur = setInterval(lireManette, 30); }
+}
+function lireManette() {
+  const m = manettes();
+  if (!m.length || etat?.enJeu) { clearInterval(minuteur); minuteur = 0; $('manette').hidden = !m.length; return; }
+  const b = (n) => m.some((x) => x.buttons[n]?.pressed), axe = (n, s) => m.some((x) => x.axes[n] * s > 0.6);
+  const s = { gauche: b(14) || b(4) || axe(0, -1), droite: b(15) || b(5) || axe(0, 1), haut: b(12) || axe(1, -1), bas: b(13) || axe(1, 1), a: b(0), b: b(1), y: b(3) };
+  const neuf = (k) => s[k] && avant && !avant[k], sens = ['gauche', 'droite', 'haut', 'bas'].find((k) => s[k]); // avant === null : touche déjà tenue en arrivant, ignorée
+  const t = performance.now();
+  let va = sens && neuf(sens);
+  if (va) tenu = t + 400;
+  else if (sens && avant && t > tenu) { va = true; tenu = t + 170; } // maintenu : répète
+  const a = neuf('a'), retour = neuf('b'), y = neuf('y');
+  if (!avant) tenu = t + 400;
+  avant = s;
+  if (!document.hasFocus()) return;
+  const d = [...document.querySelectorAll('dialog[open]')].at(-1);
+  if (d) {
+    const liste = [...d.querySelectorAll('button,input,select')].filter((e) => !e.disabled && e.offsetParent), i = liste.indexOf(document.activeElement);
+    if (va) liste[(i + (sens === 'haut' || sens === 'gauche' ? -1 : 1) + liste.length) % liste.length]?.focus({ focusVisible: true });
+    else if (a && i >= 0) liste[i].click();
+    else if (retour) d.close();
+  } else if (va && sens === 'gauche') anneau.pas(-1);
+  else if (va && sens === 'droite') anneau.pas(1);
+  else if (a && choisi()) $('jouer').click();
+  else if (y) $('decouvrir').showModal();
+}
+addEventListener('gamepadconnected', ecouterManette);
 
 nav.surErreur((m) => { atterrir(); $('erreur').textContent = m; $('erreur').hidden = false; });
 nav.surAffiche((url, image) => { affiches[url] = { image }; anneau.changerAffiche(url, image); });

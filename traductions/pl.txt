@@ -46,6 +46,25 @@ Sprawdzanie…
 Navgames jest aktualny.
 Pobieranie wersji {0}…
 Nie udało się sprawdzić. Sprawdź połączenie i spróbuj ponownie.
+Naciśnij ponownie F5, aby przeładować grę.
+Zablokowane okno: {0}
+Otwórz
+Okno dozwolone. Spróbuj ponownie w grze.
+Odkrywaj
+Gry internetowe do wypróbowania. Te strony są niezależne od Navgames.
+Logiczne
+Akcja
+Wyścigi
+Strategie ekonomiczne
+Wieloosobowe
+Portale z grami
+Dane gier
+Pamięć podręczna: {0} MB. Jej wyczyszczenie nie usuwa zapisów gier.
+Wyczyść pamięć podręczną
+Usuń wszystko
+Usunąć wszystkie zapisy gier, logowania i pamięć podręczną gier? Lista gier pozostanie. Tego nie można cofnąć.
+Anuluj
+Pad: A – graj, Y – odkrywaj, przytrzymaj Select + Start, aby tu wrócić.
 Przeglądarka dla Windows przeznaczona tylko do gier internetowych: rozdzielczość dostosowana, gdy gra się zacina, licznik klatek na sekundę, klawisze zostawione grze, zablokowane reklamy.
 Pomiary
 Przeglądarka tylko do gier internetowych

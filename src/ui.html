@@ -13,6 +13,8 @@
   <label id="lech" class="enjeu" title="Résolution à laquelle le jeu est calculé"><span>Résolution</span>
     <select id="echelle"><option value="auto">Auto</option><option value="1">100 %</option><option value="0.85">85 %</option><option value="0.75">75 %</option><option value="0.67">67 %</option><option value="0.5">50 %</option></select></label>
   <button id="plein" class="enjeu" title="Plein écran (F11)">Plein écran</button>
+  <button id="debloquer" class="enjeu" hidden><span></span><b>Ouvrir</b></button>
+  <button id="ouvrir-decouvrir">Découvrir</button>
   <button id="ouvrir-reglages">Réglages</button>
 </header>
 <main>
@@ -28,10 +30,20 @@
     <p><button id="jouer">Jouer</button><button id="oter">Retirer de mes jeux</button></p>
   </div>
   <nav id="quai"><button id="avant" title="Jeu précédent" aria-label="Jeu précédent">‹</button><div id="icones"></div><button id="apres" title="Jeu suivant" aria-label="Jeu suivant">›</button></nav>
+  <p id="manette" hidden>Manette : A pour jouer, Y pour découvrir, Select + Start maintenus pour revenir ici.</p>
   <p id="vide" hidden>Aucun jeu enregistré. Ouvrez une adresse en haut, puis cliquez sur ☆ pour la garder ici.</p>
 </main>
-<dialog id="reglages" aria-labelledby="titre-reglages">
-  <div class="tete"><h2 id="titre-reglages">Réglages</h2><button id="fermer-reglages">Fermer</button></div>
+<dialog id="decouvrir" class="panneau" aria-labelledby="titre-decouvrir">
+  <div class="tete"><h2 id="titre-decouvrir">Découvrir</h2><button class="fermer">Fermer</button></div>
+  <p>Des jeux web à essayer. Ces sites sont indépendants de Navgames.</p>
+  <div id="catalogue"></div>
+</dialog>
+<dialog id="confirmer" aria-labelledby="question">
+  <p id="question">Effacer toutes les sauvegardes, les connexions et le cache des jeux ? Votre liste de jeux reste. C'est définitif.</p>
+  <p><button class="fermer" autofocus>Annuler</button><button id="effacer-oui">Tout effacer</button></p>
+</dialog>
+<dialog id="reglages" class="panneau" aria-labelledby="titre-reglages">
+  <div class="tete"><h2 id="titre-reglages">Réglages</h2><button id="fermer-reglages" class="fermer">Fermer</button></div>
   <section>
     <label><span>Compteur d'images par seconde<small>Ctrl + Maj + F pendant le jeu</small></span><input type="checkbox" data-cle="hud"></label>
     <label><span>Bloquer pubs et traceurs<small>À couper si un portail de jeux refuse de démarrer</small></span><input type="checkbox" data-cle="pubs"></label>
@@ -41,10 +53,11 @@
     <label><span>Moteur graphique<small>À changer seulement si un jeu s'affiche mal</small></span>
       <select data-cle="moteur"><option value="auto">Automatique</option><option value="d3d11">Direct3D 11</option><option value="d3d11on12">Direct3D 12</option><option value="vulkan">Vulkan</option><option value="gl">OpenGL</option></select></label>
     <label><span>Langue</span><select data-cle="langue"><option value="auto">Automatique</option></select></label>
+    <div id="donnees"><span><span>Données des jeux</span><small id="taille"></small></span><button id="vider">Vider le cache</button><button id="effacer">Tout effacer</button></div>
     <p id="relance" hidden>Ce changement s'applique au prochain démarrage. <button id="relancer">Redémarrer maintenant</button></p>
     <div id="a-propos"><span><span id="version-complete" translate="no"></span><small id="suivi" role="status"></small></span><button id="chercher">Chercher une mise à jour</button></div>
   </section>
 </dialog>
-<script src="langues.js"></script>
+<script src="langues.js"></script><script src="decouvrir.js"></script>
 <script src="mur-gl.js"></script><script src="anneau.js"></script>
 <script src="ui.js"></script></body></html>

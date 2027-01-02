@@ -12,7 +12,7 @@ const c=document.getElementById('c'),g=c.getContext('webgl2');function t(){c.wid
 const p=g.createProgram();for(const [k,s] of [[g.VERTEX_SHADER,'#version 300 es\\nvoid main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}'],[g.FRAGMENT_SHADER,'#version 300 es\\nprecision highp float;uniform float t;out vec4 o;void main(){float a=gl_FragCoord.x*.01+t;for(int i=0;i<${boucles};i++)a=sin(a*1.1+gl_FragCoord.y*.001);o=vec4(a,.3,.5,1);}']]){const x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);g.attachShader(p,x)}
 g.linkProgram(p);g.useProgram(p);const u=g.getUniformLocation(p,'t');(function f(n){g.uniform1f(u,n/1000);g.drawArrays(g.TRIANGLES,0,3);requestAnimationFrame(f)})(0)</script>`;
 const serveur = (f) => new Promise((r) => { const s = http.createServer((q, a) => { a.setHeader('content-type', 'text/html'); a.end(f(q.url)); }).listen(0, '127.0.0.1', () => r(s)); });
-const sJeu = await serveur((u) => page(u === '/lourd' ? 9000 : 10));
+const sJeu = await serveur((u) => page(u === '/lourd' ? 20000 : 10));
 const pJeu = sJeu.address().port;
 const sPortail = await serveur(() => `<!DOCTYPE html><title>Portail</title><style>body{margin:0}iframe{border:0;width:100vw;height:100vh}</style><iframe src="http://localhost:${pJeu}/leger"></iframe>`);
 const partie = process.argv.find((a) => a.startsWith('--partie='))?.slice(9);

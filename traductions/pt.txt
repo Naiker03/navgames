@@ -46,6 +46,25 @@ A procurar…
 O Navgames está atualizado.
 A transferir a versão {0}…
 Não foi possível procurar. Verifique a ligação e tente novamente.
+Prima F5 outra vez para recarregar o jogo.
+Janela bloqueada: {0}
+Abrir
+Janela permitida. Tente novamente no jogo.
+Descobrir
+Jogos web para experimentar. Estes sites são independentes do Navgames.
+Quebra-cabeças
+Ação
+Corridas
+Gestão
+Multijogador
+Portais de jogos
+Dados dos jogos
+Cache: {0} MB. Limpá-la não afeta os jogos guardados.
+Limpar a cache
+Apagar tudo
+Apagar todos os jogos guardados, as sessões iniciadas e a cache dos jogos? A sua lista de jogos mantém-se. Não é possível anular.
+Cancelar
+Comando: A para jogar, Y para descobrir, mantenha Select + Start para voltar aqui.
 Um navegador para Windows dedicado aos jogos web: resolução adaptada quando um jogo fica lento, contador de imagens por segundo, teclas reservadas ao jogo e anúncios bloqueados.
 Medições
 Um navegador só para os seus jogos web
